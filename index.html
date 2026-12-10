@@ -21,7 +21,8 @@
 <link rel="icon" type="image/png" href="/assets/v2/icon-64.png">
 <link rel="apple-touch-icon" href="/assets/v2/touch-180.png">
 <link rel="preload" as="font" type="font/woff2" href="/assets/v2/fonts/pirata.woff2" crossorigin>
-<link rel="preload" as="image" href="/assets/v2/city-2064.webp" imagesrcset="/assets/v2/city-1100.webp 1100w, /assets/v2/city-2064.webp 2064w" imagesizes="max(100vw, 179vh)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/v3/still-phone.webp" media="(max-width:700px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/v3/still-wide.webp" media="(min-width:701px)" fetchpriority="high">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MobileApplication","name":"Hexbound: PvP Arena RPG","operatingSystem":"iOS 17.0 or later","applicationCategory":"GameApplication","contentRating":"18+","url":"https://www.hexboundapp.com/","installUrl":"https://apps.apple.com/app/id6760667613","image":"https://www.hexboundapp.com/assets/v2/og.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
@@ -52,8 +53,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ── header ── */
 .top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:28px;padding:10px var(--pad);transition:background-color .3s}
 .top.on{background-color:rgba(23,19,32,.94)}
-.top .mark{width:132px;opacity:0;transition:opacity .3s}
-.top.on .mark{opacity:1}
+.top .home{display:flex;align-items:center;gap:12px;opacity:0;transition:opacity .3s}
+.top.in .home,.top .home:focus-visible{opacity:1}
+.top .home .ico{width:38px;box-shadow:0 0 0 2px #120d18,0 0 0 3px #8f7444}.top .mark{width:124px}
+.top::before{content:"";position:absolute;inset:0 0 -34px;z-index:-1;background:linear-gradient(rgba(16,14,25,.88),transparent);opacity:0;transition:opacity .3s;pointer-events:none}
+.top.in:not(.on)::before{opacity:1}
 .top nav{display:flex;gap:26px;margin-left:auto}
 .top nav a{text-decoration:none;text-shadow:0 1px 0 #120d18,0 0 8px #120d18;padding:8px 0}
 .top nav a:hover{color:var(--gold)}
@@ -72,25 +76,53 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 section{position:relative}
 .tear{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(26px,4vw,64px);z-index:6;display:block;pointer-events:none}
 
-/* ── hero ── */
-.hero{height:100svh;min-height:600px;max-height:1200px;overflow:hidden;isolation:isolate}
-.hero .city{position:absolute;inset:-4% -2%;width:104%;height:112%;max-width:none;object-fit:cover;object-position:60% 30%;z-index:-3;translate:calc(var(--mx,0)*-10px) calc(var(--sy,0)*90px)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:
-  radial-gradient(60% 46% at 50% 48%,rgba(23,19,32,.72),transparent 75%),
-  linear-gradient(rgba(23,19,32,.5),transparent 24%,transparent 60%,var(--ink))}
-.fighter{position:absolute;bottom:-1%;height:min(74%,45vw);width:auto;max-width:none;z-index:1;filter:drop-shadow(0 0 2px #120d18)}
-.fighter.l{left:max(-5%,calc(50vw - 980px));translate:calc(var(--mx,0)*22px) calc(var(--sy,0)*40px);animation:inL .9s .1s cubic-bezier(.2,.9,.25,1) both}
-.fighter.r{right:max(-5%,calc(50vw - 980px));translate:calc(var(--mx,0)*-22px) calc(var(--sy,0)*40px);animation:inR .9s .1s cubic-bezier(.2,.9,.25,1) both}
-@keyframes inL{from{transform:translateX(-70%) rotate(-5deg)}}
-@keyframes inR{from{transform:translateX(70%) rotate(5deg)}}
-.hero .mid{position:absolute;z-index:3;left:50%;top:11.5%;transform:translateX(-50%);width:min(92vw,40vw + 60px,96vh);min-width:320px;text-align:center;display:grid;justify-items:center;gap:clamp(12px,2.2vh,26px)}
-.hero .mid::before{content:"";position:absolute;inset:38% 2% -14%;z-index:-1;background:radial-gradient(closest-side,rgba(23,19,32,.88),rgba(23,19,32,.6) 55%,transparent)}
-.hero h1{width:100%;animation:slam .5s .75s cubic-bezier(.3,1.5,.5,1) both}
-.hero h1 img{width:100%;height:auto;filter:drop-shadow(0 6px 0 #120d18)}
-@keyframes slam{from{transform:scale(1.7);opacity:0}}
-.hero .say{font:400 clamp(27px,2.6vw,46px)/1.05 Pirata,serif;text-shadow:0 2px 0 #120d18,0 0 18px #120d18,0 0 6px #120d18;text-wrap:balance}
-.hero small,.gate small{font-size:.86em;color:var(--bone);text-shadow:0 1px 0 #120d18,0 0 10px #120d18}
-#embers{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+/* ── hero ──
+   One camera goes from the city wall, through the gate, to the arena street.
+   Without .live (no WebGL 2, reduced motion, data saver) it is one screen with a still picture. */
+.hero{position:relative;background:#12162a}
+.hero.live{height:440vh}
+.stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;isolation:isolate;background:#12162a}
+.hero:not(.live) .stage{height:100svh}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#gl{opacity:0;transition:opacity .9s}.stage.ready #gl{opacity:1}
+#still{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transform-origin:50% 74%}
+.fg{position:absolute;bottom:-1%;height:min(74vh,42vw);width:auto;max-width:none;will-change:transform;filter:drop-shadow(0 0 2px #0b0912) drop-shadow(0 0 26px rgba(8,7,14,.7));visibility:hidden}
+.fg.l{left:max(-5%,calc(50vw - 960px))}.fg.r{right:max(-5%,calc(50vw - 960px))}
+.t{position:absolute;left:50%;transform:translateX(-50%);display:grid;justify-items:center;justify-content:center;gap:2vh;text-align:center;will-change:transform,opacity}
+.t::before{content:"";position:absolute;inset:-12% -18%;z-index:-1;background:radial-gradient(closest-side,rgba(12,12,24,.72),rgba(12,12,24,.4) 55%,transparent)}
+#a{top:max(52px,5.5%);width:min(88vw,36vw + 60px,54vh)}
+#a h1{width:100%}#a h1 img{width:100%;filter:drop-shadow(0 6px 0 #0b0912)}
+#b{bottom:6%;width:min(92vw,760px);visibility:hidden}
+#b p{font:400 clamp(38px,5vw,84px)/.95 Pirata,serif;-webkit-text-stroke:.1em #0b0912;paint-order:stroke fill}
+.store{display:flex;align-items:center;gap:14px}
+.ico{border-radius:22.5%;background:#000;box-shadow:0 0 0 3px #120d18,0 0 0 5px #8f7444,0 5px 0 5px #120d18}
+.store .ico{width:60px;flex:none}
+.t small,.gate small{font-size:.86em;color:var(--bone);text-shadow:0 1px 0 #120d18,0 0 10px #120d18}
+.hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:grid;justify-items:center;gap:2px;text-shadow:0 1px 0 #000,0 0 10px #000;text-decoration:none}
+.hint svg{width:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:nod 1.6s ease-in-out infinite}@keyframes nod{50%{transform:translateY(7px)}}
+.hero:not(.live) .hint{display:none}
+.end{position:absolute;left:0;right:0;bottom:-1px;height:16%;background:linear-gradient(transparent,var(--ink));pointer-events:none}
+
+/* ── screens ── */
+.screens{background:var(--ink);padding:clamp(64px,7vw,120px) 0 clamp(20px,3vw,48px);overflow:hidden}
+.screens header{display:grid;grid-template-columns:auto 1fr auto;gap:14px clamp(20px,2.6vw,44px);align-items:center;padding:0 var(--pad);max-width:calc(1500px + 2*var(--pad));margin:0 auto clamp(22px,2.6vw,40px)}
+.screens header .ico{width:clamp(84px,8.6vw,148px)}
+.screens header .lede{margin-top:.5em}
+.flip{display:flex;gap:14px}
+.reel{list-style:none;display:flex;gap:clamp(16px,1.8vw,30px);overflow-x:auto;scroll-snap-type:x proximity;padding:14px max(var(--pad),calc(50vw - 750px)) 34px;scroll-padding:0 max(var(--pad),calc(50vw - 750px));scrollbar-width:none;overscroll-behavior-x:contain}
+.reel::-webkit-scrollbar{display:none}
+.reel li{flex:0 0 clamp(236px,20.5vw,330px);scroll-snap-align:start}
+.shot{display:block;width:calc(100% - 14px);margin:7px;border:4px solid #120d18;border-radius:30px;overflow:hidden;background:#0c0a12;box-shadow:0 0 0 3px #8f7444,0 0 0 7px #120d18,0 22px 30px -8px rgba(6,4,10,.7);cursor:zoom-in;transition:translate .2s,box-shadow .2s}
+.shot img{width:100%;aspect-ratio:840/1720}
+.shot:hover{translate:0 -6px;box-shadow:0 0 0 3px var(--gold),0 0 0 7px #120d18,0 28px 34px -8px rgba(6,4,10,.7)}
+.reel h3{font:400 clamp(25px,1.9vw,34px)/1 Pirata,serif;margin:20px 8px 6px}
+.reel p{margin:0 8px;color:#d6c8ad;line-height:1.3;text-wrap:pretty}
+.zoom{border:0;padding:0;margin:auto;background:none;color:var(--bone);max-width:none;max-height:none;overflow:visible}
+.zoom::backdrop{background:rgba(14,10,20,.94)}
+.zoom img{height:min(82vh,calc(84vw*1720/840),1000px);height:min(82svh,calc(84vw*1720/840),1000px);width:auto;max-width:none;margin:auto;border:4px solid #120d18;border-radius:34px;box-shadow:0 0 0 3px #8f7444}
+.zoom p{text-align:center;font:400 28px/1 Pirata,serif;margin-top:16px}
+.zoom .arrow{position:absolute;top:50%;margin-top:-30px}.zoom .p{left:-96px}.zoom .n{right:-96px}
+.zoom .x{position:absolute;right:-96px;top:0}
 
 /* ── duel ── */
 .duel{background:var(--ink);padding:clamp(64px,8vw,128px) var(--pad) clamp(90px,10vw,170px)}
@@ -142,6 +174,7 @@ section{position:relative}
 .heroes{min-height:min(100svh,1100px);overflow:hidden;isolation:isolate;display:grid;align-items:end;padding:clamp(70px,8vw,120px) var(--pad) clamp(80px,9vw,140px)}
 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;transition:opacity .6s}
 .heroes::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(23,19,32,.94),rgba(23,19,32,.62) 42%,rgba(23,19,32,.12) 75%),linear-gradient(var(--ink),transparent 18%,transparent 72%,var(--ink))}
+.buy{display:grid;justify-items:center;gap:14px}
 .heroes .who{max-width:620px;position:relative;z-index:2;display:grid;gap:22px;align-self:center}
 .heroes .fig{position:absolute;right:0;bottom:0;height:min(88%,60vw);width:auto;max-width:none;z-index:-1;filter:drop-shadow(0 0 2px #120d18) drop-shadow(0 12px 30px rgba(10,6,14,.7))}
 .fig.swap{animation:step .45s cubic-bezier(.2,.9,.3,1)}
@@ -190,6 +223,7 @@ section{position:relative}
 .cap p b{font-weight:600;color:var(--gold)}
 .arrow{width:60px;height:60px;flex:none;display:grid;place-items:center;border-radius:50%;border:3px solid #120d18;background:#3a2c46;box-shadow:inset 0 0 0 2px #a5843f,0 4px 0 #120d18}
 .arrow:hover{background:#573f68}.arrow:active{translate:0 3px}
+.arrow:disabled{opacity:.35;cursor:default}
 .arrow svg{width:24px;fill:none;stroke:var(--bone);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 
 /* ── town ── */
@@ -207,11 +241,11 @@ section{position:relative}
 /* ── gate ── */
 .gate{min-height:min(96svh,1000px);overflow:hidden;isolation:isolate;display:grid;align-items:center;padding:clamp(80px,9vw,140px) var(--pad)}
 .gate::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(23,19,32,.95),rgba(23,19,32,.74) 34%,transparent 62%),linear-gradient(var(--ink),transparent 20%,transparent 80%,var(--ink))}
-.gate .bg{object-position:72% 50%}
+.gate .bg{object-position:72% 50%}.gate .ico{width:clamp(96px,9vw,148px)}
 .gate div{max-width:560px;display:grid;gap:24px;justify-items:start}
 footer{background:var(--ink);padding:30px var(--pad) 44px;display:flex;flex-wrap:wrap;gap:12px 34px;align-items:center;font-size:.9em;color:#d6c8ad}
 footer img{width:150px}footer p{margin-left:auto}
-footer a:hover{color:var(--gold)}
+footer a{padding:9px 0}footer a:hover{color:var(--gold)}
 
 /* scenes ease in where the browser supports it; everything is visible without it */
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
@@ -221,10 +255,10 @@ footer a:hover{color:var(--gold)}
 
 @media(max-width:899px){
   .top nav{display:none}.top .get{margin-left:auto}
-  .hero{height:auto;min-height:0;max-height:none;aspect-ratio:auto;height:min(100svh,860px);min-height:620px}
-  .hero .mid{top:11%;width:90vw;gap:14px}
-  .hero .city{object-position:64% 30%}
-  .fighter{height:min(47%,84vw)}.fighter.l{left:-24%}.fighter.r{right:-24%}.hero .mid::before{inset:34% -8% -12%}
+  .screens header{grid-template-columns:auto 1fr;gap:16px}.screens header .ico{width:84px}.screens .inked{font-size:clamp(36px,9.6vw,64px)}.flip{display:none}
+  .screens header>div:nth-child(2){display:contents}.screens header .lede{grid-column:1/-1;margin:0}
+  .reel{scroll-snap-type:x mandatory;gap:14px}.reel li{flex-basis:min(70vw,300px)}
+  .zoom .arrow{top:auto;margin:0;bottom:-70px}.zoom .p{left:0}.zoom .n{left:70px;right:auto}.zoom .x{right:0;top:auto;bottom:-70px}.zoom p{font-size:24px;margin-top:12px}.zoom img{height:min(74svh,calc(88vw*1720/840))}.zoom{top:-60px}
   .duel header,.descent header{grid-template-columns:1fr;align-items:start}
   .table{aspect-ratio:auto;grid-template-columns:1fr 1fr;background-image:url(/assets/v2/mat-tall-800.webp);padding-top:24px}
   .side{height:auto;align-self:stretch;padding-top:118px;overflow:hidden;border-bottom:4px solid #120d18}.side>img{width:112%}.side.foe>img{margin-left:-12%}.side.me>img{margin-left:0}
@@ -250,33 +284,76 @@ footer a:hover{color:var(--gold)}
   .gate::before{background:linear-gradient(var(--ink),transparent 18%,transparent 26%,rgba(23,19,32,.93) 56%,var(--ink))}
   footer p{margin-left:0;width:100%}
 }
-@media(min-width:520px) and (max-width:899px){.fighter.l{left:-6%}.fighter.r{right:-6%}.hero .mid{width:min(80vw,560px)}.cap .txt{width:560px;flex:0 0 560px}.cap{max-width:640px;margin:auto}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}html{scroll-behavior:auto}#embers{display:none}}
+@media(min-width:520px) and (max-width:899px){.cap .txt{width:560px;flex:0 0 560px}.cap{max-width:640px;margin:auto}}
+@media(max-width:700px){
+  .fg{height:min(38vh,78vw)}.fg.l{left:-22%}.fg.r{right:-22%}
+  #a{width:86vw;top:5.5svh;height:82svh;align-content:space-between}#a::before{bottom:auto;height:30%}
+  #b{bottom:auto;top:max(64px,8.5svh)}#b p{font-size:clamp(34px,10vw,44px)}
+  .store{gap:12px}.store .ico{width:54px}.store .get.big{font-size:clamp(17px,4.9vw,21px);padding:.66em .95em .72em}
+  .hint{bottom:calc(100lvh - 100svh + 10px);gap:0}
+  .top:not(.on) .get{visibility:hidden}.top .home .ico{width:36px}.top .mark{width:112px}
+}
+/* phone on its side */
+@media(max-height:480px) and (min-width:701px){
+  #a{top:14px;width:46vh}#a,.buy{gap:8px}#b{bottom:10px}#b p{font-size:34px}.hint{bottom:4px;font-size:.8em}.hint svg{width:18px}
+  .store .ico{width:44px}.store .get.big{font-size:17px}.top:not(.on) .get{visibility:hidden}.fg{height:86vh}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <div class="top" id="top">
-  <a href="#hero" aria-label="Hexbound, back to top"><img class="mark" src="/assets/v2/wordmark-420.webp" width="400" height="131" alt=""></a>
+  <a class="home" href="#hero" aria-label="Hexbound, back to top"><img class="ico" src="/assets/v3/icon-96.webp" width="96" height="96" alt=""><img class="mark" src="/assets/v2/wordmark-420.webp" width="400" height="131" alt=""></a>
   <nav aria-label="Sections">
-    <a href="#duel">Duel</a><a href="#heroes">Heroes</a><a href="#descent">The Descent</a><a href="#bosses">Bosses</a><a href="#town">Town</a>
+    <a href="#screens">Screens</a><a href="#duel">Duel</a><a href="#heroes">Heroes</a><a href="#descent">The Descent</a><a href="#bosses">Bosses</a><a href="#town">Town</a>
   </nav>
   <a class="get" href="https://apps.apple.com/app/id6760667613">Get the game</a>
 </div>
 
 <main>
 <section class="hero" id="hero">
-  <img class="city" src="/assets/v2/city-2064.webp" srcset="/assets/v2/city-1100.webp 1100w, /assets/v2/city-2064.webp 2064w" sizes="max(100vw, 179vh)" width="2064" height="1152" alt="A gothic city under a red moon, its arena burning at the centre" fetchpriority="high">
-  <img class="fighter l" src="/assets/v2/queen-760.webp" srcset="/assets/v2/queen-460.webp 460w, /assets/v2/queen-760.webp 709w" sizes="(max-width:899px) 84vw, 55vw" width="709" height="720" alt="Hellblade Queen, a demon warrior with a burning sword">
-  <img class="fighter r" src="/assets/v2/king-768.webp" srcset="/assets/v2/king-460.webp 460w, /assets/v2/king-768.webp 720w" sizes="(max-width:899px) 84vw, 55vw" width="720" height="707" alt="Bone King, a crowned skeleton warrior">
-  <canvas id="embers" aria-hidden="true"></canvas>
-  <div class="mid">
-    <h1><img src="/assets/v2/wordmark-1020.webp" width="972" height="318" alt="Hexbound" fetchpriority="high"></h1>
-    <p class="say">Two fighters. Four dice.<br>One walks out.</p>
-    <a class="get big" href="https://apps.apple.com/app/id6760667613"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.8 1.3 10.35.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.39.81 1.4-.02 2.29-1.27 3.14-2.53.99-1.45 1.4-2.85 1.42-2.93-.03-.01-2.72-1.04-2.74-4.13zM14.47 4.9c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.18 1.15.09 2.33-.59 3.04-1.45z"/></svg>Download on the App Store</a>
-    <small>Free on iPhone. Rated 18+.</small>
+  <div class="stage" id="stage">
+    <picture><source media="(max-width:700px)" srcset="/assets/v3/still-phone.webp"><img id="still" src="/assets/v3/still-wide.webp" width="2000" height="1125" alt="A torchlit castle gate at night, the burning arena behind the wall, under a huge yellow moon" fetchpriority="high"></picture>
+    <canvas id="gl" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+    <img class="fg l" id="L" src="/assets/v2/queen-760.webp" width="709" height="720" alt="Hellblade Queen, a demon warrior with a burning sword" fetchpriority="low">
+    <img class="fg r" id="R" src="/assets/v2/king-768.webp" width="720" height="707" alt="Bone King, a crowned skeleton warrior" fetchpriority="low">
+    <div class="end"></div>
+    <div class="t" id="a">
+      <h1><img src="/assets/v2/wordmark-1020.webp" width="972" height="318" alt="Hexbound" fetchpriority="high"></h1>
+      <div class="buy"><div class="store"><img class="ico" src="/assets/v3/icon-360.webp" width="360" height="360" alt="Hexbound app icon"><a class="get big" href="https://apps.apple.com/app/id6760667613"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.8 1.3 10.35.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.39.81 1.4-.02 2.29-1.27 3.14-2.53.99-1.45 1.4-2.85 1.42-2.93-.03-.01-2.72-1.04-2.74-4.13zM14.47 4.9c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.18 1.15.09 2.33-.59 3.04-1.45z"/></svg>Download on the App Store</a></div><small>Free on iPhone. Rated 18+.</small></div>
+    </div>
+    <div class="t" id="b"><p>Two fighters. Four dice.<br>One walks out.</p><div class="store"><img class="ico" src="/assets/v3/icon-360.webp" width="360" height="360" alt="Hexbound app icon"><a class="get big" href="https://apps.apple.com/app/id6760667613"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.8 1.3 10.35.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.39.81 1.4-.02 2.29-1.27 3.14-2.53.99-1.45 1.4-2.85 1.42-2.93-.03-.01-2.72-1.04-2.74-4.13zM14.47 4.9c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.18 1.15.09 2.33-.59 3.04-1.45z"/></svg>Download on the App Store</a></div></div>
+    <div class="hint" id="hint">Enter the city<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></div>
   </div>
-  <svg class="tear" viewBox="0 0 1600 64" preserveAspectRatio="none" aria-hidden="true" data-tear></svg>
+</section>
+<script>/* decide before first paint, so the page never jumps */
+(()=>{const c=document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:!/[?&]force3d/.test(location.search)});
+if(c&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connection||{}).saveData){c.getExtension('WEBGL_lose_context')?.loseContext();document.getElementById('hero').classList.add('live');const s=document.createElement('script');s.src='/assets/v3/gate-scene.js';document.head.append(s)}})()</script>
+
+<section class="screens" id="screens">
+  <header>
+    <img class="ico" src="/assets/v3/icon-360.webp" width="360" height="360" alt="Hexbound app icon: a grinning green goblin in a hexagonal frame" loading="lazy">
+    <div><h2 class="inked">See what you're walking into</h2><p class="lede">Real screens from the game. Tap one to get closer.</p></div>
+    <div class="flip"><button class="arrow" id="rp" aria-label="Previous screens"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button class="arrow" id="rn" aria-label="More screens"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div>
+  </header>
+  <ul class="reel" id="reel" tabindex="0" aria-label="Game screens">
+    <li><button class="shot" aria-label="Enlarge: Pick who walks in"><img src="/assets/v3/shots/gate-440.webp" srcset="/assets/v3/shots/gate-440.webp 440w, /assets/v3/shots/gate-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="Hero select screen with the goblin warrior Degon on a framed card" loading="lazy"></button><h3>Pick who walks in</h3><p>Swipe through your heroes, then open the gate.</p></li>
+    <li><button class="shot" aria-label="Enlarge: Roam the city"><img src="/assets/v3/shots/city-440.webp" srcset="/assets/v3/shots/city-440.webp 440w, /assets/v3/shots/city-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="City map with the arena lit by torches under a yellow moon" loading="lazy"></button><h3>Roam the city</h3><p>Arena, dungeons, shops, and a moon that watches all of it.</p></li>
+    <li><button class="shot" aria-label="Enlarge: Duel on the dice"><img src="/assets/v3/shots/duel-440.webp" srcset="/assets/v3/shots/duel-440.webp 440w, /assets/v3/shots/duel-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="Duel screen with the word CRIT over the attack and guard dice" loading="lazy"></button><h3>Duel on the dice</h3><p>A crit for 118. The answer is blocked.</p></li>
+    <li><button class="shot" aria-label="Enlarge: Choose a tunnel"><img src="/assets/v3/shots/tunnels-440.webp" srcset="/assets/v3/shots/tunnels-440.webp 440w, /assets/v3/shots/tunnels-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="The Descent: three dark tunnels, one with glowing eyes" loading="lazy"></button><h3>Choose a tunnel</h3><p>Mystery, monster or darkness. Light a torch if you must know.</p></li>
+    <li><button class="shot" aria-label="Enlarge: Follow the red ink"><img src="/assets/v3/shots/map-440.webp" srcset="/assets/v3/shots/map-440.webp 440w, /assets/v3/shots/map-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="Parchment map of the Ossuary with the path drawn in red" loading="lazy"></button><h3>Follow the red ink</h3><p>Your route through the Ossuary, down to the sealed gate.</p></li>
+    <li><button class="shot" aria-label="Enlarge: Meet the Bone King"><img src="/assets/v3/shots/boneking-440.webp" srcset="/assets/v3/shots/boneking-440.webp 440w, /assets/v3/shots/boneking-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="Boss fight against a crowned skeleton in a purple cloak" loading="lazy"></button><h3>Meet the Bone King</h3><p>Guardian of the first depth. Nobody flees from him.</p></li>
+    <li><button class="shot" aria-label="Enlarge: Take one relic"><img src="/assets/v3/shots/slain-440.webp" srcset="/assets/v3/shots/slain-440.webp 440w, /assets/v3/shots/slain-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="Guardian Slain screen with gold, experience and a choice of relics" loading="lazy"></button><h3>Take one relic</h3><p>Gold in the bag, one relic on the belt, then up or deeper.</p></li>
+    <li><button class="shot" aria-label="Enlarge: Dress for murder"><img src="/assets/v3/shots/hero-440.webp" srcset="/assets/v3/shots/hero-440.webp 440w, /assets/v3/shots/hero-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="Hero inventory with ten equipped items around the portrait" loading="lazy"></button><h3>Dress for murder</h3><p>Ten slots of gear, plus runes for your dice.</p></li>
+    <li><button class="shot" aria-label="Enlarge: Train on monsters"><img src="/assets/v3/shots/spider-440.webp" srcset="/assets/v3/shots/spider-440.webp 440w, /assets/v3/shots/spider-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="Training Camp stage three, a huge green cave spider" loading="lazy"></button><h3>Train on monsters</h3><p>Ten stages in the camp. The third one has eight legs.</p></li>
+    <li><button class="shot" aria-label="Enlarge: Grow the tree"><img src="/assets/v3/shots/talents-440.webp" srcset="/assets/v3/shots/talents-440.webp 440w, /assets/v3/shots/talents-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="Talent tree with the first nodes lit in gold" loading="lazy"></button><h3>Grow the tree</h3><p>Spend a point, light the next node.</p></li>
+    <li><button class="shot" aria-label="Enlarge: Change your face"><img src="/assets/v3/shots/looks-440.webp" srcset="/assets/v3/shots/looks-440.webp 440w, /assets/v3/shots/looks-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="Appearance screen with a grid of hero portraits" loading="lazy"></button><h3>Change your face</h3><p>A wardrobe of portraits, from knight to lunatic.</p></li>
+    <li><button class="shot" aria-label="Enlarge: Open the crate"><img src="/assets/v3/shots/market-440.webp" srcset="/assets/v3/shots/market-440.webp 440w, /assets/v3/shots/market-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="Black Market crate claimed, with a pile of gold" loading="lazy"></button><h3>Open the crate</h3><p>One a day at the Black Market. Nobody asks where it came from.</p></li>
+  </ul>
+  <dialog class="zoom" id="zoom" aria-label="Game screen"><img alt=""><p></p>
+    <button class="arrow p" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button class="arrow n" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button><button class="arrow x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </dialog>
 </section>
 
 <section class="duel" id="duel">
@@ -350,6 +427,7 @@ footer a:hover{color:var(--gold)}
 <section class="gate">
   <img class="bg" src="/assets/v2/gate-2064.webp" srcset="/assets/v2/gate-1100.webp 1100w, /assets/v2/gate-2064.webp 2064w" sizes="max(100vw, 179vh)" alt="A caped fighter walks toward a burning arena gate" loading="lazy">
   <div>
+    <img class="ico" src="/assets/v3/icon-360.webp" width="360" height="360" alt="" loading="lazy">
     <h2 class="inked">The gate is open</h2>
     <p>Hexbound is free to play, with optional purchases. It needs an iPhone on iOS 17 or later and an internet connection.</p>
     <a class="get big" href="https://apps.apple.com/app/id6760667613">Download on the App Store</a>
@@ -375,21 +453,22 @@ document.querySelectorAll('[data-tear]').forEach((s,k)=>{
   s.innerHTML=`<path d="${p}V64Z" fill="#171320"/>`;
 });
 
-/* header + hero parallax */
+/* header: the mark appears once the logo has gone, the solid bar once the hero is over */
 const top_=$('#top'),hero=$('#hero');let q=0;
-const onScroll=()=>{q=0;top_.classList.toggle('on',scrollY>innerHeight*.55);if(!calm&&scrollY<innerHeight)hero.style.setProperty('--sy',(scrollY/innerHeight).toFixed(3))};
-addEventListener('scroll',()=>{q||(q=requestAnimationFrame(onScroll))},{passive:true});onScroll();
-if(!calm&&matchMedia('(hover:hover)').matches)hero.addEventListener('pointermove',e=>hero.style.setProperty('--mx',(e.clientX/innerWidth*2-1).toFixed(3)),{passive:true});
+const onScroll=()=>{q=0;const y=scrollY;top_.classList.toggle('in',y>innerHeight*.55);top_.classList.toggle('on',y>hero.offsetHeight-innerHeight*.9&&y>innerHeight*.1)};
+addEventListener('scroll',()=>{q||(q=requestAnimationFrame(onScroll))},{passive:true});addEventListener('resize',onScroll);onScroll();
 
-/* embers: drawn only while the hero is on screen */
-if(!calm){
-  const c=$('#embers'),x=c.getContext('2d');let W,H,on=false;
-  const size=()=>{W=c.width=c.offsetWidth;H=c.height=c.offsetHeight};size();addEventListener('resize',size);
-  const n=innerWidth<900?26:60,P=Array.from({length:n},()=>({x:Math.random(),y:Math.random(),v:.0006+Math.random()*.0016,s:1+Math.random()*2.6,p:Math.random()*9}));
-  const draw=t=>{if(!on)return;x.clearRect(0,0,W,H);for(const e of P){e.y-=e.v;if(e.y<-.02){e.y=1.02;e.x=Math.random()}
-    x.globalAlpha=.35+.6*Math.abs(Math.sin(t/420+e.p));x.fillStyle=e.p>5?'#ff7a24':'#ffc25e';const a=(e.x+Math.sin(t/1600+e.p)*.012)*W;x.fillRect(a,e.y*H,e.s,e.s*1.7)}requestAnimationFrame(draw)};
-  new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on&&!was)requestAnimationFrame(draw)}).observe(hero);
-}
+/* screens: native sideways scroll, arrows, and a closer look */
+{const reel=$('#reel'),li=[...reel.children],z=$('#zoom'),zi=z.querySelector('img'),zp=z.querySelector('p');let at=0;
+const step=d=>reel.scrollBy({left:d*Math.max(1,Math.floor(reel.clientWidth*.7/li[0].offsetWidth))*(li[1].offsetLeft-li[0].offsetLeft),behavior:calm?'auto':'smooth'});
+$('#rp').onclick=()=>step(-1);$('#rn').onclick=()=>step(1);
+const ends=()=>{$('#rp').disabled=reel.scrollLeft<8;$('#rn').disabled=reel.scrollLeft>reel.scrollWidth-reel.clientWidth-8};reel.addEventListener('scroll',ends,{passive:true});addEventListener('resize',ends);ends();
+const set=i=>{at=(i+li.length)%li.length;const m=li[at].querySelector('img');zi.src=m.src.replace('-440','-840');zi.alt=m.alt;zp.textContent=li[at].querySelector('h3').textContent};
+li.forEach((e,i)=>e.querySelector('button').onclick=()=>{set(i);z.showModal()});
+z.querySelector('.p').onclick=()=>set(at-1);z.querySelector('.n').onclick=()=>set(at+1);z.querySelector('.x').onclick=()=>z.close();
+z.addEventListener('click',e=>{if(e.target===z)z.close()});z.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')set(at-1);if(e.key==='ArrowRight')set(at+1)});
+let tx=0;z.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});z.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>45)set(at+(d<0?1:-1))},{passive:true});
+z.addEventListener('close',()=>li[at].scrollIntoView({inline:'nearest',block:'nearest'}))}
 
 /* dice duel: a cut-down version of the game's rules */
 const Z=['head','chest','legs'],POSE=[[[0,0],[0,180]],[[0,-90],[0,90]],[[-90,0],[90,0]]];
