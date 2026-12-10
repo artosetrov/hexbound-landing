@@ -84,8 +84,9 @@ section{position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;isolation:isolate;background:#12162a}
 .hero:not(.live) .stage{height:100svh}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#gl{opacity:0;transition:opacity .9s}.stage.ready #gl{opacity:1}
-#still{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transform-origin:50% 74%}
+#gl{opacity:0;transition:opacity .5s}.stage.ready #gl{opacity:1}
+/* sized by the same rule as the wall in the scene, so the scene fades in exactly on top of it */
+#still{--wh:max(80vh,44.123vw);position:absolute;width:calc(var(--wh)*2.2667);height:calc(var(--wh)*1.25);left:calc(50% - var(--wh)*1.13335);top:calc(81.5vh - var(--wh)*1.01875);max-width:none;object-fit:cover;transform-origin:50% 74%}
 .fg{position:absolute;bottom:-1%;height:min(74vh,42vw);width:auto;max-width:none;will-change:transform;filter:drop-shadow(0 0 2px #0b0912) drop-shadow(0 0 26px rgba(8,7,14,.7));visibility:hidden}
 .fg.l{left:max(-5%,calc(50vw - 960px))}.fg.r{right:max(-5%,calc(50vw - 960px))}
 .t{position:absolute;left:50%;transform:translateX(-50%);display:grid;justify-items:center;justify-content:center;gap:2vh;text-align:center;will-change:transform,opacity}
@@ -286,6 +287,7 @@ footer a{padding:9px 0}footer a:hover{color:var(--gold)}
 }
 @media(min-width:520px) and (max-width:899px){.cap .txt{width:560px;flex:0 0 560px}.cap{max-width:640px;margin:auto}}
 @media(max-width:700px){
+  #still{top:0;height:100%;width:max(100%,61.6vh);left:calc(50% - max(100%,61.6vh)/2)}
   .fg{height:min(38vh,78vw)}.fg.l{left:-22%}.fg.r{right:-22%}
   #a{width:86vw;top:5.5svh;height:82svh;align-content:space-between}#a::before{bottom:auto;height:30%}
   #b{bottom:auto;top:max(64px,8.5svh)}#b p{font-size:clamp(34px,10vw,44px)}
@@ -314,7 +316,7 @@ footer a{padding:9px 0}footer a:hover{color:var(--gold)}
 <main>
 <section class="hero" id="hero">
   <div class="stage" id="stage">
-    <picture><source media="(max-width:700px)" srcset="/assets/v3/still-phone.webp"><img id="still" src="/assets/v3/still-wide.webp" width="2000" height="1125" alt="A torchlit castle gate at night, the burning arena behind the wall, under a huge yellow moon" fetchpriority="high"></picture>
+    <picture><source media="(max-width:700px)" srcset="/assets/v3/still-phone.webp"><img id="still" src="/assets/v3/still-wide.webp" width="2176" height="1200" alt="A torchlit castle gate at night, the burning arena behind the wall, under a huge yellow moon" fetchpriority="high"></picture>
     <canvas id="gl" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
     <img class="fg l" id="L" src="/assets/v2/queen-760.webp" width="709" height="720" alt="Hellblade Queen, a demon warrior with a burning sword" fetchpriority="low">
     <img class="fg r" id="R" src="/assets/v2/king-768.webp" width="720" height="707" alt="Bone King, a crowned skeleton warrior" fetchpriority="low">

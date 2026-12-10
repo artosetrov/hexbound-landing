@@ -56,6 +56,8 @@ const GR=[.32323,.47056,.35355,.46506];
 const HZ=[.17,.20,.34];
 function scene(t){
   const p=P,ph=W<700,CE=1.62;
+  /* on wide screens the moon and the hill hang on the wall's own scale, so the still picture matches at any size */
+  const wh=Math.max(H*(ph?.72:.80),W*1.04/2.357),wide=W/H>=1.2;
   /* camera position along the street; eases in at the gate and settles on the street */
   const c=mix(0,CE,sm(p,.02,.80)*.94+cl((p-.02)/.98)*.06);
   const vx=W/2-mx*6,vy=mix(H*(ph?.80:.815),H*(ph?.50:.50),sm(c,.45,1.25))-my*4;
@@ -67,7 +69,7 @@ function scene(t){
   const fl=s=>.86+.09*Math.sin(t*2.1+s)+.05*Math.sin(t*3.7+s*2);
   /* sky at lower resolution */
   gl.disable(gl.BLEND);gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.viewport(0,0,fw,fh);const inC=sm(c,1.0,1.4);
-  const br=.80+.12*Math.sin(t*.39)+.08*Math.sin(t*.24+1),mr=(ph?mix(.115,.095,sm(c,.2,1.6)):.175)*H*(1+.012*Math.sin(t*.39)),mX=(ph?.5:mix(.205,.175,sm(c,.2,1.6)))*W-mx*5,mY=mix(ph?.275:.245,ph?.15:.20,sm(c,.2,1.6))*H-my*3;
+  const br=.80+.12*Math.sin(t*.39)+.08*Math.sin(t*.24+1),mk=sm(c,.2,1.6),mr=(wide?wh*mix(.2188,.205,mk):(ph?mix(.115,.095,mk):.175)*H)*(1+.012*Math.sin(t*.39)),mX=(wide?W/2-wh*mix(.6687,.72,mk):(ph?.5:mix(.205,.175,mk))*W)-mx*5,mY=(wide?mix(H*.815-wh*.7125,H*.20,mk):mix(ph?.275:.245,ph?.15:.20,mk)*H)-my*3;
   q(SKY,0,H,W,-H,u=>{gl.uniform2f(u.S,fw,fh);gl.uniform2f(u.M,mX/W,1-mY/H);gl.uniform1f(u.t,t);gl.uniform1f(u.r,mr/H);gl.uniform1f(u.br,br)});
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);
   const pic=(k,x,y,w,al,tone,moon)=>{const a=A[k],h=w*a.h/a.w;if(x>W||x+w<0||y>H||y+h<0||al<.01)return;gl.bindTexture(gl.TEXTURE_2D,a.x);q(PIC,x,y,w,h,u=>{gl.uniform1i(u.T,0);gl.uniform1f(u.al,al);gl.uniform1f(u.tone,tone);gl.uniform1f(u.moon,moon);gl.uniform3f(u.M,mX,mY,mr)})};
@@ -76,8 +78,8 @@ function scene(t){
   const sky=()=>{gl.disable(gl.BLEND);gl.bindTexture(gl.TEXTURE_2D,ft);q(BLT,0,0,W,H,u=>gl.uniform1i(u.T,0));gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);const e=mr*A.moon.w/A.moon.w*1.0137;pic('moon',mX-e,mY-e,e*2,1,1,1);clouds(CL)};
   sky();
   /* the city on its hill, seen over the wall */
-  const wh=Math.max(H*(ph?.72:.80),W*1.04/2.357),ww=wh*2.357,sw=persp(1),wallOn=c<.93,out=sm(sw,6.2,8.6);
-  if(c<.9){const s=1+c*.16,w=Math.max(W*1.36,H*(ph?1.45:1.5))*s,ax=ph?.5:.735,x=W*ax-w*.515+shift(6),y=H*(ph?.39:.255)-c*c*H*.42-w*.558*.05;
+  const ww=wh*2.357,sw=persp(1),wallOn=c<.93,out=sm(sw,6.2,8.6);
+  if(c<.9){const s=1+c*.16,w=(wide?wh*3.083:Math.max(W*1.36,H*(ph?1.45:1.5)))*s,ax=ph?.5:.735,x=(wide?W/2+wh*.5327:W*ax)-w*.515+shift(6),y=(wide?H*.815-wh*.70:H*(ph?.39:.255))-c*c*H*.42-w*.558*.05;
     img('hill',x,y,w,{haze:.20,dark:.90,seed:3});glow(x+w*.515,y+w*.14,w*.20,.30*fl(3));clouds(CF,1-sm(c,.5,.85));fog(y+w*.20,H*.50,.35,1.1,2)}
   /* street level */
   const ve=persp(1)>0?1:1;
