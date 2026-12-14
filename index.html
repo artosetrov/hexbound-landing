@@ -156,14 +156,14 @@ section{position:relative}
 .bowl{align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;padding:4cqw 0 3.6cqw;z-index:3}
 /* the game's arena table: the sand floor with the defender's mat on it (Bone King is a warrior: Blood Duel) */
 .side{z-index:4}.side>img{pointer-events:none}
-.bowl .log,.bowl #throw{position:relative;z-index:5}
-.board{position:relative;width:min(104%,660px);aspect-ratio:1693/1282;padding:13% 13% 12.4%;display:grid;place-items:center;isolation:isolate}
-.board::before{content:"";position:absolute;inset:0;z-index:-1;background:url(/assets/v3/duel/board-wide-1200.webp) center/100% 100%;transform:perspective(1100px) rotateX(10deg);--fe:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);--fv:linear-gradient(transparent,#000 9%,#000 91%,transparent);-webkit-mask:var(--fe),var(--fv);-webkit-mask-composite:source-in;mask:var(--fe),var(--fv);mask-composite:intersect;filter:drop-shadow(0 14px 18px rgba(8,8,12,.7))}
-.rb.round{position:absolute;left:50%;top:13.6%;translate:-50% -50%;z-index:2}
+.table>.bowl{z-index:auto}.board{z-index:2}.bowl .log,.bowl #throw{position:relative;z-index:5}
+.board{position:relative;width:min(112%,720px);aspect-ratio:1853/1142;padding:8.4% 16.2% 7.6%;display:grid;place-items:center;isolation:isolate}
+.board::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:4px;background:url(/assets/v3/duel/board-wide-1200.webp) center/100% 100%;box-shadow:0 0 0 2px #120d18,0 16px 24px -4px rgba(8,8,12,.8)}
+.rb.round{position:absolute;left:50%;top:13.1%;translate:-50% -50%;z-index:2}
 .dice{display:grid;grid-template-columns:auto auto auto;grid-template-areas:"ya c0 kg" "yg c1 ka";gap:2cqw 1.4cqw;justify-content:center;align-items:start;padding-top:.6cqw}
 .ya{grid-area:ya}.kg{grid-area:kg}.yg{grid-area:yg}.ka{grid-area:ka}.c0{grid-area:c0}.c1{grid-area:c1}
 .dw{position:relative;display:grid;justify-items:center;gap:1.2cqw}
-.die{--s:clamp(46px,6.2cqw,94px);position:relative;width:var(--s);height:var(--s);perspective:calc(var(--s)*5)}
+.die{--s:clamp(46px,5.9cqw,90px);position:relative;width:var(--s);height:var(--s);perspective:calc(var(--s)*5)}
 .die::after{content:"";position:absolute;left:4%;right:-4%;bottom:-13%;height:24%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(20,10,6,.6),transparent);transition:transform .35s,opacity .35s}
 .dw.hop .die{animation:hop .95s cubic-bezier(.3,.1,.3,1) both}
 .dw.hop .die::after{animation:hopsh .95s cubic-bezier(.3,.1,.3,1) both}
@@ -312,8 +312,8 @@ footer a{padding:9px 0}footer a:hover{color:var(--gold)}
   .side.me{grid-area:1/1}.side.foe{grid-area:1/2}.bowl{grid-area:2/1/3/3;gap:16px;padding:22px 0 44px}
   .bar{top:62px;left:38px;right:8px}.foe .bar{left:8px;right:38px}
   .dice{gap:22px 8px}.die{--s:70px}.dw{gap:10px}.rb{font-size:11.5px;padding-inline:1em}.chip{min-width:76px;margin-bottom:22px}.chip b{font-size:10px}.chip em{font-size:24px}.chip.crit em{font-size:34px}.chip.crit{min-width:84px}
-  .bar b{font-size:16px;gap:5px}.lv{font-size:9.5px!important;padding:.3em .35em .25em}.me-d .seal{left:-1.05em}.foe-d .seal{right:-1.05em}.seal{font-size:8.5px;z-index:1}.board{width:min(106%,430px);aspect-ratio:1282/1693;padding:17.2% 17.2% 16%}.board::before{background-image:url(/assets/v3/duel/board-tall-640.webp);transform:perspective(900px) rotateX(8deg)}.rb.round{top:13.2%}
-  .dice{grid-template-columns:auto auto;grid-template-areas:"kg ka" "c0 c1" "ya yg";gap:14px 26px;padding-top:6px}.foe-d .rb{order:-1}.chip{margin:0}.lv{font-size:11px}.bar i{height:16px}.bar i span{font-size:11px}.pop{font-size:40px}.pop.crit{font-size:52px}
+  .bar b{font-size:16px;gap:5px}.lv{font-size:9.5px!important;padding:.3em .35em .25em}.me-d .seal{left:-1.05em}.foe-d .seal{right:-1.05em}.seal{font-size:8.5px;z-index:1}.board{width:min(94%,420px);aspect-ratio:1142/1853;padding:27% 12% 25%}.board::before{background-image:url(/assets/v3/duel/board-tall-640.webp)}.rb.round{top:16.2%}
+  .dice{grid-template-columns:auto auto;grid-template-areas:"kg ka" "c0 c1" "ya yg";gap:14px 16px;padding-top:6px}.foe-d .rb{order:-1}.chip{margin:0}.lv{font-size:11px}.bar i{height:16px}.bar i span{font-size:11px}.pop{font-size:40px}.pop.crit{font-size:52px}
   .log{font-size:19px;padding:0 34px;min-height:4em}.slain{width:88%;top:28%}
   .heroes{padding-top:60px;min-height:0;align-items:start}
   .heroes .who{gap:16px}
