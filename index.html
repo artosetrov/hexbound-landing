@@ -126,6 +126,19 @@ section{position:relative}
 .zoom .arrow{position:absolute;top:50%;margin-top:-30px}.zoom .p{left:-96px}.zoom .n{right:-96px}
 .zoom .x{position:absolute;right:-96px;top:0}
 
+/* ── trailer: a silent loop in a frame, the full cut with sound on demand ── */
+.trailer{background:var(--ink);padding:clamp(48px,6vw,104px) var(--pad) clamp(8px,2vw,24px)}
+.trailer header{display:grid;justify-items:center;gap:.45em;text-align:center;margin:0 auto clamp(22px,2.6vw,40px)}
+.film{position:relative;max-width:min(1280px,calc((100svh - 230px)*16/9));margin:0 auto;aspect-ratio:16/9;border:4px solid #120d18;border-radius:18px;overflow:hidden;background:#0c0a12 center/cover;
+  box-shadow:0 0 0 3px #8f7444,0 0 0 7px #120d18,0 26px 40px -10px rgba(6,4,10,.75)}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.film .play{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:radial-gradient(closest-side,rgba(12,10,20,.5),transparent);transition:opacity .25s}
+.film .play i{width:clamp(72px,7.4vw,112px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:3px solid #120d18;background:#3a2c46;box-shadow:inset 0 0 0 3px #a5843f,0 5px 0 #120d18;transition:background .15s,translate .15s}
+.film .play i svg{width:40%;margin-left:9%;fill:var(--bone)}
+.film .play b{font:400 clamp(24px,2.2vw,36px)/1 Pirata,serif;text-shadow:0 2px 0 #120d18,0 0 14px #120d18}
+.film .play:hover i{background:#573f68}.film .play:active i{translate:0 3px}
+.film.on .play{opacity:0;pointer-events:none}
+
 /* ── duel ── */
 .duel{background:var(--ink);padding:clamp(64px,8vw,128px) var(--pad) clamp(90px,10vw,170px)}
 .duel header{display:grid;grid-template-columns:1.05fr 1fr;gap:24px clamp(24px,5vw,90px);align-items:end;max-width:1500px;margin:0 auto clamp(28px,4vw,56px)}
@@ -356,7 +369,7 @@ footer a{padding:9px 0}footer a:hover{color:var(--gold)}
 <div class="top" id="top">
   <a class="home" href="#hero" aria-label="Hexbound, back to top"><img class="ico" src="/assets/v3/icon-96.webp" width="96" height="96" alt=""><img class="mark" src="/assets/v2/wordmark-420.webp" width="400" height="131" alt=""></a>
   <nav aria-label="Sections">
-    <a href="#screens">Screens</a><a href="#duel">Duel</a><a href="#heroes">Heroes</a><a href="#descent">The Descent</a><a href="#bosses">Bosses</a><a href="#town">Town</a>
+    <a href="#trailer">Trailer</a><a href="#screens">Screens</a><a href="#duel">Duel</a><a href="#heroes">Heroes</a><a href="#descent">The Descent</a><a href="#bosses">Bosses</a><a href="#town">Town</a>
   </nav>
   <a class="get" href="https://apps.apple.com/app/id6760667613">Get the game</a>
 </div>
@@ -380,6 +393,14 @@ footer a{padding:9px 0}footer a:hover{color:var(--gold)}
 <script>/* decide before first paint, so the page never jumps */
 (()=>{const c=document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:!/[?&]force3d/.test(location.search)});
 if(c&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connection||{}).saveData){c.getExtension('WEBGL_lose_context')?.loseContext();document.getElementById('hero').classList.add('live');const s=document.createElement('script');s.src='/assets/v3/gate-scene.js';document.head.append(s)}})()</script>
+
+<section class="trailer" id="trailer" aria-labelledby="trailer-h">
+  <header><h2 class="inked" id="trailer-h">Watch one walk out</h2><p class="lede">Thirty seconds of the game. Sound on.</p></header>
+  <div class="film" id="film">
+    <video src="/assets/v3/trailer/trailer-1080.mp4" poster="/assets/v3/trailer/poster-1280.webp" width="1920" height="1080" preload="none" playsinline controls aria-label="Hexbound trailer"></video>
+    <button class="play" id="play" hidden><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5Z"/></svg></i><b>Watch the trailer</b></button>
+  </div>
+</section>
 
 <section class="screens" id="screens">
   <header>
@@ -519,6 +540,18 @@ z.querySelector('.p').onclick=()=>set(at-1);z.querySelector('.n').onclick=()=>se
 z.addEventListener('click',e=>{if(e.target===z)z.close()});z.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')set(at-1);if(e.key==='ArrowRight')set(at+1)});
 let tx=0;z.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});z.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>45)set(at+(d<0?1:-1))},{passive:true});
 z.addEventListener('close',()=>li[at].scrollIntoView({inline:'nearest',block:'nearest'}))}
+
+/* trailer: the silent loop plays while the frame is on screen; the button swaps in the full cut with sound */
+{const f=$('#film'),v=f.querySelector('video'),b=$('#play'),T='/assets/v3/trailer/',
+  LOOP=T+(matchMedia('(max-width:900px)').matches?'loop-720.mp4':'loop-1080.mp4'),
+  auto=!calm&&!(navigator.connection||{}).saveData;let film=false,seen=false;
+v.removeAttribute('controls');v.removeAttribute('src');v.muted=true;v.loop=true;b.hidden=false;
+const idle=()=>{film=false;f.classList.remove('on');v.controls=false;v.muted=true;v.loop=true;
+  if(auto){v.src=LOOP;if(seen)v.play().catch(()=>{})}else{v.removeAttribute('src');v.load()}};
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;
+  if(!seen)v.pause();else if(!film&&auto){if(!v.getAttribute('src'))v.src=LOOP;v.play().catch(()=>{})}},{threshold:.25}).observe(f);
+b.onclick=()=>{film=true;f.classList.add('on');v.loop=false;v.muted=false;v.src=T+'trailer-1080.mp4';v.controls=true;v.play().catch(()=>{});v.focus()};
+v.addEventListener('ended',()=>{if(film)idle()})}
 
 /* dice duel: a cut-down version of the game's rules */
 const Z=['head','chest','legs'],POSE=[[[0,0],[0,180]],[[0,-90],[0,90]],[[-90,0],[90,0]]];
