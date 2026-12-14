@@ -27,6 +27,7 @@
 {"@context":"https://schema.org","@type":"MobileApplication","name":"Hexbound: PvP Arena RPG","operatingSystem":"iOS 17.0 or later","applicationCategory":"GameApplication","contentRating":"18+","url":"https://www.hexboundapp.com/","installUrl":"https://apps.apple.com/app/id6760667613","image":"https://www.hexboundapp.com/assets/v2/og.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <style>
+@font-face{font-family:Oswald;src:url(/assets/v3/duel/oswald.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Pirata;src:url(/assets/v2/fonts/pirata.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Grenze;src:url(/assets/v2/fonts/grenze-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Grenze;src:url(/assets/v2/fonts/grenze-600.woff2) format("woff2");font-weight:600;font-display:swap}
@@ -141,20 +142,40 @@ section{position:relative}
 @keyframes struck{30%{filter:brightness(2.2) saturate(.2);transform:translateX(var(--kick,-14px))}}
 .bar{position:absolute;top:11cqw;left:8.5cqw;right:0;z-index:2}
 .foe .bar{left:0;right:8.5cqw;text-align:right}
-.bar b{font:400 clamp(17px,2.5cqw,38px)/1 Pirata,serif;-webkit-text-stroke:.16em #120d18;paint-order:stroke fill;display:block;margin-bottom:.3em;white-space:nowrap}
-.bar i{display:block;height:clamp(9px,1.3cqw,20px);border:2px solid #120d18;border-radius:4px;background:#2a1014;overflow:hidden}
+.bar b{font:400 clamp(17px,2.5cqw,38px)/1 Pirata,serif;-webkit-text-stroke:.16em #120d18;paint-order:stroke fill;display:flex;align-items:center;gap:.35em;margin-bottom:.3em;white-space:nowrap}
+.foe .bar b{flex-direction:row-reverse}
+.lv{font:400 clamp(11px,1cqw,15px)/1 Oswald,sans-serif;letter-spacing:.06em;-webkit-text-stroke:0;color:#f3e6c4;padding:.35em .45em .3em;border-radius:4px;background:linear-gradient(#2a2620,#14120f);box-shadow:inset 0 0 0 1.5px #b58a35,0 2px 3px rgba(8,8,12,.7)}
+.bar i{position:relative;display:block;height:clamp(14px,1.5cqw,22px);border-radius:4px;background:#2a1014;overflow:hidden;box-shadow:0 0 0 2px #120d18,0 0 0 3.5px #8f7444,0 3px 6px rgba(8,8,12,.7)}
 .bar i::after{content:"";display:block;height:100%;width:calc(var(--hp,100)*1%);background:linear-gradient(#ff9b4b,#c5301f);transition:width .45s .1s}
 .foe .bar i::after{margin-left:auto;background:linear-gradient(#b58be8,#6a3fa6)}
-.bowl{align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4cqw;padding:5cqw 0 4cqw;z-index:3}
-.dice{display:grid;grid-template-columns:repeat(2,auto);gap:2.6cqw 7cqw;justify-content:center}
-.dw{display:grid;justify-items:center;gap:1cqw}
-.dw span{font-size:clamp(14px,1.45cqw,21px);line-height:1;text-shadow:0 1px 0 #120d18,0 0 6px #120d18}
-.die{--s:clamp(54px,9cqw,132px);width:var(--s);height:var(--s);perspective:calc(var(--s)*5)}
+.bar i span{position:absolute;inset:0;z-index:1;display:grid;place-items:center;font:400 clamp(11px,1cqw,15px)/1 Oswald,sans-serif;letter-spacing:.05em;color:#f3e6c4;text-shadow:0 1px 0 #120d18,0 0 3px #120d18}
+.pop{position:absolute;z-index:4;left:50%;top:42%;translate:-50% 0;font:400 clamp(34px,5cqw,76px)/1 Pirata,serif;color:#ffd27a;-webkit-text-stroke:.12em #120d18;paint-order:stroke fill;pointer-events:none;animation:pop 1.1s ease-out forwards}
+.pop.crit{color:#ffb347;font-size:clamp(44px,6.6cqw,100px);filter:drop-shadow(0 0 14px rgba(247,183,51,.7))}
+.pop small{display:block;font:400 .3em/1 Oswald,sans-serif;letter-spacing:.2em;text-align:center;-webkit-text-stroke:0;color:#f3e6c4;text-shadow:0 1px 0 #120d18}
+@keyframes pop{0%{opacity:0;transform:translateY(10px) scale(.6)}15%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translateY(-60%)}}
+.bowl{align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;padding:4cqw 0 3.6cqw;z-index:3}
+/* the game's arena table: the sand floor with the defender's mat on it (Bone King is a warrior: Blood Duel) */
+.side{z-index:4}.side>img{pointer-events:none}
+.table>.bowl{z-index:auto}.board{z-index:2}.bowl .log,.bowl #throw{position:relative;z-index:5}
+.board{position:relative;width:min(112%,720px);aspect-ratio:1853/1142;padding:8.4% 16.2% 7.6%;display:grid;place-items:center;isolation:isolate}
+.board::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:4px;background:url(/assets/v3/duel/board-wide-1200.webp) center/100% 100%;box-shadow:0 0 0 2px #120d18,0 16px 24px -4px rgba(8,8,12,.8)}
+.rb.round{position:absolute;left:50%;top:13.1%;translate:-50% -50%;z-index:2}
+.dice{display:grid;grid-template-columns:auto auto auto;grid-template-areas:"ya c0 kg" "yg c1 ka";gap:2cqw 1.4cqw;justify-content:center;align-items:start;padding-top:.6cqw}
+.ya{grid-area:ya}.kg{grid-area:kg}.yg{grid-area:yg}.ka{grid-area:ka}.c0{grid-area:c0}.c1{grid-area:c1}
+.dw{position:relative;display:grid;justify-items:center;gap:1.2cqw}
+.die{--s:clamp(46px,5.9cqw,90px);position:relative;width:var(--s);height:var(--s);perspective:calc(var(--s)*5)}
+.die::after{content:"";position:absolute;left:4%;right:-4%;bottom:-13%;height:24%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(20,10,6,.6),transparent);transition:transform .35s,opacity .35s}
+.dw.hop .die{animation:hop .95s cubic-bezier(.3,.1,.3,1) both}
+.dw.hop .die::after{animation:hopsh .95s cubic-bezier(.3,.1,.3,1) both}
+@keyframes hop{0%{transform:none}30%{transform:translateY(-62%) scale(1.06)}62%{transform:translateY(0)}74%{transform:translateY(-10%)}86%,100%{transform:none}}
+@keyframes hopsh{0%{opacity:1}30%{opacity:.25;transform:scale(.6)}62%,100%{opacity:1;transform:none}}
 .tilt{width:100%;height:100%;transform-style:preserve-3d;transform:translateZ(calc(var(--s)/-2)) rotateX(-17deg) rotateY(21deg)}
 .cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.16,.84,.3,1.03)}
 .f{position:absolute;inset:0;background:var(--t) center/100% 100%;backface-visibility:hidden;display:grid;place-items:center}
 .f::before{content:"";width:66%;height:66%;background:var(--z) center/contain no-repeat}
-.atk{--t:url(/assets/v2/die-attack-260.webp)}.grd{--t:url(/assets/v2/die-guard-260.webp)}
+/* dice skins from the game: obsidian for the Queen, carved bone for the King */
+.me-d.atk{--t:url(/assets/v3/duel/die-queen-attack-260.webp)}.me-d.grd{--t:url(/assets/v3/duel/die-queen-guard-260.webp)}
+.foe-d.atk{--t:url(/assets/v3/duel/die-king-attack-260.webp)}.foe-d.grd{--t:url(/assets/v3/duel/die-king-guard-260.webp)}
 .head{--z:url(/assets/v2/die-head-170.webp)}.chest{--z:url(/assets/v2/die-chest-170.webp)}.legs{--z:url(/assets/v2/die-legs-170.webp)}
 .f:nth-child(1){transform:translateZ(calc(var(--s)/2))}
 .f:nth-child(2){transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
@@ -162,6 +183,31 @@ section{position:relative}
 .f:nth-child(4){transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
 .f:nth-child(5){transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
 .f:nth-child(6){transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+/* forged labels, as on the game's dice table */
+.rb{--top:#2a2620;--bot:#14120f;--n:8px;position:relative;isolation:isolate;display:inline-block;padding:.36em 1.25em .32em;font:400 clamp(11px,1.05cqw,15px)/1 Oswald,sans-serif;letter-spacing:.14em;color:#f3e6c4;text-shadow:0 1px 0 #08080c;white-space:nowrap;filter:drop-shadow(0 3px 3px rgba(8,8,12,.7))}
+.rb::before,.rb::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(0 0,100% 0,calc(100% - var(--n)) 50%,100% 100%,0 100%,var(--n) 50%)}
+.rb::before{background:linear-gradient(#f6dc8c,#d4a537,#6e5018)}
+.rb::after{inset:1.5px;background:linear-gradient(rgba(255,255,255,.08),transparent 50%),linear-gradient(var(--top),var(--bot))}
+.atk .rb,.dw.atk .rb{--top:#7a201a;--bot:#2c0706}.dw.grd .rb{--top:#2c5488;--bot:#0b1729}
+.seal{position:absolute;top:50%;width:2.3em;height:2.3em;margin-top:-1.15em;display:grid;place-items:center;border-radius:50%;font:400 clamp(9px,.85cqw,12px)/1 Oswald,sans-serif;letter-spacing:.04em;color:rgba(8,8,12,.85);background:radial-gradient(circle at 36% 30%,#f6dc8c,#d4a537 55%,#6e5018);box-shadow:inset 0 0 0 1.5px #6e5018,inset 0 0 0 3.5px rgba(212,165,55,.5),0 2px 3px rgba(8,8,12,.7);opacity:0;scale:.4;transition:opacity .25s,scale .3s cubic-bezier(.3,1.6,.5,1)}
+.me-d .seal{left:-1.9em}.foe-d .seal{right:-1.9em}
+.dw.first .seal{opacity:1;scale:1}
+.chip{--top:#2a2620;--bot:#14120f;position:relative;isolation:isolate;align-self:center;justify-self:center;min-width:clamp(70px,7cqw,100px);margin-bottom:2.2cqw;padding:.55em .7em .65em;display:grid;justify-items:center;gap:.15em;text-align:center;filter:drop-shadow(0 3px 4px rgba(8,8,12,.75));opacity:.55;transition:opacity .2s}
+.chip::before,.chip::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 11px,100% calc(100% - 11px),calc(100% - 11px) 100%,11px 100%,0 calc(100% - 11px),0 11px)}
+.chip::before{background:linear-gradient(#f6dc8c,#d4a537,#6e5018)}
+.chip::after{inset:2px;background:linear-gradient(rgba(255,255,255,.08),transparent 50%),linear-gradient(var(--top),var(--bot))}
+.chip b{font:400 clamp(10px,.95cqw,14px)/1 Oswald,sans-serif;letter-spacing:.24em;padding-left:.24em;color:#f3e6c4}
+.chip em{font:400 clamp(24px,2.6cqw,38px)/1 Oswald,sans-serif;font-style:normal;background:linear-gradient(#fff3cf,#f3e6c4);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #08080c)}
+.chip em:empty{display:none}
+.chip i{position:absolute;left:50%;bottom:0;translate:-50% 55%;font:400 clamp(9px,.8cqw,11px)/1 Oswald,sans-serif;font-style:normal;letter-spacing:.12em;white-space:nowrap;color:#2a1a06;padding:.35em .6em;border-radius:3px;background:linear-gradient(#f6dc8c,#d4a537,#6e5018);box-shadow:0 2px 3px rgba(8,8,12,.6)}
+.chip i:empty{display:none}
+.chip.on{opacity:1;animation:chip .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes chip{from{transform:scale(.4);opacity:0}}
+.chip.hit{--top:#7a201a;--bot:#2c0706}
+.chip.crit{--top:#d4572a;--bot:#4a0c06;min-width:clamp(88px,9cqw,128px);filter:drop-shadow(0 0 14px rgba(247,183,51,.55)) drop-shadow(0 3px 4px rgba(8,8,12,.75))}
+.chip.crit em{font-size:clamp(32px,3.6cqw,54px);background-image:linear-gradient(#fff1c2,#f7b733)}
+.chip.block{--top:#2c5488;--bot:#0b1729;padding-bottom:1.5em}
+.chip.block::before,.chip.block::after{clip-path:polygon(0 0,100% 0,100% 58%,50% 100%,0 58%)}
 .log{min-height:2.9em;text-align:center;line-height:1.3;max-width:27em;padding:0 10px;text-shadow:0 1px 0 #120d18,0 0 8px #2a0a0c;text-wrap:balance;font-size:clamp(17px,1.75cqw,25px)}
 .slain{position:absolute;left:50%;top:40%;width:52%;z-index:5;transform:translate(-50%,-50%) rotate(-5deg);pointer-events:none;visibility:hidden}
 .table.over .slain{visibility:visible;animation:stamp .35s cubic-bezier(.3,1.6,.5,1)}
@@ -265,7 +311,9 @@ footer a{padding:9px 0}footer a:hover{color:var(--gold)}
   .side{height:auto;align-self:stretch;padding-top:118px;overflow:hidden;border-bottom:4px solid #120d18}.side>img{width:112%}.side.foe>img{margin-left:-12%}.side.me>img{margin-left:0}
   .side.me{grid-area:1/1}.side.foe{grid-area:1/2}.bowl{grid-area:2/1/3/3;gap:16px;padding:22px 0 44px}
   .bar{top:62px;left:38px;right:8px}.foe .bar{left:8px;right:38px}
-  .dice{gap:14px 44px}.die{--s:84px}.dw{gap:10px}.dw span{font-size:17px}
+  .dice{gap:22px 8px}.die{--s:70px}.dw{gap:10px}.rb{font-size:11.5px;padding-inline:1em}.chip{min-width:76px;margin-bottom:22px}.chip b{font-size:10px}.chip em{font-size:24px}.chip.crit em{font-size:34px}.chip.crit{min-width:84px}
+  .bar b{font-size:16px;gap:5px}.lv{font-size:9.5px!important;padding:.3em .35em .25em}.me-d .seal{left:-1.05em}.foe-d .seal{right:-1.05em}.seal{font-size:8.5px;z-index:1}.board{width:min(94%,420px);aspect-ratio:1142/1853;padding:27% 12% 25%}.board::before{background-image:url(/assets/v3/duel/board-tall-640.webp)}.rb.round{top:16.2%}
+  .dice{grid-template-columns:auto auto;grid-template-areas:"kg ka" "c0 c1" "ya yg";gap:14px 16px;padding-top:6px}.foe-d .rb{order:-1}.chip{margin:0}.lv{font-size:11px}.bar i{height:16px}.bar i span{font-size:11px}.pop{font-size:40px}.pop.crit{font-size:52px}
   .log{font-size:19px;padding:0 34px;min-height:4em}.slain{width:88%;top:28%}
   .heroes{padding-top:60px;min-height:0;align-items:start}
   .heroes .who{gap:16px}
@@ -364,13 +412,13 @@ if(c&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connec
     <p class="lede">Each round both fighters roll an attack die and a guard die. Head strikes hit hardest and always crit. Leg strikes break the guard. Try a few rounds against the Bone King.</p>
   </header>
   <div class="table" id="table">
-    <div class="side me" id="me"><div class="bar"><b>Hellblade Queen</b><i role="img" aria-label="Your health"></i></div><img src="/assets/v2/queen-460.webp" srcset="/assets/v2/queen-460.webp 460w, /assets/v2/queen-760.webp 709w" sizes="(max-width:899px) 56vw, 34vw" width="709" height="720" alt="" loading="lazy"></div>
+    <div class="side me" id="me"><div class="bar"><b><span class="lv">LV 30</span>Hellblade Queen</b><i role="img" aria-label="Your health"><span>100 / 100</span></i></div><img src="/assets/v2/queen-460.webp" srcset="/assets/v2/queen-460.webp 460w, /assets/v2/queen-760.webp 709w" sizes="(max-width:899px) 56vw, 34vw" width="709" height="720" alt="" loading="lazy"></div>
     <div class="bowl">
-      <div class="dice" id="dice"></div>
+      <div class="board"><span class="rb round" id="round">ROUND 1</span><div class="dice" id="dice"></div></div>
       <p class="log" id="log" aria-live="polite">Matching guard blocks the strike. Anything else lands.</p>
       <button class="get" id="throw">Throw the dice</button>
     </div>
-    <div class="side foe" id="foe"><div class="bar"><b>Bone King</b><i role="img" aria-label="Bone King's health"></i></div><img src="/assets/v2/king-460.webp" srcset="/assets/v2/king-460.webp 460w, /assets/v2/king-768.webp 720w" sizes="(max-width:899px) 56vw, 34vw" width="720" height="707" alt="" loading="lazy"></div>
+    <div class="side foe" id="foe"><div class="bar"><b><span class="lv">LV 30</span>Bone King</b><i role="img" aria-label="Bone King's health"><span>100 / 100</span></i></div><img src="/assets/v2/king-460.webp" srcset="/assets/v2/king-460.webp 460w, /assets/v2/king-768.webp 720w" sizes="(max-width:899px) 56vw, 34vw" width="720" height="707" alt="" loading="lazy"></div>
     <img class="slain" src="/assets/v2/slain-720.webp" alt="" width="720" height="308" loading="lazy">
   </div>
   <ol class="ladder" aria-label="Arena ranks, lowest to highest"><li>Bronze</li><li>Silver</li><li>Gold</li><li>Platinum</li><li>Diamond</li><li>Master</li><li>Grandmaster</li><li>Challenger</li></ol>
@@ -474,37 +522,48 @@ z.addEventListener('close',()=>li[at].scrollIntoView({inline:'nearest',block:'ne
 
 /* dice duel: a cut-down version of the game's rules */
 const Z=['head','chest','legs'],POSE=[[[0,0],[0,180]],[[0,-90],[0,90]],[[-90,0],[90,0]]];
-const box=$('#dice'),spin=[];
-[['Your attack','atk'],["King's guard",'grd'],['Your guard','grd'],["King's attack",'atk']].forEach(([t,k])=>{
-  const d=document.createElement('div');d.className='dw '+k;
-  d.innerHTML='<div class="die"><div class="tilt"><div class="cube">'+['head','chest','legs','legs','chest','head'].map(z=>`<div class="f ${z}"></div>`).join('')+`</div></div></div><span>${t}</span>`;
-  box.append(d);spin.push({el:d.querySelector('.cube'),x:0,y:0});
+const box=$('#dice'),spin=[],dws=[],chips=[];
+/* rows face each other: your attack against his guard, your guard against his attack */
+let ci=0;
+[["YOUR ATTACK",'atk me-d ya'],null,["KING'S GUARD",'grd foe-d kg'],["YOUR GUARD",'grd me-d yg'],null,["KING'S ATTACK",'atk foe-d ka']].forEach(x=>{
+  if(!x){const c=document.createElement('div');c.dataset.at='c'+ci++;c.className='chip '+c.dataset.at;c.setAttribute('aria-hidden','true');c.innerHTML='<b>VS</b><em></em><i></i>';box.append(c);chips.push(c);return}
+  const[t,k]=x,d=document.createElement('div');d.className='dw '+k;
+  d.innerHTML='<div class="die"><div class="tilt"><div class="cube">'+['head','chest','legs','legs','chest','head'].map(z=>`<div class="f ${z}"></div>`).join('')+`</div></div></div><span class="rb">${t}${k.startsWith('atk')?'<span class="seal">1ST</span>':''}</span>`;
+  box.append(d);dws.push(d);spin.push({el:d.querySelector('.cube'),x:0,y:0});
 });
+/* dice order: your attack, king's guard, your guard, king's attack */
 const roll=(i,z)=>{const s=spin[i],[a,b]=POSE[z][Math.random()*2|0];const near=(c,t)=>{let v=Math.ceil(c/360)*360+t;return v+360*(1+(Math.random()*2|0))};
   s.x=near(s.x,a);s.y=near(s.y,b);s.el.style.transform=`rotateX(${s.x}deg) rotateY(${s.y}deg)`};
-const DMG=[36,24,16],me=$('#me'),foe=$('#foe'),log=$('#log'),btn=$('#throw'),table=$('#table');
-let hp=[100,100],open=[false,false];
-const show=()=>{me.style.setProperty('--hp',hp[0]);foe.style.setProperty('--hp',hp[1])};
+const DMG=[36,24,16],me=$('#me'),foe=$('#foe'),log=$('#log'),btn=$('#throw'),table=$('#table'),rnd=$('#round');
+let hp=[100,100],open=[false,false],round=1;
+const show=()=>{[me,foe].forEach((e,i)=>{e.style.setProperty('--hp',hp[i]);e.querySelector('.bar i span').textContent=hp[i]+' / 100'})};
 const flash=(el,k)=>{el.style.setProperty('--kick',k);el.classList.remove('struck');void el.offsetWidth;el.classList.add('struck')};
+const pop=(el,n,crit)=>{const p=document.createElement('div');p.className='pop'+(crit?' crit':'');p.innerHTML=(crit?'<small>CRIT</small>':'')+'−'+n;el.append(p);setTimeout(()=>p.remove(),1150)};
+const chip=(c,kind,word,num,tag)=>{c.className='chip '+c.dataset.at+' '+kind;c.querySelector('b').textContent=word;c.querySelector('em').textContent=num||'';c.querySelector('i').textContent=tag||'';void c.offsetWidth;c.classList.add('on')};
+const reset=()=>chips.forEach(c=>{c.className='chip '+c.dataset.at;c.querySelector('b').textContent='VS';c.querySelector('em').textContent='';c.querySelector('i').textContent=''});
 btn.onclick=()=>{
-  if(table.classList.contains('over')){hp=[100,100];open=[false,false];table.classList.remove('over');me.classList.remove('down');foe.classList.remove('down');show();btn.textContent='Throw the dice';log.textContent='Again, then.';return}
-  btn.disabled=true;log.textContent='…';
-  const r=[0,1,2,3].map(()=>Math.random()*3|0);r.forEach((z,i)=>roll(i,z));
+  if(table.classList.contains('over')){hp=[100,100];open=[false,false];round=1;rnd.textContent='ROUND 1';table.classList.remove('over');me.classList.remove('down');foe.classList.remove('down');reset();show();btn.textContent='Throw the dice';log.textContent='Again, then.';return}
+  btn.disabled=true;log.textContent='…';reset();rnd.textContent='ROUND '+round;
+  const r=[0,1,2,3].map(()=>Math.random()*3|0),youFirst=Math.random()<.5;
+  dws[0].classList.toggle('first',youFirst);dws[3].classList.toggle('first',!youFirst);
+  r.forEach((z,i)=>{roll(i,z);if(!calm){const d=dws[i];d.classList.remove('hop');void d.offsetWidth;d.style.animationDelay='';setTimeout(()=>d.classList.add('hop'),i*70)}});
   setTimeout(()=>{
+    /* a = attacking face, g = guarding face, to = who takes it */
     const strike=(a,g,to,you)=>{
-      const was=open[to];open[to]=false;
-      if(a===g&&!was)return you?'The King blocks.':'You block.';
+      const was=open[to],c=chips[you?0:1];open[to]=false;
+      if(a===g&&!was){chip(c,'block','BLOCKED');return you?'The King blocks.':'You block.'}
       hp[to]=Math.max(0,hp[to]-DMG[a]);if(a===2)open[to]=true;
+      chip(c,a===0?'crit':'hit',a===0?'CRIT':'HIT',DMG[a],a===2?'GUARD BROKEN':was?'GUARD WAS DOWN':'');
+      pop(to?foe:me,DMG[a],a===0);flash(to?foe:me,to?'14px':'-14px');
       return you?['You split his crown. Critical!','You hit him in the ribs.','You sweep his legs. His guard is broken.'][a]:['He cracks your skull. Critical!','He hits you in the chest.','He takes your legs. Your guard is broken.'][a]};
-    const b=hp.slice(),omen=r.every(z=>z===r[0]);
-    const A=strike(r[0],r[1],1,true);const B=hp[1]>0?strike(r[3],r[2],0,false):'';
-    log.textContent=(omen?'An Omen: all four dice match. ':'')+A+(B?' '+B:'');
-    if(hp[1]<b[1])flash(foe,'14px');if(hp[0]<b[0])flash(me,'-14px');
+    const b=hp.slice(),omen=r.every(z=>z===r[0]),mine=()=>strike(r[0],r[1],1,true),his=()=>strike(r[3],r[2],0,false);
+    const t=youFirst?[mine(),hp[1]>0?his():'']:[his(),hp[0]>0?mine():''];
+    log.textContent=(omen?'An Omen: all four dice match. ':'')+(youFirst?'You strike first. ':'He strikes first. ')+t.join(' ');
     if(hp[0]<b[0]||hp[1]<b[1]){table.classList.remove('hit');void table.offsetWidth;table.classList.add('hit')}
-    show();
+    show();round++;
     if(!hp[0]||!hp[1]){table.classList.add('over');(hp[1]?me:foe).classList.add('down');log.textContent+=hp[1]?' You are slain.':' The Bone King is slain.';btn.textContent='Fight again'}
     btn.disabled=false;
-  },calm?50:1080);
+  },calm?50:1120);
 };
 show();
 
