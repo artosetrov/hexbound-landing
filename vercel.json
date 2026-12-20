@@ -15,6 +15,10 @@
     {
       "source": "/story",
       "destination": "/story.html"
+    },
+    {
+      "source": "/evolution",
+      "destination": "/evolution.html"
     }
   ],
   "headers": [
