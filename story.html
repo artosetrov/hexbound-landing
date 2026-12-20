@@ -103,6 +103,26 @@ figcaption b{color:var(--bone);font-weight:500}
 .pair img:first-child{filter:saturate(.85);opacity:.92}
 .pair img:last-child{box-shadow:0 0 0 2px #a64de6}
 .pair::after{content:"→";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#171320;border:1px solid #6d5430;color:var(--gold);font:400 18px/1 Oswald,sans-serif}
+.tn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:22px;width:min(1100px,100% - 2*var(--pad));margin:34px auto 0}
+.tn-card{background:var(--ink-2);border:1px solid #33283f;border-radius:18px;padding:18px 18px 16px}
+.tn-card h3{margin:0 0 14px;font-size:28px}
+.tn-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative}
+.tn-pair figure,.tn-two figure,.tn-site figure{margin:0}
+.tn-pair img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:16px;border:3px solid var(--ink-3);box-shadow:0 0 0 2px #4a3d56;background:#0d0a12}
+.tn-pair .now img,.tn-site .now img{box-shadow:0 0 0 2px #b8873a}
+.tn-pair figcaption,.tn-two figcaption,.tn-site figcaption{margin-top:8px;font:400 12px/1 Oswald,sans-serif;letter-spacing:.18em;color:var(--stone);text-transform:uppercase}
+.tn-pair .now figcaption,.tn-site .now figcaption{color:var(--gold)}
+.tn-pair::after{content:"→";position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#171320;border:1px solid #6d5430;color:var(--gold);font:400 20px/1 Oswald,sans-serif}
+.tn-card p{margin-top:12px;font-size:18px;line-height:1.35;color:#e2d5ba}
+.tn-art{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;width:min(1100px,100% - 2*var(--pad));margin:24px auto 0}
+.tn-art figure{margin:0}.tn-art .pair img{aspect-ratio:1}
+.tn-art .pair img:last-child{box-shadow:0 0 0 2px #b8873a}
+.tn-art figcaption{margin-top:8px;font:400 13px/1 Oswald,sans-serif;letter-spacing:.12em;color:var(--stone);text-transform:uppercase}
+.tn-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:min(720px,100% - 2*var(--pad));margin:24px auto 0}
+.tn-two img{border-radius:16px;border:3px solid var(--ink-3);box-shadow:0 0 0 2px #4a3d56}
+.tn-site{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:min(1100px,100% - 2*var(--pad));margin:24px auto 0}
+.tn-site img{border-radius:12px;border:3px solid var(--ink-3);box-shadow:0 0 0 2px #4a3d56}
+@media (max-width:760px){.tn-site{grid-template-columns:1fr}}
 .grid-note{width:min(1100px,100% - 2*var(--pad));margin:14px auto 0;font:400 14px/1.4 Oswald,sans-serif;color:var(--stone);letter-spacing:.04em}
 
 /* forged kit, live */
@@ -424,9 +444,55 @@ footer a{color:#b9ab92}
   </div>
 </section>
 
+<section id="then-now">
+  <div class="col">
+    <div class="chap"><i>IX</i><span class="cap">Then and now</span></div>
+    <h2 class="inked">Nine months, side by side</h2>
+    <p>Left is how each part of the game looked when it was first built. Right is what ships today. Same screen, same job, a different game.</p>
+  </div>
+  <div class="tn">
+    <article class="tn-card"><h3>The hero screen</h3><div class="tn-pair"><figure><img src="/assets/story/mar-hero.webp" width="560" height="1100" alt="March: hero paperdoll with a bull emoji" loading="lazy"><figcaption>March</figcaption></figure><figure class="now"><img src="/assets/story/now-inventory.webp" width="560" height="1100" alt="December: hero inventory with painted gear in forged frames" loading="lazy"><figcaption>December</figcaption></figure></div><p>An emoji in grey slots became painted gear in forged item frames.</p></article>
+    <article class="tn-card"><h3>Picking a hero</h3><div class="tn-pair"><figure><img src="/assets/story/mar-select.webp" width="560" height="1100" alt="March: hero select cards with emoji heroes" loading="lazy"><figcaption>March</figcaption></figure><figure class="now"><img src="/assets/story/now-forge.webp" width="560" height="1100" alt="December: the Hero Forge, choosing an origin" loading="lazy"><figcaption>December</figcaption></figure></div><p>A list of emoji cards became the Hero Forge, origin by origin.</p></article>
+    <article class="tn-card"><h3>A round of combat</h3><div class="tn-pair"><figure><img src="/assets/story/tn-apr-combat.webp" width="560" height="1100" alt="April: attack and defend zone buttons, head, chest, legs" loading="lazy"><figcaption>April</figcaption></figure><figure class="now"><img src="/assets/story/now-dice.webp" width="560" height="1100" alt="December: four dice on a painted duel board" loading="lazy"><figcaption>December</figcaption></figure></div><p>Six buttons to pick a zone became four dice thrown on a painted board.</p></article>
+    <article class="tn-card"><h3>Winning</h3><div class="tn-pair"><figure><img src="/assets/story/tn-apr-victory.webp" width="560" height="1100" alt="April: victory screen with stars and a loot list" loading="lazy"><figcaption>April</figcaption></figure><figure class="now"><img src="/assets/story/now-victory.webp" width="560" height="1100" alt="December: victory card in a painted frame with gold and XP" loading="lazy"><figcaption>December</figcaption></figure></div><p>Stars and a loot list became a reward card in a painted frame.</p></article>
+    <article class="tn-card"><h3>The dungeon</h3><div class="tn-pair"><figure><img src="/assets/story/mar-rush.webp" width="560" height="1100" alt="March: Dungeon Rush with twelve rooms" loading="lazy"><figcaption>March</figcaption></figure><figure class="now"><img src="/assets/story/now-tunnels.webp" width="560" height="1100" alt="December: the Descent, choose one of three tunnels" loading="lazy"><figcaption>December</figcaption></figure></div><p>Twelve rooms on a list became the Descent: three tunnels and a road of bosses.</p></article>
+    <article class="tn-card"><h3>Talents</h3><div class="tn-pair"><figure><img src="/assets/story/tn-apr-talents.webp" width="560" height="1100" alt="April: a hexagonal talent web" loading="lazy"><figcaption>April</figcaption></figure><figure class="now"><img src="/assets/story/now-talents.webp" width="560" height="1100" alt="December: talents and runes on the hero page" loading="lazy"><figcaption>December</figcaption></figure></div><p>A glowing hex web became talent plates and runes on the hero page.</p></article>
+    <article class="tn-card"><h3>Finding a fight</h3><div class="tn-pair"><figure><img src="/assets/story/mar-guild.webp" width="560" height="1100" alt="March: a list of duel challenges in the Guild Hall" loading="lazy"><figcaption>March</figcaption></figure><figure class="now"><img src="/assets/story/now-arena.webp" width="560" height="1100" alt="December: arena rivals as swipeable hero cards" loading="lazy"><figcaption>December</figcaption></figure></div><p>A list of challenges became rival hero cards you swipe through.</p></article>
+    <article class="tn-card"><h3>The hero, at a glance</h3><div class="tn-pair"><figure><img src="/assets/story/mar-widget.webp" width="560" height="1100" alt="March: hero widget in five health states, grey bars and a bull emoji" loading="lazy"><figcaption>March</figcaption></figure><figure class="now"><img src="/assets/story/now-hub.webp" width="560" height="1100" alt="December: the city hub with the hero medallion header" loading="lazy"><figcaption>December</figcaption></figure></div><p>Grey health bars on a card became a medallion header over the painted city.</p></article>
+  </div>
+  <div class="col"><h3>The bosses, redrawn</h3><p>The first bosses were painted in March at 256 px. In October every one was repainted at 1,200 px in the same pose, so a player who met them in spring still knows them.</p></div>
+  <div class="tn-art">
+    <figure><div class="pair"><img src="/assets/story/tn-boss-straw-dummy-mar.webp" width="360" height="360" alt="March: Straw Dummy" loading="lazy"><img src="/assets/story/tn-boss-straw-dummy-oct.webp" width="360" height="360" alt="October: Straw Dummy, redrawn" loading="lazy"></div><figcaption>Straw Dummy</figcaption></figure>
+    <figure><div class="pair"><img src="/assets/story/tn-boss-plague-bearer-mar.webp" width="360" height="360" alt="March: Plague Bearer" loading="lazy"><img src="/assets/story/tn-boss-plague-bearer-oct.webp" width="360" height="360" alt="October: Plague Bearer, redrawn" loading="lazy"></div><figcaption>Plague Bearer</figcaption></figure>
+    <figure><div class="pair"><img src="/assets/story/tn-boss-scarecrow-mage-mar.webp" width="360" height="360" alt="March: Scarecrow Mage" loading="lazy"><img src="/assets/story/tn-boss-scarecrow-mage-oct.webp" width="360" height="360" alt="October: Scarecrow Mage, redrawn" loading="lazy"></div><figcaption>Scarecrow Mage</figcaption></figure>
+    <figure><div class="pair"><img src="/assets/story/tn-boss-arena-warden-mar.webp" width="360" height="360" alt="March: Arena Warden" loading="lazy"><img src="/assets/story/tn-boss-arena-warden-oct.webp" width="360" height="360" alt="October: Arena Warden, redrawn" loading="lazy"></div><figcaption>Arena Warden</figcaption></figure>
+    <figure><div class="pair"><img src="/assets/story/tn-boss-iron-guardian-mar.webp" width="360" height="360" alt="March: Iron Guardian" loading="lazy"><img src="/assets/story/tn-boss-iron-guardian-oct.webp" width="360" height="360" alt="October: Iron Guardian, redrawn" loading="lazy"></div><figcaption>Iron Guardian</figcaption></figure>
+    <figure><div class="pair"><img src="/assets/story/tn-boss-shadow-stalker-mar.webp" width="360" height="360" alt="March: Shadow Stalker" loading="lazy"><img src="/assets/story/tn-boss-shadow-stalker-oct.webp" width="360" height="360" alt="October: Shadow Stalker, redrawn" loading="lazy"></div><figcaption>Shadow Stalker</figcaption></figure>
+  </div>
+  <div class="col"><h3>The city, rebuilt</h3><p>In October the hub buildings were regenerated together: one 3/4 projection, a silhouette and an accent colour of their own, and the ground they stand on.</p></div>
+  <div class="tn-art">
+    <figure><div class="pair"><img src="/assets/story/tn-bld-arena-mar.webp" width="360" height="360" alt="March: the arena building" loading="lazy"><img src="/assets/story/tn-bld-arena-oct.webp" width="360" height="360" alt="October: the arena building, redrawn" loading="lazy"></div><figcaption>Arena</figcaption></figure>
+    <figure><div class="pair"><img src="/assets/story/tn-bld-shop-mar.webp" width="360" height="360" alt="March: the shop building" loading="lazy"><img src="/assets/story/tn-bld-shop-oct.webp" width="360" height="360" alt="October: the shop building, redrawn" loading="lazy"></div><figcaption>Shop</figcaption></figure>
+    <figure><div class="pair"><img src="/assets/story/tn-bld-tavern-mar.webp" width="360" height="360" alt="March: the tavern building" loading="lazy"><img src="/assets/story/tn-bld-tavern-oct.webp" width="360" height="360" alt="October: the tavern building, redrawn" loading="lazy"></div><figcaption>Tavern</figcaption></figure>
+    <figure><div class="pair"><img src="/assets/story/tn-bld-guild-hall-mar.webp" width="360" height="360" alt="March: the guild hall building" loading="lazy"><img src="/assets/story/tn-bld-guild-hall-oct.webp" width="360" height="360" alt="October: the guild hall building, redrawn" loading="lazy"></div><figcaption>Guild Hall</figcaption></figure>
+    <figure><div class="pair"><img src="/assets/story/tn-bld-gold-mine-mar.webp" width="360" height="360" alt="March: the gold mine building" loading="lazy"><img src="/assets/story/tn-bld-gold-mine-oct.webp" width="360" height="360" alt="October: the gold mine building, redrawn" loading="lazy"></div><figcaption>Gold Mine</figcaption></figure>
+    <figure><div class="pair"><img src="/assets/story/tn-bld-dungeon-mar.webp" width="360" height="360" alt="March: the dungeon building" loading="lazy"><img src="/assets/story/tn-bld-dungeon-oct.webp" width="360" height="360" alt="October: the dungeon building, redrawn" loading="lazy"></div><figcaption>Dungeon</figcaption></figure>
+  </div>
+  <div class="col"><h3>The tavern, assembled</h3><p>The tavern is painted empty first. Every keeper and prop is painted on its own, and code places them in the room and brings them to life. AI paints, code rules, at the scale of a whole scene.</p></div>
+  <div class="tn-two">
+    <figure><img src="/assets/story/tn-tavern-empty.webp" width="560" height="1003" alt="The tavern painted empty: bar, shelves, tables and a spinning wheel" loading="lazy"><figcaption>The empty room</figcaption></figure>
+    <figure><img src="/assets/story/tn-tavern-npc.webp" width="560" height="1003" alt="The same tavern with its keepers placed in it" loading="lazy"><figcaption>With its keepers</figcaption></figure>
+  </div>
+  <div class="col"><h3>The website</h3><p>In March the site was a dark template with the app icon in the middle. In December it became the gate of the city, with a dice duel you can play right on the page.</p></div>
+  <div class="tn-site">
+    <figure><img src="/assets/story/tn-site-mar.webp" width="1200" height="750" alt="The March 2026 website: a dark page with the app icon and a download button" loading="lazy"><figcaption>March 2026</figcaption></figure>
+    <figure class="now"><img src="/assets/story/tn-site-dec.webp" width="1200" height="750" alt="The December 2026 website: a torchlit castle gate under a yellow moon" loading="lazy"><figcaption>December 2026</figcaption></figure>
+  </div>
+</section>
+
 <section>
   <div class="col">
-    <div class="chap"><i>IX</i><span class="cap">Takeaways</span></div>
+    <div class="chap"><i>X</i><span class="cap">Takeaways</span></div>
     <h2 class="inked">What I’d tell another designer</h2>
     <ol class="lessons">
       <li><div><b>Prototype the loop in emoji.</b>Art is the last layer. The 🐂 found more problems in March than any render could have.</div></li>
