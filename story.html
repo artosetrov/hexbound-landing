@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Forging Hexbound — from a bull emoji to the App Store in nine months</title>
+<meta name="description" content="A case study: how one product designer and an AI crew built Hexbound, a dark-fantasy PvP RPG for iPhone, from the first emoji mockups in March to the App Store in December 2026.">
+<link rel="icon" href="/assets/v2/icon-64.png">
+<meta property="og:title" content="Forging Hexbound">
+<meta property="og:description" content="From a bull emoji to the App Store in nine months: one designer, an AI crew, a cursed world.">
+<meta property="og:image" content="https://hexboundapp.com/assets/story/og-story.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Oswald;src:url(/assets/v3/duel/oswald.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Pirata;src:url(/assets/v2/fonts/pirata.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Grenze;src:url(/assets/v2/fonts/grenze-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Grenze;src:url(/assets/v2/fonts/grenze-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--ink:#171320;--ink-2:#241c30;--ink-3:#120d18;--bone:#f0e3c8;--stone:#b9ab92;--gold:#e0a64a;--ember:#ff7a24;--blood:#a92a22;--pad:clamp(20px,5vw,88px);--col:min(760px,100% - 2*var(--pad))}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--bone);font:400 clamp(19px,1.05vw + 5px,22px)/1.5 Grenze,Georgia,serif;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:4px}
+.inked{font:400 clamp(40px,6vw,96px)/.95 Pirata,serif;color:var(--bone);text-wrap:balance;-webkit-text-stroke:.11em var(--ink-3);paint-order:stroke fill;filter:drop-shadow(0 .05em 0 var(--ink-3))}
+.cap{font:400 13px/1.2 Oswald,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.col{width:var(--col);margin-inline:auto}
+p+p{margin-top:.8em}
+strong{font-weight:600;color:#fff4dc}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px var(--pad);background:rgba(23,19,32,.92);backdrop-filter:blur(6px);border-bottom:1px solid #2c2338}
+.bar a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--bone);font:400 14px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.bar img{height:34px;width:auto}
+.get{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:linear-gradient(#f3c66b,#c8862c);color:#1b120a!important;font:500 14px Oswald,sans-serif!important;letter-spacing:.1em;box-shadow:0 2px 0 #6e4a17}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,980px);display:grid;align-items:end;padding:120px var(--pad) 64px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(/assets/v2/gate-2064.webp) center 30%/cover}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(23,19,32,.35),rgba(23,19,32,.55) 45%,var(--ink) 92%)}
+.hero .cap{margin-bottom:18px}
+.hero h1{max-width:13ch}
+.hero .lede{max-width:34em;margin-top:22px;font-size:clamp(21px,1.4vw + 6px,26px);color:#efe2c6}
+.by{display:flex;align-items:center;gap:14px;margin-top:26px;font:400 15px/1.3 Oswald,sans-serif;letter-spacing:.06em;color:var(--stone)}
+.by b{color:var(--bone);font-weight:500;letter-spacing:.04em}
+.hero .emoji{position:absolute;right:var(--pad);top:120px;font-size:clamp(64px,9vw,140px);filter:drop-shadow(0 8px 20px #000);transform:rotate(8deg)}
+.hero .emoji small{display:block;font:400 12px Oswald,sans-serif;letter-spacing:.18em;color:var(--stone);text-align:center;transform:rotate(-8deg);margin-top:6px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;margin:0 var(--pad);border:1px solid #33283f;border-radius:14px;overflow:hidden;background:#33283f}
+.stats div{background:var(--ink-2);padding:18px 18px 16px}
+.stats b{display:block;font:400 clamp(30px,3vw,44px)/1 Pirata,serif;color:var(--gold)}
+.stats span{display:block;margin-top:6px;font:400 13px/1.3 Oswald,sans-serif;letter-spacing:.08em;color:var(--stone);text-transform:uppercase}
+
+/* sections */
+section{padding:clamp(64px,9vw,128px) 0 0}
+.chap{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.chap i{font:normal 400 clamp(26px,3vw,40px)/1 Pirata,serif;color:var(--blood);-webkit-text-stroke:.06em var(--ink-3)}
+h2.inked{font-size:clamp(34px,4.6vw,68px);margin-bottom:22px}
+h3{font:400 clamp(24px,2vw + 8px,32px)/1.1 Pirata,serif;color:var(--bone);margin:34px 0 10px}
+
+/* phone strip */
+.strip{--sp:max(var(--pad),(100vw - 1400px)/2);display:flex;gap:clamp(12px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--sp);padding:34px var(--sp) 8px;scrollbar-width:thin}
+.strip figure{flex:0 0 clamp(200px,22vw,270px);scroll-snap-align:start}
+.strip img,.phone{border-radius:22px;border:3px solid var(--ink-3);box-shadow:0 0 0 2px #6d5430,0 18px 34px -12px rgba(0,0,0,.8);background:#0d0a12}
+.strip.flat img{border-radius:10px}
+figcaption{margin-top:12px;font:400 14px/1.35 Oswald,sans-serif;letter-spacing:.04em;color:var(--stone)}
+figcaption b{color:var(--bone);font-weight:500}
+
+/* before / after */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,40px);width:min(1100px,100% - 2*var(--pad));margin:38px auto 0}
+.ba>div{background:var(--ink-2);border:1px solid #33283f;border-radius:16px;padding:20px}
+.ba .cap{display:block;margin-bottom:14px}
+.ba .row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:center}
+.ba .row img{background:#2a2234;border-radius:12px;padding:8px}
+.ba .wide{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.ba .old{filter:saturate(1.08)}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;width:min(1100px,100% - 2*var(--pad));margin:36px auto 0}
+.quotes q{display:block;quotes:none;padding:22px 24px;border-radius:14px;background:linear-gradient(160deg,#2b2133,#1c1624);border:1px solid #3a2e46;font:400 clamp(24px,2vw + 6px,30px)/1.15 Pirata,serif;color:var(--bone)}
+.quotes q::before{content:"“";color:var(--gold);margin-right:.08em}.quotes q::after{content:"”";color:var(--gold)}
+
+/* lore table */
+.races{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;width:min(1100px,100% - 2*var(--pad));margin:30px auto 0}
+.races div{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;background:var(--ink-2);border:1px solid #33283f;border-radius:14px;padding:12px}
+.races img{border-radius:10px}
+.races b{display:block;font:400 22px/1 Pirata,serif;color:var(--gold)}
+.races span{font-size:17px;line-height:1.3;color:#e2d5ba}
+
+/* heroes */
+.heroes{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,1vw,14px);width:min(1100px,100% - 2*var(--pad));margin:34px auto 0}
+.heroes img{aspect-ratio:1;object-fit:cover;object-position:50% 18%;border-radius:12px;background:radial-gradient(#3a2c45,#1a1422);border:2px solid #3c2f48}
+.heroes figcaption{margin-top:4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-align:center}
+.grid-note{width:min(1100px,100% - 2*var(--pad));margin:14px auto 0;font:400 14px/1.4 Oswald,sans-serif;color:var(--stone);letter-spacing:.04em}
+
+/* forged kit, live */
+.kit{width:min(1100px,100% - 2*var(--pad));margin:36px auto 0;padding:clamp(18px,3vw,36px);border-radius:18px;background:radial-gradient(120% 90% at 50% 0,#2e2438,#17121f);border:1px solid #3a2e46;display:grid;gap:26px}
+.kit h4{font:400 12px Oswald,sans-serif;letter-spacing:.2em;color:var(--stone);text-transform:uppercase;margin-bottom:12px}
+.plates{display:flex;flex-wrap:wrap;gap:14px 16px;align-items:center}
+.plate{--h:56px;display:inline-grid;grid-template-columns:calc(var(--h)*.9) auto calc(var(--h)*.9);height:var(--h);min-width:calc(var(--h)*3.4)}
+.plate .l,.plate .r{background:var(--l) center/100% 100% no-repeat}.plate .r{background-image:var(--r)}
+.plate .m{background:var(--m) left center/auto 100% repeat-x;display:flex;align-items:center;justify-content:center;padding:0 4px;font:500 calc(var(--h)*.36)/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff0d0;text-shadow:0 2px 0 rgba(0,0,0,.6);white-space:nowrap}
+.plate.dark .m{color:#2a1a08;text-shadow:0 1px 0 rgba(255,236,190,.5)}
+.plate.m44{--h:44px}.plate.s36{--h:36px}
+.plate .cog{display:inline-block;width:1em;height:1em;margin-right:.5em;border-radius:50%;border:3px dotted currentColor;animation:spin 1.6s steps(8) infinite;vertical-align:-.1em}
+@keyframes spin{to{transform:rotate(360deg)}}
+.icons{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.icons img{width:56px;height:56px}
+.kitrow{display:grid;grid-template-columns:1.1fr 1fr;gap:26px}
+.panel{position:relative;padding:28px 30px 30px;border:30px solid transparent;border-image:url(/assets/story/kit/panel.webp) 70 fill / 30px / 0 round;min-height:180px}
+.panel p{font-size:18px;color:#e9dcc0}.panel .cap{display:block;margin-bottom:6px}
+.bars{display:grid;gap:16px}
+.pbar{position:relative;height:30px;display:grid;grid-template-columns:28px 1fr 28px}
+.pbar .bed{position:absolute;inset:6px 10px;background:url(/assets/story/kit/bar-bed.webp) left/auto 100% repeat-x}
+.pbar .fill{position:absolute;left:10px;top:6px;bottom:6px;width:calc((100% - 20px)*var(--v));background:url(/assets/story/kit/bar-fill.webp) left/auto 100% repeat-x;transition:width .8s}
+.pbar .fl,.pbar .fm,.pbar .fr{position:relative;background:url(/assets/story/kit/bar-frame-l.webp) center/100% 100% no-repeat}
+.pbar .fm{background:url(/assets/story/kit/bar-frame-m.webp) left/auto 100% repeat-x}.pbar .fr{background-image:url(/assets/story/kit/bar-frame-r.webp)}
+.seal{position:relative;width:96px;height:96px}
+.seal img{position:absolute;inset:0;width:100%;height:100%}
+.seal .g{animation:spin 6s steps(24) infinite}.seal .d{animation:spin 9s linear infinite reverse}
+.seal .c{animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{filter:brightness(1.5) drop-shadow(0 0 10px #ffb24a)}}
+.switches{display:flex;gap:14px;align-items:center}.switches img{height:40px;width:auto}
+.divider{display:grid;grid-template-columns:60px 1fr 60px;height:24px}
+.divider span{background:url(/assets/story/kit/divider-l.webp) center/100% 100% no-repeat}.divider span:nth-child(2){background:url(/assets/story/kit/divider-m.webp) left/auto 100% repeat-x}.divider span:nth-child(3){background-image:url(/assets/story/kit/divider-r.webp)}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 26px;font:400 15px/1.45 Oswald,sans-serif;letter-spacing:.02em;color:#d9cbb0}
+.specs b{color:var(--gold);font-weight:500}
+
+/* timeline */
+.tl{width:min(1100px,100% - 2*var(--pad));margin:36px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#33283f;border:1px solid #33283f;border-radius:14px;overflow:hidden}
+.tl div{background:var(--ink-2);padding:16px}
+.tl b{display:block;font:400 13px Oswald,sans-serif;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.tl span{display:block;margin-top:6px;font-size:17px;line-height:1.3}
+
+/* lessons */
+.lessons{counter-reset:l;list-style:none;padding:0;margin-top:26px;display:grid;gap:18px}
+.lessons li{counter-increment:l;display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start}
+.lessons li::before{content:counter(l,upper-roman);font:400 30px/1 Pirata,serif;color:var(--blood);-webkit-text-stroke:.05em var(--ink-3);text-align:right;padding-top:4px}
+.lessons b{display:block;font:400 25px/1.1 Pirata,serif;color:var(--bone);margin-bottom:4px}
+
+/* bosses */
+.bosses{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,1vw,14px);width:min(1100px,100% - 2*var(--pad));margin:34px auto 0}
+.bosses img{aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;border-radius:12px;border:2px solid #3c2f48;background:#120d18}
+
+/* end */
+.end{margin-top:clamp(72px,9vw,128px);padding:clamp(56px,7vw,96px) var(--pad);text-align:center;background:linear-gradient(180deg,var(--ink),#0f0b15);border-top:1px solid #2c2338}
+.end img{margin:0 auto 22px;width:min(420px,80%)}
+.end p{max-width:30em;margin:0 auto 26px}
+.end .get{font-size:17px!important;padding:13px 24px}
+.end .links{margin-top:22px;font:400 14px Oswald,sans-serif;letter-spacing:.1em;color:var(--stone)}
+footer{padding:26px var(--pad) 40px;text-align:center;font:400 13px Oswald,sans-serif;letter-spacing:.08em;color:#8d7f96;background:#0f0b15}
+footer a{color:#b9ab92}
+
+@media (max-width:760px){
+  .ba,.kitrow{grid-template-columns:1fr}
+  .tl{grid-template-columns:1fr 1fr}
+  .heroes{grid-template-columns:repeat(4,1fr)}
+  .bosses{grid-template-columns:repeat(3,1fr)}
+  .hero .emoji{top:84px;right:18px}
+  .heroes figure:nth-child(n+17){display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <a href="/"><img src="/assets/v2/wordmark-420.webp" width="420" height="138" alt="Hexbound"></a>
+  <a class="get" href="https://apps.apple.com/app/id6760667613">Play free</a>
+</div>
+
+<header class="hero">
+  <div class="emoji" aria-hidden="true">🐂<small>Hero, March 2026</small></div>
+  <div>
+    <p class="cap">Case study · March – December 2026</p>
+    <h1 class="inked">From a bull emoji to the App Store</h1>
+    <p class="lede">Hexbound is a dark-fantasy PvP RPG for iPhone. I designed and built it as one product designer working with an AI crew. In March the hero was a 🐂 in an HTML mockup. In December the game shipped to 174 countries. This is how it got there, wrong turns included.</p>
+    <p class="by"><span><b>Artem Osetrov</b> · Senior Product Designer · creator of Hexbound</span></p>
+  </div>
+</header>
+
+<div class="stats" role="list">
+  <div role="listitem"><b>9</b><span>months, first commit Mar 12</span></div>
+  <div role="listitem"><b>600+</b><span>commits</span></div>
+  <div role="listitem"><b>421</b><span>Swift files · 210 API routes</span></div>
+  <div role="listitem"><b>1,600+</b><span>image sets in the app</span></div>
+  <div role="listitem"><b>110</b><span>bosses</span></div>
+  <div role="listitem"><b>13</b><span>NPC voices</span></div>
+  <div role="listitem"><b>174</b><span>countries at launch</span></div>
+</div>
+
+<section>
+  <div class="col">
+    <div class="chap"><i>0</i><span class="cap">The setup</span></div>
+    <h2 class="inked">One designer, an AI crew</h2>
+    <p>The brief I gave myself: a PvP RPG you can play in two-to-five-minute sessions, set in a world that is mean, funny and drawn in ink. The server decides every number (damage, loot, prices), so nobody cheats their way up.</p>
+    <p>I worked as product designer and game director. I set the vision, wrote the rules and made every call. The AI crew did the volume: <strong>Claude</strong> on engineering, systems, QA and audits across the iOS app (SwiftUI), the backend (Next.js + Prisma) and the admin panel, and <strong>Higgsfield</strong> image models painting the art under a style guide I wrote. The rule was simple: AI drafts, I decide. Almost every direction in this story was picked from three options laid side by side.</p>
+  </div>
+  <div class="tl" aria-label="Timeline">
+    <div><b>Mar 12</b><span>First commit: iOS app, backend, admin</span></div>
+    <div><b>Mar 15</b><span>Dark-fantasy UI overhaul</span></div>
+    <div><b>Apr 13</b><span>Interactive combat: pick a zone, guard a zone</span></div>
+    <div><b>Oct 14</b><span>Dice replace stances. NPCs get voices</span></div>
+    <div><b>Oct 16</b><span>Submitted to the App Store</span></div>
+    <div><b>Dec 3</b><span>1.0.2 live in 174 countries</span></div>
+    <div><b>Dec 18</b><span>Painted UI kit. Economy rework</span></div>
+    <div><b>Dec 19–20</b><span>Beastfolk, 40 new skins, Hall of Champions</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="chap"><i>I</i><span class="cap">March</span></div>
+    <h2 class="inked">The bull-emoji era</h2>
+    <p>The first screens had no art at all. Each one was an HTML mockup with emoji standing in for everything: a paperdoll with every gear slot around a 🐂, a hero widget in five health states, Dungeon Rush, a Guild Hall with duels.</p>
+    <p>No art was a deliberate call. If the loop isn't fun in grey boxes, paint won't save it. In three weeks the game had a shop, dungeons, a guild hall, chat, duels, battle mail and a battle pass. All of it was ugly, and all of it worked.</p>
+  </div>
+  <div class="strip">
+    <figure><img class="phone" src="/assets/story/mar-hero.webp" width="560" height="1017" alt="March mockup: hero paperdoll with a bull emoji in the centre and gear slots around it" loading="lazy"><figcaption><b>Hero, final layout.</b> Every gear slot on one screen.</figcaption></figure>
+    <figure><img class="phone" src="/assets/story/mar-widget.webp" width="560" height="1005" alt="March mockup: hero widget states from full health to critical, each with a bull emoji avatar" loading="lazy"><figcaption><b>Hero widget v3.</b> Every health state, before any art.</figcaption></figure>
+    <figure><img class="phone" src="/assets/story/mar-rush.webp" width="560" height="1235" alt="March mockup: Dungeon Rush screen with crossed swords and twelve rooms" loading="lazy"><figcaption><b>Dungeon Rush.</b> Twelve rooms, one life.</figcaption></figure>
+    <figure><img class="phone" src="/assets/story/mar-guild.webp" width="560" height="1229" alt="March mockup: Guild Hall with incoming duel challenges" loading="lazy"><figcaption><b>Guild Hall.</b> Duels you can accept or decline.</figcaption></figure>
+    <figure><img class="phone" src="/assets/story/mar-select.webp" width="560" height="1120" alt="March mockup: hero select cards with emoji heroes" loading="lazy"><figcaption><b>Hero select.</b> Emoji heroes, real stats.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="chap"><i>II</i><span class="cap">Finding the look</span></div>
+    <h2 class="inked">AI paints, code rules</h2>
+    <p>The first art pass looked like every other mobile game: glossy icons and cartoon shine. I wanted the game to feel like the records of a dying world, drawn in pen and ink, in muted earth tones, with colour only where there is danger or magic.</p>
+    <p>So I wrote the art direction down as rules that a model can follow:</p>
+    <p><strong>The picture never contains</strong> glow, cast shadows, text, particles or motion blur. Code adds those, so they stay consistent and animated. <strong>Every generation</strong> carries the same style bible and the same sentence about light, word for word. One approved asset of the same class rides along as the anchor. Art is made at three times its display size on a magenta key, and it is approved only on the real screen at real size.</p>
+  </div>
+  <div class="ba">
+    <div><span class="cap">March 2026</span>
+      <div class="row"><img class="old" src="/assets/story/old-coin.webp" width="128" height="128" alt="Old glossy gold icon" loading="lazy"><img class="old" src="/assets/story/old-helmet.webp" width="128" height="128" alt="Old glossy helmet icon" loading="lazy"><img class="old" src="/assets/story/old-shop.webp" width="128" height="128" alt="Old glossy shop icon" loading="lazy"></div>
+      <div class="wide"><img class="old" src="/assets/story/old-icon.webp" width="360" height="360" alt="Old app icon" loading="lazy"><img class="old" src="/assets/story/old-arena.webp" width="300" height="300" alt="Old arena building" loading="lazy"></div>
+    </div>
+    <div><span class="cap">December 2026</span>
+      <div class="row"><img src="/assets/story/new-coin.webp" width="160" height="160" alt="New ink-style gold coin" loading="lazy"><img src="/assets/story/new-helmet.webp" width="160" height="160" alt="New ink-style helmet" loading="lazy"><img src="/assets/story/new-shop.webp" width="160" height="160" alt="New ink-style shop stall" loading="lazy"></div>
+      <div class="wide"><img src="/assets/story/new-icon.webp" width="360" height="360" alt="Current app icon: a green goblin in a hex frame" loading="lazy"><img src="/assets/story/new-arena.webp" width="360" height="345" alt="Current arena building" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="chap"><i>III</i><span class="cap">The world</span></div>
+    <h2 class="inked">The Hex</h2>
+    <p>The world is cursed. The curse is called the Hex, an ancient corruption that seeps into stone, beasts, people and steel. Nobody knows where it came from. Some say it is the last breath of a dead god. The best gear is <em>hexbound</em>: powerful, cursed and dangerous, which is why every sword in the game looks old, corroded and a little sinister.</p>
+    <p>You live in the Rotting City, fight for coin in the Arena and go down into the Undercrofts, where every floor is closer to the source of the Hex. Five peoples survive it in five different ways:</p>
+  </div>
+  <div class="races">
+    <div><img src="/assets/v2/thumb-human-170.webp" width="72" height="72" alt="" loading="lazy"><p><b>Humans</b><span>resist it with walls, iron and prayers to dead gods.</span></p></div>
+    <div><img src="/assets/v2/thumb-orc-170.webp" width="72" height="72" alt="" loading="lazy"><p><b>Orcs</b><span>embrace it. The strong survive, and war is worship.</span></p></div>
+    <div><img src="/assets/v2/thumb-skeleton-170.webp" width="72" height="72" alt="" loading="lazy"><p><b>Skeletons</b><span>are made by it. Some remember who they were.</span></p></div>
+    <div><img src="/assets/v2/thumb-demon-170.webp" width="72" height="72" alt="" loading="lazy"><p><b>Demons</b><span>feed on it, and everyone else fears them.</span></p></div>
+    <div><img src="/assets/v2/thumb-dogfolk-170.webp" width="72" height="72" alt="" loading="lazy"><p><b>Beastfolk</b><span>walk around it as nomads and traders.</span></p></div>
+  </div>
+  <div class="col">
+    <h3>We said no cutscenes. Then we made one.</h3>
+    <p>In April the lore document said, in bold: no cutscenes, no NPC dialogue, lore as flavour only. By October the tavern keeper, the merchant, the smith and ten more had voices: 111 lines across 13 voices. By November the comic-strip intro was being rebuilt as a 46-second 2.5D film with parallax, fog, embers and word-by-word subtitles. The tone stayed the same: bleak, with a grin.</p>
+  </div>
+  <div class="quotes">
+    <q>They sell swords, curses, and secondhand potions. No refunds.</q>
+    <q>Win, and they sing songs about you.</q>
+    <q>Below the city, things get worse. Much worse.</q>
+    <q>They don’t sing about you. Yet.</q>
+  </div>
+  <div class="strip">
+    <figure><img src="/assets/story/comic-npc.webp" width="640" height="794" alt="April comic panel: a grinning skeleton shopkeeper" loading="lazy" style="border-radius:10px"><figcaption><b>April:</b> comic panels.</figcaption></figure>
+    <figure><img class="phone" src="/assets/story/film-14_0.webp" width="560" height="996" alt="November cinematic: the skeleton keeper in a dark tavern with a subtitle" loading="lazy"><figcaption><b>November:</b> the same keeper, now a 2.5D film.</figcaption></figure>
+    <figure><img class="phone" src="/assets/story/film-3_2.webp" width="560" height="996" alt="Cinematic: the Hexbound logo over the cursed city under a red moon" loading="lazy"><figcaption>Welcome to Hexbound.</figcaption></figure>
+    <figure><img class="phone" src="/assets/story/film-37_0.webp" width="560" height="996" alt="Cinematic: a hero faces a burning gate full of goblins" loading="lazy"><figcaption>The charge into the Undercrofts.</figcaption></figure>
+    <figure><img class="phone" src="/assets/story/film-45_2.webp" width="560" height="996" alt="Cinematic final card: YOUR TURN banner and the line They don't sing about you. Yet." loading="lazy"><figcaption>The last card of the intro.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="chap"><i>IV</i><span class="cap">Combat</span></div>
+    <h2 class="inked">From a form to a throw</h2>
+    <p>In April combat was a choice of zones. Every round you picked where to strike and what to guard (head, chest or legs) and then read the result. It took five prototypes, an anatomy layout and a best-of-five round strip. It worked, but every round asked you to fill in a small form.</p>
+    <p>In October it became dice. Each round four dice hit the table: your strike and your guard against theirs. The faces are head, chest and legs. <strong>Your strike lands unless their guard covers the same spot.</strong> Gear changes the faces, Focus buys a reroll and runes bend the rules. The whole round reads at a glance, and every round has a moment of suspense.</p>
+  </div>
+  <div class="strip">
+    <figure><img class="phone" src="/assets/story/apr-zones.webp" width="560" height="1212" alt="April prototype: choose attack and defend zones" loading="lazy"><figcaption><b>April.</b> Choose attack, choose defend.</figcaption></figure>
+    <figure><img class="phone" src="/assets/story/apr-anatomy.webp" width="560" height="1077" alt="May prototype: strike screen laid out around a body silhouette" loading="lazy"><figcaption><b>May.</b> Zones on a body silhouette.</figcaption></figure>
+    <figure><img class="phone" src="/assets/story/now-dice.webp" width="560" height="1217" alt="Current duel: four dice on the table, strike and guard for each side" loading="lazy"><figcaption><b>December.</b> Four dice on the table.</figcaption></figure>
+    <figure><img class="phone" src="/assets/story/now-duel.webp" width="560" height="1147" alt="Duel screen with a CRIT result" loading="lazy"><figcaption>A crit lands: −118.</figcaption></figure>
+    <figure><img class="phone" src="/assets/story/now-boneking.webp" width="560" height="1147" alt="Boss duel against the Bone King" loading="lazy"><figcaption>The same dice against a boss.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="chap"><i>V</i><span class="cap">Heroes</span></div>
+    <h2 class="inked">Twenty heroes, one grid</h2>
+    <p>Five peoples times four classes make twenty heroes at the Hero Forge. The <strong>Warrior</strong> hits harder than the world. The <strong>Rogue</strong> strikes and vanishes. The <strong>Mage</strong> channels the Hex itself, for high reward at high risk. The <strong>Tank</strong> holds the line because somebody has to.</p>
+    <p>Then came the wardrobe, which now holds 150+ skins. In December the dogfolk became <strong>Beastfolk</strong>: ten dog skins were redrawn as a lioness, an owl seer, a croc warlord, a bear matriarch and six more beasts, while the wolves and foxes stayed. Forty new paid skins followed. The arena got 80 named bots, and no face appears twice.</p>
+  </div>
+  <div class="heroes">
+    <figure><img src="/assets/v2/hero-human-warrior-700.webp" width="700" height="700" alt="Human warrior" loading="lazy"><figcaption>Human · Warrior</figcaption></figure>
+    <figure><img src="/assets/v2/hero-orc-warrior-700.webp" width="700" height="700" alt="Orc warrior" loading="lazy"><figcaption>Orc · Warrior</figcaption></figure>
+    <figure><img src="/assets/v2/hero-skeleton-warrior-700.webp" width="700" height="700" alt="Skeleton warrior" loading="lazy"><figcaption>Skeleton · Warrior</figcaption></figure>
+    <figure><img src="/assets/v2/hero-demon-warrior-700.webp" width="700" height="700" alt="Demon warrior" loading="lazy"><figcaption>Demon · Warrior</figcaption></figure>
+    <figure><img src="/assets/v2/hero-dogfolk-warrior-700.webp" width="700" height="700" alt="Beastfolk warrior" loading="lazy"><figcaption>Beastfolk · Warrior</figcaption></figure>
+    <figure><img src="/assets/v2/hero-human-rogue-700.webp" width="700" height="700" alt="Human rogue" loading="lazy"><figcaption>Human · Rogue</figcaption></figure>
+    <figure><img src="/assets/v2/hero-orc-rogue-700.webp" width="700" height="700" alt="Orc rogue" loading="lazy"><figcaption>Orc · Rogue</figcaption></figure>
+    <figure><img src="/assets/v2/hero-skeleton-rogue-700.webp" width="700" height="700" alt="Skeleton rogue" loading="lazy"><figcaption>Skeleton · Rogue</figcaption></figure>
+    <figure><img src="/assets/v2/hero-demon-rogue-700.webp" width="700" height="700" alt="Demon rogue" loading="lazy"><figcaption>Demon · Rogue</figcaption></figure>
+    <figure><img src="/assets/v2/hero-dogfolk-rogue-700.webp" width="700" height="700" alt="Beastfolk rogue" loading="lazy"><figcaption>Beastfolk · Rogue</figcaption></figure>
+    <figure><img src="/assets/v2/hero-human-mage-700.webp" width="700" height="700" alt="Human mage" loading="lazy"><figcaption>Human · Mage</figcaption></figure>
+    <figure><img src="/assets/v2/hero-orc-mage-700.webp" width="700" height="700" alt="Orc mage" loading="lazy"><figcaption>Orc · Mage</figcaption></figure>
+    <figure><img src="/assets/v2/hero-skeleton-mage-700.webp" width="700" height="700" alt="Skeleton mage" loading="lazy"><figcaption>Skeleton · Mage</figcaption></figure>
+    <figure><img src="/assets/v2/hero-demon-mage-700.webp" width="700" height="700" alt="Demon mage" loading="lazy"><figcaption>Demon · Mage</figcaption></figure>
+    <figure><img src="/assets/v2/hero-dogfolk-mage-700.webp" width="700" height="700" alt="Beastfolk mage" loading="lazy"><figcaption>Beastfolk · Mage</figcaption></figure>
+    <figure><img src="/assets/v2/hero-human-tank-700.webp" width="700" height="700" alt="Human tank" loading="lazy"><figcaption>Human · Tank</figcaption></figure>
+    <figure><img src="/assets/v2/hero-orc-tank-700.webp" width="700" height="700" alt="Orc tank" loading="lazy"><figcaption>Orc · Tank</figcaption></figure>
+    <figure><img src="/assets/v2/hero-skeleton-tank-700.webp" width="700" height="700" alt="Skeleton tank" loading="lazy"><figcaption>Skeleton · Tank</figcaption></figure>
+    <figure><img src="/assets/v2/hero-demon-tank-700.webp" width="700" height="700" alt="Demon tank" loading="lazy"><figcaption>Demon · Tank</figcaption></figure>
+    <figure><img src="/assets/v2/hero-dogfolk-tank-700.webp" width="700" height="700" alt="Beastfolk tank" loading="lazy"><figcaption>Beastfolk · Tank</figcaption></figure>
+  </div>
+  <p class="grid-note">The design-system detail: every portrait sits on one grid. The eye line is at 0.375 of the canvas and the chin at 0.525, and the bust runs off the bottom. Before it, face height varied 2.3× from one skin to another. Now a whole row of heroes lines up.</p>
+  <div class="strip">
+    <figure><img class="phone" src="/assets/story/now-forge.webp" width="560" height="1217" alt="Hero Forge: choose your origin" loading="lazy"><figcaption><b>Hero Forge.</b> Pick an origin.</figcaption></figure>
+    <figure><img class="phone" src="/assets/story/now-forged.webp" width="560" height="1217" alt="A hero is forged: Bloodheart, skeleton warrior" loading="lazy"><figcaption>A hero is forged.</figcaption></figure>
+    <figure><img class="phone" src="/assets/story/now-looks.webp" width="560" height="1147" alt="Appearance screen with skins" loading="lazy"><figcaption>The wardrobe.</figcaption></figure>
+    <figure><img class="phone" src="/assets/story/now-inventory.webp" width="560" height="1217" alt="Hero inventory paperdoll with painted item frames" loading="lazy"><figcaption>The paperdoll the 🐂 once lived in.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="chap"><i>VI</i><span class="cap">UI kit</span></div>
+    <h2 class="inked">Every button, forged</h2>
+    <p>By December the world was painted, but the interface was still gradients and strokes. A gold button sat next to a hand-inked goblin and looked like a sticker. So I asked for everything to be forged: buttons, plates, panels, bars, toggles, dividers, loaders and battle labels.</p>
+    <p>Three shapes went head to head: a slab with cut corners and rivets, a bar held by forged clasps, and a spearhead with bone fangs. The slab won. The kit is called <strong>Plita</strong>, Russian for slab. The buttons below are real assets from the game, rendered live on this page.</p>
+  </div>
+  <div class="kit" aria-label="Plita UI kit, live">
+    <div>
+      <h4>Buttons · colours · L 56</h4>
+      <div class="plates">
+        <span class="plate dark" style="--l:url(/assets/story/kit/plate-gold-l.webp);--m:url(/assets/story/kit/plate-gold-m.webp);--r:url(/assets/story/kit/plate-gold-r.webp)"><i class="l"></i><span class="m">Fight</span><i class="r"></i></span>
+        <span class="plate" style="--l:url(/assets/story/kit/plate-iron-l.webp);--m:url(/assets/story/kit/plate-iron-m.webp);--r:url(/assets/story/kit/plate-iron-r.webp)"><i class="l"></i><span class="m">Adventures</span><i class="r"></i></span>
+        <span class="plate" style="--l:url(/assets/story/kit/plate-crimson-l.webp);--m:url(/assets/story/kit/plate-crimson-m.webp);--r:url(/assets/story/kit/plate-crimson-r.webp)"><i class="l"></i><span class="m">Revenge</span><i class="r"></i></span>
+        <span class="plate" style="--l:url(/assets/story/kit/plate-cobalt-l.webp);--m:url(/assets/story/kit/plate-cobalt-m.webp);--r:url(/assets/story/kit/plate-cobalt-r.webp)"><i class="l"></i><span class="m">Guard</span><i class="r"></i></span>
+        <span class="plate" style="--l:url(/assets/story/kit/plate-ember-l.webp);--m:url(/assets/story/kit/plate-ember-m.webp);--r:url(/assets/story/kit/plate-ember-r.webp)"><i class="l"></i><span class="m">Descend</span><i class="r"></i></span>
+        <span class="plate" style="--l:url(/assets/story/kit/plate-amethyst-l.webp);--m:url(/assets/story/kit/plate-amethyst-m.webp);--r:url(/assets/story/kit/plate-amethyst-r.webp)"><i class="l"></i><span class="m">Premium</span><i class="r"></i></span>
+        <span class="plate" style="--l:url(/assets/story/kit/plate-smoke-l.webp);--m:url(/assets/story/kit/plate-smoke-m.webp);--r:url(/assets/story/kit/plate-smoke-r.webp)"><i class="l"></i><span class="m">Skip</span><i class="r"></i></span>
+      </div>
+    </div>
+    <div>
+      <h4>States · sizes 56 / 44 / 36</h4>
+      <div class="plates">
+        <span class="plate dark" style="--l:url(/assets/story/kit/plate-gold-l.webp);--m:url(/assets/story/kit/plate-gold-m.webp);--r:url(/assets/story/kit/plate-gold-r.webp)"><i class="l"></i><span class="m">Normal</span><i class="r"></i></span>
+        <span class="plate dark" style="--l:url(/assets/story/kit/plate-gold-pressed-l.webp);--m:url(/assets/story/kit/plate-gold-pressed-m.webp);--r:url(/assets/story/kit/plate-gold-pressed-r.webp)"><i class="l"></i><span class="m">Pressed</span><i class="r"></i></span>
+        <span class="plate" style="--l:url(/assets/story/kit/plate-disabled-l.webp);--m:url(/assets/story/kit/plate-disabled-m.webp);--r:url(/assets/story/kit/plate-disabled-r.webp)"><i class="l"></i><span class="m" style="color:#a9a2a6">Disabled</span><i class="r"></i></span>
+        <span class="plate dark" style="--l:url(/assets/story/kit/plate-gold-l.webp);--m:url(/assets/story/kit/plate-gold-m.webp);--r:url(/assets/story/kit/plate-gold-r.webp)"><i class="l"></i><span class="m"><span class="cog"></span>Loading</span><i class="r"></i></span>
+        <span class="plate m44" style="--l:url(/assets/story/kit/plate-iron-l.webp);--m:url(/assets/story/kit/plate-iron-m.webp);--r:url(/assets/story/kit/plate-iron-r.webp)"><i class="l"></i><span class="m">Medium</span><i class="r"></i></span>
+        <span class="plate s36" style="--l:url(/assets/story/kit/plate-iron-l.webp);--m:url(/assets/story/kit/plate-iron-m.webp);--r:url(/assets/story/kit/plate-iron-r.webp)"><i class="l"></i><span class="m">Small</span><i class="r"></i></span>
+      </div>
+    </div>
+    <div class="kitrow">
+      <div class="panel"><span class="cap">Panel · 9-slice</span><p>Corners never stretch; the sides and the field repeat. The same atlas makes a modal, a card and a tooltip.</p></div>
+      <div class="bars">
+        <div><h4>Bar · bed, fill, frame</h4><div class="pbar" style="--v:.72"><i class="bed"></i><i class="fill"></i><i class="fl"></i><i class="fm"></i><i class="fr"></i></div></div>
+        <div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+          <div class="seal" aria-label="Loading seal"><img class="g" src="/assets/story/kit/seal-gear.webp" alt=""><img src="/assets/story/kit/seal-frame.webp" alt=""><img class="d" src="/assets/story/kit/seal-dial.webp" alt=""><img class="c" src="/assets/story/kit/seal-core.webp" alt=""></div>
+          <div class="icons"><img src="/assets/story/kit/icon-gold.webp" alt="Gold icon plate"><img src="/assets/story/kit/icon-iron.webp" alt="Iron icon plate"><img src="/assets/story/kit/icon-round.webp" alt="Round icon plate"></div>
+          <div class="switches"><img src="/assets/story/kit/switch-off.webp" alt="Switch off"><img src="/assets/story/kit/switch-on.webp" alt="Switch on"></div>
+        </div>
+      </div>
+    </div>
+    <div class="specs">
+      <p><b>77 image sets</b> at @1x, @2x and @3x, cut from master sheets.</p>
+      <p><b>3-slice plates:</b> two caps that never stretch and a centre that repeats, so one plate fits any word.</p>
+      <p><b>Text stays live</b> (Oswald). It is never baked into an image, so it can be localized and resized.</p>
+      <p><b>Pressed and disabled</b> are painted, not tinted. Loading turns a cog at each end of the plate.</p>
+      <p><b>The loading seal</b> is a mechanism in four layers: the gear ticks, the dial turns and the stone breathes. Nothing zooms.</p>
+      <p><b>About 280 buttons</b> moved to the kit in one pass, because they already shared styles.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="chap"><i>VII</i><span class="cap">Below the city</span></div>
+    <h2 class="inked">110 bosses and the Descent</h2>
+    <p>Dungeons became <strong>The Descent</strong>. You pick one of three tunnels, fight the guardian, take one relic, then choose to go deeper or walk out with the bag. Each depth is a painted road of bosses, and each boss gets an intro, a dossier and a moment where it breaks apart.</p>
+  </div>
+  <div class="bosses">
+    <img src="/assets/v2/boss-archfiend-malachar-820.webp" width="820" height="820" alt="Archfiend Malachar" loading="lazy">
+    <img src="/assets/v2/boss-glacius-the-eternal-820.webp" width="820" height="820" alt="Glacius the Eternal" loading="lazy">
+    <img src="/assets/v2/boss-the-grand-engine-820.webp" width="820" height="820" alt="The Grand Engine" loading="lazy">
+    <img src="/assets/v2/boss-lich-king-820.webp" width="820" height="820" alt="The Lich King" loading="lazy">
+    <img src="/assets/v2/boss-the-whispering-dark-820.webp" width="820" height="820" alt="The Whispering Dark" loading="lazy">
+  </div>
+  <div class="strip">
+    <figure><img class="phone" src="/assets/story/now-tunnels.webp" width="560" height="1147" alt="The Descent: three tunnels" loading="lazy"><figcaption>Three tunnels. Pick one.</figcaption></figure>
+    <figure><img class="phone" src="/assets/story/now-map.webp" width="560" height="1147" alt="Parchment map of the Ossuary" loading="lazy"><figcaption>The road of bosses.</figcaption></figure>
+    <figure><img class="phone" src="/assets/story/now-slain.webp" width="560" height="1147" alt="Guardian Slain reward screen" loading="lazy"><figcaption>Guardian slain. Take one relic.</figcaption></figure>
+    <figure><img class="phone" src="/assets/story/now-spider.webp" width="560" height="1147" alt="Training camp boss: the cave spider" loading="lazy"><figcaption>“Eight legs, venomous fangs, zero mercy.”</figcaption></figure>
+    <figure><img class="phone" src="/assets/story/now-hub.webp" width="560" height="1217" alt="The city hub with the arena" loading="lazy"><figcaption>Back to the city.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="chap"><i>VIII</i><span class="cap">Shipping</span></div>
+    <h2 class="inked">Live, then listening</h2>
+    <p>October was the release sprint: moderation and reports, push notifications, purchases, privacy and the store copy. The game went to review on October 16, and <strong>1.0.2 went live on December 3 in 174 countries</strong>. A landing site built as a dice duel, a trailer and a cinematic reel followed.</p>
+    <p>After launch I talked to game developers, and they all said the same thing: <strong>the math matters more than the graphics.</strong> So December went to the economy. Gold no longer buys gems, legendary gear costs three times more, and repairs on top gear got cheaper. A 90-day season model is planned, benchmarked against Path of Exile and World of Warcraft.</p>
+  </div>
+  <div class="strip">
+    <figure><img class="phone" src="/assets/story/now-arena.webp" width="560" height="1217" alt="Arena opponent card" loading="lazy"><figcaption>Arena: swipe through rivals.</figcaption></figure>
+    <figure><img class="phone" src="/assets/story/now-victory.webp" width="560" height="1217" alt="Victory screen with gold and XP" loading="lazy"><figcaption>Victory, in a painted frame.</figcaption></figure>
+    <figure><img class="phone" src="/assets/story/now-shop.webp" width="560" height="1217" alt="Shop with the goblin trader" loading="lazy"><figcaption>The goblin trading post.</figcaption></figure>
+    <figure><img class="phone" src="/assets/story/now-talents.webp" width="560" height="1147" alt="Talent tree" loading="lazy"><figcaption>Talents and runes.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="chap"><i>IX</i><span class="cap">Takeaways</span></div>
+    <h2 class="inked">What I’d tell another designer</h2>
+    <ol class="lessons">
+      <li><div><b>Prototype the loop in emoji.</b>Art is the last layer. The 🐂 found more problems in March than any render could have.</div></li>
+      <li><div><b>Write rules for AI like a style guide for a junior team.</b>Spell out what the model paints and what code does. "No text, no glow, magenta key" is why 1,600+ images look like one artist drew them.</div></li>
+      <li><div><b>Design systems, not screens.</b>A portrait grid, 3-slice plates and one approved anchor per asset class give consistency at scale.</div></li>
+      <li><div><b>Put three options side by side, then decide fast.</b>Buttons, crests, loaders and economy models all went through it. AI makes options cheap, so decisions become the job.</div></li>
+      <li><div><b>Ship, then listen.</b>Experienced game developers pointed us at the economy, not the art. That advice was worth more than another painted screen.</div></li>
+    </ol>
+  </div>
+</section>
+
+<div class="end">
+  <img src="/assets/v2/wordmark-1020.webp" width="1020" height="334" alt="Hexbound">
+  <p>The Hex is waiting. Your hero isn’t forged yet.</p>
+  <a class="get" href="https://apps.apple.com/app/id6760667613">Download free on the App Store</a>
+  <p class="links">Follow the forge · <a href="https://instagram.com/hexbound.rpg">@hexbound.rpg</a> · <a href="/">hexboundapp.com</a></p>
+</div>
+<footer>© 2026 Artem Osetrov · <a href="/support">Support</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></footer>
+</body>
+</html>
