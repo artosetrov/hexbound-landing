@@ -79,6 +79,7 @@ figcaption time{display:block;font-size:11px;letter-spacing:.22em;color:var(--go
 /* compare slider */
 .cmp{--p:50%}
 .cmp .then{z-index:1;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp .now{clip-path:inset(0 0 0 var(--p))}
 .cmp .line{position:absolute;z-index:2;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--gold);box-shadow:0 0 12px var(--ember)}
 .cmp .knob{position:absolute;z-index:5;top:50%;left:var(--p);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#171320;border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold);font:400 16px/1 Oswald,sans-serif;box-shadow:0 0 18px rgba(255,122,36,.55);pointer-events:none}
 .cmp .tag{position:absolute;z-index:5;bottom:14px;padding:6px 9px;border-radius:8px;background:rgba(18,14,24,.82);font:400 11px/1 Oswald,sans-serif;letter-spacing:.18em;color:#d9cbb0;pointer-events:none}
