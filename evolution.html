@@ -300,7 +300,7 @@ footer a{color:#b9ab92}
     <figure><div class="iph sm"><i class="btn b1"></i><i class="btn b2"></i><i class="btn b3"></i><i class="btn b4"></i><i class="btn b5"></i><div class="scr"><img src="/assets/story/tn-apr-talents.webp" width="560" height="1211" alt="Talents as a hex web" loading="lazy"></div></div><figcaption><time>April</time>Hex web.</figcaption></figure>
     <figure><div class="iph sm"><i class="btn b1"></i><i class="btn b2"></i><i class="btn b3"></i><i class="btn b4"></i><i class="btn b5"></i><div class="scr"><img src="/assets/story/evo-tal-canvas.webp" width="560" height="1212" alt="Talents variant C: horizontal canvas" loading="lazy"></div></div><figcaption><time>Apr 29</time>Variant C: a canvas.</figcaption></figure>
     <figure><div class="iph sm"><i class="btn b1"></i><i class="btn b2"></i><i class="btn b3"></i><i class="btn b4"></i><i class="btn b5"></i><div class="scr"><img src="/assets/story/evo-tal-lanes.webp" width="560" height="1212" alt="Talents variant D: WoW-style lanes" loading="lazy"></div></div><figcaption><time>Apr 29 → May 1</time>Variant D: lanes. Shipped.</figcaption></figure>
-    <figure><div class="iph sm"><i class="btn b1"></i><i class="btn b2"></i><i class="btn b3"></i><i class="btn b4"></i><i class="btn b5"></i><div class="scr"><img src="/assets/story/now-talents.webp" width="560" height="1147" alt="December: talents and runes on the hero page" loading="lazy"></div></div><figcaption><time>December</time>Talents and runes.</figcaption></figure>
+    <figure><div class="iph sm"><i class="btn b1"></i><i class="btn b2"></i><i class="btn b3"></i><i class="btn b4"></i><i class="btn b5"></i><div class="scr"><img src="/assets/story/now21-talents.webp" width="560" height="1217" alt="December: talents and runes on the hero page" loading="lazy"></div></div><figcaption><time>December</time>Talents and runes.</figcaption></figure>
   </div>
   <div class="block col rv"><h3>The first story was a comic</h3><p>Four of the ten panels that greeted a new player in April. In November they would become a film.</p></div>
   <div class="wide rv"><div class="grid-cmp">
@@ -476,12 +476,12 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 // screens grid: then -> now phones
 const S=[['The hero screen','March','mar-hero','Hero paperdoll with a bull emoji','now-inventory','Hero inventory with painted gear in forged frames','An emoji in grey slots became painted gear in forged frames.'],
 ['Picking a hero','March','mar-select','Emoji hero cards','now-forge','The Hero Forge, origin by origin','A list of emoji cards became the Hero Forge.'],
-['A round of combat','April','tn-apr-combat','Zone buttons for attack and defence','now-dice','Four dice on a painted board','Six zone buttons became four dice on a painted board.'],
-['Winning','April','tn-apr-victory','Victory with stars and a loot list','now-victory','A victory card in a painted frame','Stars and a list became a reward card in a frame.'],
-['The dungeon','March','mar-rush','Dungeon Rush, twelve rooms','now-tunnels','The Descent, three tunnels','Twelve rooms became the Descent: three tunnels.'],
-['Talents','April','tn-apr-talents','A hex web of talents','now-talents','Talents and runes on the hero page','A hex web became talent plates and runes.'],
-['Finding a fight','March','mar-guild','A list of duel challenges','now-arena','Rival hero cards in the arena','A list of challenges became rival hero cards.'],
-['The hero, at a glance','March','mar-widget','A hero widget with grey bars','now-hub','The medallion header over the city','Grey bars became a medallion over the city.']];
+['A round of combat','April','tn-apr-combat','Zone buttons for attack and defence','now21-dice','Four dice on a painted board','Six zone buttons became four dice on a painted board.'],
+['Winning','April','tn-apr-victory','Victory with stars and a loot list','now21-victory','A victory card in a painted frame','Stars and a list became a reward card in a frame.'],
+['The dungeon','March','mar-rush','Dungeon Rush, twelve rooms','now21-tunnels','The Descent, three tunnels','Twelve rooms became the Descent: three tunnels.'],
+['Talents','April','tn-apr-talents','A hex web of talents','now21-talents','Talents and runes on the hero page','A hex web became talent plates and runes.'],
+['Finding a fight','March','mar-guild','A list of duel challenges','now21-arena','Rival hero cards in the arena','A list of challenges became rival hero cards.'],
+['The hero, at a glance','March','mar-widget','A hero widget with grey bars','now21-hub','The medallion header over the city','Grey bars became a medallion over the city.']];
 const g=$('#screens');
 if(g) g.innerHTML=S.map(([t,m,a,aa,b,ba,d])=>`<figure><div class="iph md cmp" style="--p:50%"><i class="btn b1"></i><i class="btn b2"></i><i class="btn b3"></i><i class="btn b4"></i><i class="btn b5"></i><div class="scr"><img class="now" src="/assets/story/${b}.webp" alt="December: ${ba}" loading="lazy"><img class="then" src="/assets/story/${a}.webp" alt="${m}: ${aa}" loading="lazy"><i class="line"></i><span class="tag l">${m.slice(0,3).toUpperCase()}</span><span class="tag r">DEC</span><span class="knob">↔</span><input type="range" min="0" max="100" value="50" aria-label="Compare ${t.toLowerCase()}, ${m} and December"></div></div><figcaption><b>${t}.</b> ${d}</figcaption></figure>`).join('');
 
