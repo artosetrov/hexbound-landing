@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You've been challenged | Hexbound</title>
+<meta name="description" content="A friend calls you out to a dice duel in Hexbound. Even stats, nothing at stake but pride. Free on iPhone.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hexbound">
+<meta property="og:title" content="You've been challenged to a duel">
+<meta property="og:description" content="Two fighters. Four dice. Even stats. Tap to fight.">
+<meta property="og:image" content="https://www.hexboundapp.com/assets/v2/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.hexboundapp.com/assets/v2/og.jpg">
+<meta name="theme-color" content="#171320">
+<link rel="icon" type="image/png" href="/assets/v2/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/v2/touch-180.png">
+<style>
+@font-face{font-family:Pirata;src:url(/assets/v2/fonts/pirata.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Oswald;src:url(/assets/v3/duel/oswald.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Grenze;src:url(/assets/v2/fonts/grenze-400.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#171320;color:#f0e3c8;font:20px/1.4 Grenze,Georgia,serif;text-align:center}
+main{position:relative;isolation:isolate;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:24px 20px max(24px,env(safe-area-inset-bottom));overflow:hidden}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+main::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(23,19,32,.25),rgba(23,19,32,.2) 30%,rgba(23,19,32,.94) 68%)}
+.hero{flex:1 1 0;min-height:180px;max-height:460px;max-width:100%;object-fit:contain;object-position:50% 100%;margin-bottom:-14px}
+h1{margin:0;font:400 clamp(36px,11vw,58px)/1 Pirata,serif;text-shadow:0 2px 10px #000;overflow-wrap:anywhere;max-width:14em}
+p{margin:0;max-width:30em;color:#d8ccb4}
+.code{display:inline-block;font:400 30px/1 Oswald,sans-serif;letter-spacing:.14em;color:#f2c94c;padding:12px 14px 12px 18px;background:#0e0b14;border:2px solid #6b4a2a;border-radius:6px;user-select:all;-webkit-user-select:all}
+a.btn{display:flex;align-items:center;justify-content:center;width:min(100%,360px);min-height:58px;padding:8px 18px;border-radius:8px;font:400 28px/1 Pirata,serif;text-decoration:none}
+.fight{background:#c4551c;color:#fff6e4;box-shadow:inset 0 0 0 2px #f0a35a,0 4px 16px #000}
+.get{background:#241c30;color:#f0e3c8;box-shadow:inset 0 0 0 2px #6b4a2a}
+a:focus-visible{outline:3px solid #f2c94c;outline-offset:3px}
+small{font-size:17px;color:#b9ab92}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <img class="bg" src="/assets/v2/gate-1100.webp" alt="">
+  <img class="hero" id="hero" src="/assets/v2/hero-human-warrior-700.webp" alt="">
+  <h1 id="title">A friend calls you out</h1>
+  <p id="sub">Fight their hero with dice. Even stats, nothing at stake but pride.</p>
+  <a class="btn fight" id="open" href="https://apps.apple.com/app/id6760667613">Fight in Hexbound</a>
+  <a class="btn get" id="get" href="https://apps.apple.com/app/id6760667613">Get the game, it's free</a>
+  <div id="how">
+    <small>New here? Make a hero, then come back and tap Fight. Your duel code:</small>
+    <div style="margin-top:10px"><span class="code" id="code"></span></div>
+  </div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const raw=decodeURIComponent(location.pathname.split('/').filter(Boolean)[1]||'').toUpperCase();
+const code=/^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{8}$/.test(raw)?raw:null;
+const bad=()=>{ $('title').textContent='This duel link is broken'; $('sub').textContent='Ask your friend to send it again.'; $('open').hidden=$('how').hidden=true; };
+if(!code) bad();
+else{
+  $('code').textContent=code;
+  $('open').href='hexbound://duel/'+code;
+  // The hero's name is a bonus: without it the page still works.
+  fetch('https://api.hexboundapp.com/api/social/duel-link?code='+code).then(async r=>{
+    if(r.status===404) return bad();
+    if(!r.ok) return;
+    const h=(await r.json()).hero, cls={warrior:'Warrior',rogue:'Assassin',mage:'Warlock',tank:'Guardian'}[h.class];
+    $('title').textContent=h.character_name+' calls you out';
+    if(cls){ $('sub').textContent='Level '+h.level+' '+cls+'. You fight on even stats, nothing at stake but pride.'; $('hero').src='/assets/v2/hero-human-'+h.class+'-700.webp'; }
+  }).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
