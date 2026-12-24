@@ -19,6 +19,10 @@
     {
       "source": "/evolution",
       "destination": "/evolution.html"
+    },
+    {
+      "source": "/duel/:code",
+      "destination": "/duel.html"
     }
   ],
   "headers": [
