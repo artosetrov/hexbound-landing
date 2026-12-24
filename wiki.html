@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Book | Hexbound</title>
+<meta name="description" content="The book of Hexbound: the world, the story, its places and its people. Most of it is sealed until your hero opens it.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hexbound">
+<meta property="og:title" content="The Book of Hexbound">
+<meta property="og:description" content="Most of it is sealed. It opens for the hero who earned it.">
+<meta property="og:image" content="https://www.hexboundapp.com/assets/v2/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.hexboundapp.com/assets/v2/og.jpg">
+<meta name="theme-color" content="#0d0d12">
+<link rel="icon" type="image/png" href="/assets/v2/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/v2/touch-180.png">
+<style>
+@font-face{font-family:Pirata;src:url(/assets/v2/fonts/pirata.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Oswald;src:url(/assets/v3/duel/oswald.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/v3/challenge/inter.woff2) format("woff2");font-display:swap}
+/* Colours and plates are the game's own: DarkFantasyTheme and ForgedKit. */
+:root{--bg:#0d0d12;--cream:#f5e9cf;--gold:#ffd700;--grey:#b9b9c8;--ink:#2b1b0f;--rust:#7a3b12;--pad:clamp(16px,4vw,40px)}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;overflow-x:clip;color:#e9e3d6;font:16px/1.5 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+a{color:var(--gold)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+
+.top{position:relative;overflow:hidden;border-bottom:2px solid #3a2f24;background:#120d09}
+.top::before{content:"";position:absolute;inset:0;background:url(/assets/v3/wiki/book-756.webp) 50% 44px/max(100%,480px) auto no-repeat;opacity:.9}
+.top::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(13,13,18,.25),rgba(13,13,18,.55) 55%,var(--bg))}
+.bar,.head{position:relative;z-index:1;max-width:1180px;margin:auto;padding:0 var(--pad)}
+.bar{display:flex;align-items:center;gap:12px;padding-top:max(14px,env(safe-area-inset-top));min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;font:400 26px/1 Pirata,serif;color:var(--gold);text-decoration:none;text-shadow:0 2px 6px #000}
+.brand img{width:40px;height:40px;border-radius:9px}
+.bar .get{margin-left:auto;display:flex;align-items:center;min-height:44px;padding:0 4px;font:400 16px/1 Oswald,sans-serif;letter-spacing:.06em;color:var(--cream);text-shadow:0 1px 4px #000}
+.head{padding-top:112px;padding-bottom:26px}
+h1{margin:0;font:400 clamp(40px,9vw,64px)/1 Pirata,serif;color:var(--cream);text-shadow:0 3px 0 #000,0 0 22px #000}
+.lede{margin:10px 0 0;max-width:34em;font-size:17px;line-height:1.5;color:#e4d9c2;text-shadow:0 1px 5px #000}
+
+.wrap{max-width:1180px;margin:auto;padding:22px var(--pad) 56px;display:grid;gap:22px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:0 calc(var(--pad)*-1);padding:2px var(--pad) 6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border:1px solid #3a2f24;border-radius:9px;background:#17110c;font:400 21px/1 Pirata,serif;color:#cbb892;white-space:nowrap}
+.tab small{font:500 14px/1 Oswald,sans-serif;letter-spacing:.04em;color:#a8946e}
+.tab[aria-selected=true]{border-color:#a08a64;background:linear-gradient(#ecd6a6,#dcc491);color:var(--ink)}
+.tab[aria-selected=true] small{color:var(--rust)}
+
+.sec h2{margin:0;font:400 34px/1 Pirata,serif;color:var(--cream)}
+.sec .state{margin:6px 0 0;font:500 14px/1.3 Oswald,sans-serif;letter-spacing:.12em;color:#a8946e}
+.sec .intro{margin:8px 0 16px;max-width:38em;color:#cbb892}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.slot{position:relative;min-height:112px;padding:14px 14px 16px;border-radius:6px;animation:ink .35s ease-out both}
+.slot b{display:block;font:500 13px/1.3 Oswald,sans-serif;letter-spacing:.12em}
+.slot i{display:block;margin-top:4px;font:400 23px/1.05 Pirata,serif;font-style:normal}
+.slot span{display:block;margin-top:8px;font-size:14px;line-height:1.4}
+.slot.open{color:var(--ink);background:radial-gradient(120% 90% at 20% 10%,#f1dcab,#dcc28c 70%,#c9aa72);box-shadow:0 0 0 1px #8a6a3c,0 8px 18px rgba(0,0,0,.5),inset 0 0 34px rgba(110,70,25,.28)}
+.slot.open b{color:var(--rust)}
+.slot.open span{font:italic 400 15px/1.4 Georgia,serif;color:#4a3420}
+.slot.shut{background:linear-gradient(#211811,#130e0a);border:1px dashed #5a4630;color:#a8946e}
+.slot.shut i{color:#a8946e}
+.slot.shut::after{content:"H";position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:400 18px/1 Pirata,serif;color:#3a0d07;background:radial-gradient(circle at 35% 30%,#c0402b,#7a1c10 70%);box-shadow:0 3px 6px rgba(0,0,0,.6),inset 0 0 0 3px rgba(0,0,0,.18);transform:rotate(-8deg)}
+@keyframes ink{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.side{align-self:start;padding:20px;border-radius:12px;background:linear-gradient(#241b13,#15100c);border:2px solid #4a3c2c;box-shadow:inset 0 0 0 4px #1b140e,inset 0 0 0 5px rgba(224,172,69,.25)}
+.side h2{margin:0;font:400 26px/1.05 Pirata,serif;color:var(--cream)}
+.side p{margin:10px 0 0;color:#cbb892}
+.side .soon{display:inline-block;margin-top:14px;padding:7px 12px;border:1px solid #a08a64;border-radius:5px;font:500 14px/1 Oswald,sans-serif;letter-spacing:.12em;color:var(--cream)}
+.plate{--p:url(/assets/v3/challenge/plate-gold.webp);display:flex;align-items:center;justify-content:center;width:100%;height:56px;margin-top:16px;color:#1a1208;border:0 solid transparent;border-width:0 50px;border-image:var(--p) 0 151 fill/0 50px stretch;font:400 25px/1 Pirata,serif;text-decoration:none;white-space:nowrap;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.plate:active{--p:url(/assets/v3/challenge/plate-gold-pressed.webp);transform:translateY(1px)}
+
+footer{padding:26px var(--pad) max(40px,env(safe-area-inset-bottom));text-align:center;font:400 13px Oswald,sans-serif;letter-spacing:.08em;color:#8d7f96;background:#0f0b15}
+footer a{color:#b9ab92}
+@media (min-width:900px){
+  .wrap{grid-template-columns:230px minmax(0,1fr) 290px;gap:30px;padding-top:30px}
+  .tabs{flex-direction:column;overflow:visible;margin:0;padding:0;gap:4px;align-self:start}
+  .tab{justify-content:space-between;border-color:transparent;background:none}
+  .tab:not([aria-selected=true]):hover{background:rgba(245,233,207,.06)}
+  .top::before{background-size:760px auto;background-position:0 0;-webkit-mask-image:linear-gradient(90deg,#000 420px,transparent 760px);mask-image:linear-gradient(90deg,#000 420px,transparent 760px)}
+  .head{padding-top:96px;padding-left:calc(var(--pad) + 330px)}
+  .bar{padding-left:calc(var(--pad) + 330px)}
+  .slots{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="bar">
+    <a class="brand" href="/"><img src="/assets/v3/icon-96.webp" width="96" height="96" alt="">Hexbound</a>
+    <a class="get" href="/">The game</a>
+  </div>
+  <div class="head">
+    <h1>The Book</h1>
+    <p class="lede">The world of Hexbound, written down one page at a time. Most of it is sealed. It opens for the hero who earned it.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="tabs" id="tabs" role="tablist" aria-label="Sections of the book"></div>
+
+  <section class="sec" id="sec" role="tabpanel" tabindex="-1" aria-live="polite">
+    <noscript><p class="intro">The book needs JavaScript to turn its pages.</p></noscript>
+  </section>
+
+  <aside class="side">
+    <h2>Reading as your hero</h2>
+    <p>Soon you will sign in with the account you play on, and the book will open to the page your hero has reached. Not one line further.</p>
+    <span class="soon">SIGN-IN IS COMING</span>
+    <p>Until then, the way in is through the game.</p>
+    <a class="plate" href="/">Get the game</a>
+  </aside>
+</div>
+
+<footer>© 2026 Osetrov Design LLC · <a href="/">Home</a> · <a href="/story">How it was made</a> · <a href="/support">Support</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></footer>
+
+<script>
+/* The book is empty on purpose: the frame ships first, the lore is written into it later.
+   `opened` is how many entries of a section the reader may see. When sign-in ships, the server
+   fills it per hero and sends the text of opened entries only; sealed text never reaches the page. */
+var BOOK = [
+  { id: 'world',  name: 'The world', label: 'Entry',    total: 4,  open: true, intro: 'What everybody in the city already knows. No hero needed.' },
+  { id: 'story',  name: 'The story', label: 'Page',     total: 11, roman: true, intro: 'Eleven pages. A hero opens them one at a time.' },
+  { id: 'places', name: 'Places',    label: 'Place',    total: 23, intro: 'A place is written down once a hero has stood in it.' },
+  { id: 'people', name: 'People',    label: 'Resident', total: 7,  intro: 'The residents of the city, and what each of them will admit to.' },
+  { id: 'relics', name: 'Relics',    label: 'Piece',    total: 5,  intro: 'Things worth carrying out of the dark.' }
+];
+var ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+var opened = {};
+var tabs = document.getElementById('tabs'), sec = document.getElementById('sec');
+function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+function show(id, focus) {
+  var s = BOOK.filter(function (x) { return x.id === id; })[0] || BOOK[0];
+  var n = s.open ? s.total : Math.min(opened[s.id] || 0, s.total);
+  [].forEach.call(tabs.children, function (b) { b.setAttribute('aria-selected', b.dataset.id === s.id); b.tabIndex = b.dataset.id === s.id ? 0 : -1; });
+  sec.textContent = '';
+  sec.append(el('h2', '', s.name), el('p', 'state', s.open ? 'OPEN TO ALL' : n + ' OF ' + s.total + ' OPENED'), el('p', 'intro', s.intro));
+  var ul = el('ul', 'slots');
+  for (var i = 0; i < s.total; i++) {
+    var isOpen = i < n, li = el('li', 'slot ' + (isOpen ? 'open' : 'shut'));
+    li.style.animationDelay = Math.min(i, 12) * 25 + 'ms';
+    li.append(el('b', '', isOpen ? (s.open ? 'OPEN TO ALL' : 'OPENED') : 'SEALED'), el('i', '', s.label + ' ' + (s.roman ? ROMAN[i] : i + 1)), el('span', '', isOpen ? 'Not written yet.' : 'Your hero has not opened this.'));
+    ul.append(li);
+  }
+  sec.append(ul);
+  if (history.replaceState) history.replaceState(null, '', '#' + s.id);
+  if (focus) tabs.querySelector('[aria-selected=true]').scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+BOOK.forEach(function (s) {
+  var b = el('button', 'tab'); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.id = s.id;
+  b.append(el('span', '', s.name), el('small', '', s.open ? 'Open' : (opened[s.id] || 0) + ' / ' + s.total));
+  b.onclick = function () { show(s.id, true); };
+  tabs.append(b);
+});
+tabs.addEventListener('keydown', function (e) {
+  var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
+  var all = [].slice.call(tabs.children), i = all.indexOf(document.activeElement); if (i < 0) return;
+  e.preventDefault(); var t = all[(i + d + all.length) % all.length]; t.focus(); t.click();
+});
+show(location.hash.slice(1));
+</script>
+</body>
+</html>
