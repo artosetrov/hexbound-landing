@@ -21,6 +21,10 @@
       "destination": "/evolution.html"
     },
     {
+      "source": "/wiki",
+      "destination": "/wiki.html"
+    },
+    {
       "source": "/duel/:code",
       "destination": "/duel.html"
     }
