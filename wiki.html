@@ -162,8 +162,8 @@ function section(c) {
     var li = el('li'); li.style.animationDelay = Math.min(i, 12) * 25 + 'ms';
     if (e.title) {
       var a = el('a', 'slot open'), im = el('img'); a.href = '#' + e.id; a.style.textDecoration = 'none';
-      im.src = '/assets/v3/wiki/e/' + e.id + '.webp'; im.alt = ''; im.loading = 'lazy'; im.width = 420; im.height = 420;
-      a.append(im, el('i', '', e.title), el('span', '', e.lead)); li.append(a);
+      if (e.pic !== false) im.src = '/assets/v3/wiki/e/' + e.id + '.webp'; im.alt = ''; im.loading = 'lazy'; im.width = 420; im.height = 420;
+      if (e.pic !== false) a.append(im); a.append(el('i', '', e.title), el('span', '', e.lead)); li.append(a);
     } else {
       var d = el('div', 'slot shut'); d.append(el('b', '', 'SEALED'), el('i', '', 'Level ' + e.level), el('span', '', 'Your hero has not opened this.')); li.append(d);
     }
@@ -175,8 +175,8 @@ function entry(e) {
   var c = BOOK.cats.filter(function (x) { return x.id === e.cat; })[0], sib = inCat(e.cat).filter(function (x) { return x.title; }), i = sib.indexOf(e);
   mark(e.cat); sec.textContent = '';
   var pg = el('article', 'page'), back = el('a', 'back', '← ' + c.name.toUpperCase()), im = el('img'); back.href = '#' + c.id;
-  im.src = '/assets/v3/wiki/e/' + e.id + '.webp'; im.alt = e.title; im.width = 420; im.height = 420;
-  pg.append(back, el('h2', '', e.title), im, el('p', 'lead', e.lead));
+  if (e.pic !== false) im.src = '/assets/v3/wiki/e/' + e.id + '.webp'; im.alt = e.title; im.width = 420; im.height = 420;
+  pg.append(back, el('h2', '', e.title)); if (e.pic !== false) pg.append(im); pg.append(el('p', 'lead', e.lead));
   e.text.forEach(function (t) { pg.append(para(t)); });
   if (e.quote) { var q = el('blockquote', '', '“' + e.quote[0] + '”'); q.append(el('cite', '', e.quote[1].toUpperCase())); pg.append(q); }
   var nav = el('nav');
