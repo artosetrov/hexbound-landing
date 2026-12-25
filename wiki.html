@@ -21,6 +21,9 @@
 @font-face{font-family:Pirata;src:url(/assets/v2/fonts/pirata.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Oswald;src:url(/assets/v3/duel/oswald.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Inter;src:url(/assets/v3/challenge/inter.woff2) format("woff2");font-display:swap}
+/* Cyrillic for the Russian book. Pirata has none, so Russian headings fall back to the serif. */
+@font-face{font-family:Oswald;src:url(/assets/v3/wiki/oswald-cyr.woff2) format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;src:url(/assets/v3/wiki/inter-cyr.woff2) format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 /* Colours and plates are the game's own: DarkFantasyTheme and ForgedKit. */
 :root{--bg:#0d0d12;--cream:#f5e9cf;--gold:#ffd700;--grey:#b9b9c8;--ink:#2b1b0f;--rust:#7a3b12;--pad:clamp(16px,4vw,40px)}
 *{box-sizing:border-box}
@@ -39,6 +42,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 .brand{display:flex;align-items:center;gap:10px;min-height:44px;font:400 26px/1 Pirata,serif;color:var(--gold);text-decoration:none;text-shadow:0 2px 6px #000}
 .brand img{width:40px;height:40px;border-radius:9px}
 .bar .get{margin-left:auto;display:flex;align-items:center;min-height:44px;padding:0 4px;font:400 16px/1 Oswald,sans-serif;letter-spacing:.06em;color:var(--cream);text-shadow:0 1px 4px #000}
+.lang{margin-left:auto;display:flex;border:1px solid #6b5a3e;border-radius:8px;overflow:hidden;background:rgba(18,13,9,.7)}
+.lang button{min-width:48px;min-height:44px;padding:0 12px;font:500 14px/1 Oswald,sans-serif;letter-spacing:.08em;color:#cbb892}
+.lang button[aria-pressed=true]{background:linear-gradient(#ecd6a6,#dcc491);color:var(--ink)}
+.bar .lang+.get{margin-left:4px}
+:lang(ru) h1,:lang(ru) .sec h2,:lang(ru) .tab,:lang(ru) .plate,:lang(ru) .side h2{font-family:Georgia,"Times New Roman",serif}
+:lang(ru) .tab{font-size:17px}
+:lang(ru) .plate{font-size:19px;font-weight:700}
 .head{padding-top:112px;padding-bottom:26px}
 h1{margin:0;font:400 clamp(40px,9vw,64px)/1 Pirata,serif;color:var(--cream);text-shadow:0 3px 0 #000,0 0 22px #000}
 .lede{margin:10px 0 0;max-width:34em;font-size:17px;line-height:1.5;color:#e4d9c2;text-shadow:0 1px 5px #000}
@@ -110,11 +120,15 @@ footer a{color:#b9ab92}
 <div class="top">
   <div class="bar">
     <a class="brand" href="/"><img src="/assets/v3/icon-96.webp" width="96" height="96" alt="">Hexbound</a>
-    <a class="get" href="/">The game</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+    <a class="get" href="/" data-t="game">The game</a>
   </div>
   <div class="head">
-    <h1>The Book</h1>
-    <p class="lede">The world of Hexbound, written down one page at a time. The first pages are open to everyone. The rest opens for the hero who earned it.</p>
+    <h1 data-t="h1">The Book</h1>
+    <p class="lede" data-t="lede">The world of Hexbound, written down one page at a time. The first pages are open to everyone. The rest opens for the hero who earned it.</p>
   </div>
 </div>
 
@@ -126,11 +140,11 @@ footer a{color:#b9ab92}
   </section>
 
   <aside class="side">
-    <h2>Reading as your hero</h2>
-    <p>Soon you will sign in with the account you play on, and the book will open to the page your hero has reached. Not one line further.</p>
-    <span class="soon">SIGN-IN IS COMING</span>
-    <p>Until then, the way in is through the game.</p>
-    <a class="plate" href="/">Get the game</a>
+    <h2 data-t="sideH">Reading as your hero</h2>
+    <p data-t="side1">Soon you will sign in with the account you play on, and the book will open to the page your hero has reached. Not one line further.</p>
+    <span class="soon" data-t="soon">SIGN-IN IS COMING</span>
+    <p data-t="side2">Until then, the way in is through the game.</p>
+    <a class="plate" href="/" data-t="plate">Get the game</a>
   </aside>
 </div>
 
@@ -141,6 +155,31 @@ footer a{color:#b9ab92}
    Sealed entries carry only a section and a level: their titles and text never reach the page.
    When sign-in ships, the server will send the entries a hero has opened instead of this file. */
 var tabs = document.getElementById('tabs'), sec = document.getElementById('sec'), BOOK = null, byId = {};
+/* Two languages: the English book and the Russian one share entry addresses, so a link keeps its page when the language changes.
+   The choice comes from ?lang=, then from the last choice on this device, then from the browser's language. */
+var RU = { game: 'Игра', h1: 'Книга', lede: 'Мир Hexbound, записанный по странице. Первые страницы открыты всем. Остальное откроется герою, который до него дошёл.',
+  sideH: 'Читать за своего героя', side1: 'Скоро сюда можно будет войти с игровой учётной записью, и книга откроется на той странице, до которой дошёл ваш герой. Ни строчкой дальше.',
+  soon: 'ВХОД СКОРО', side2: 'А пока дорога сюда идёт через игру.', plate: 'Скачать игру',
+  of: ' ИЗ ', open: ' ОТКРЫТО', sealed: 'ЗАПЕЧАТАНО', level: 'Уровень ', shut: 'Ваш герой этого ещё не открыл.', fail: 'Книга не открылась. Попробуйте чуть позже.',
+  title: 'Книга | Hexbound', titleOf: ' | Книга Hexbound' };
+var EN = { of: ' OF ', open: ' OPEN', sealed: 'SEALED', level: 'Level ', shut: 'Your hero has not opened this.', fail: 'The book would not open. Try again in a moment.',
+  title: 'The Book | Hexbound', titleOf: ' | The Book of Hexbound' };
+var LANG = 'en', T = EN;
+[].forEach.call(document.querySelectorAll('[data-t]'), function (n) { EN[n.dataset.t] = n.textContent; });
+function pickLang() {
+  var q = /[?&]lang=(en|ru)\b/.exec(location.search), saved = null;
+  try { saved = localStorage.getItem('hexbound-lang'); } catch (e) {}
+  if (q) return q[1];
+  if (saved === 'en' || saved === 'ru') return saved;
+  return /^ru\b/i.test(navigator.language || '') ? 'ru' : 'en';
+}
+function setLang(l, remember) {
+  LANG = l; T = l === 'ru' ? RU : EN; document.documentElement.lang = l;
+  if (remember) { try { localStorage.setItem('hexbound-lang', l); } catch (e) {} }
+  [].forEach.call(document.querySelectorAll('[data-t]'), function (n) { n.textContent = T[n.dataset.t]; });
+  [].forEach.call(document.querySelectorAll('.lang button'), function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l); });
+  load();
+}
 function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 function inCat(c) { return BOOK.entries.filter(function (e) { return e.cat === c; }).sort(function (a, b) { return a.level - b.level; }); }
 function para(t) {
@@ -156,16 +195,16 @@ function mark(catId) { [].forEach.call(tabs.children, function (b) { var on = b.
 function section(c) {
   var all = inCat(c.id), open = all.filter(function (e) { return e.title; });
   mark(c.id); sec.textContent = '';
-  sec.append(el('h2', '', c.name), el('p', 'state', open.length + ' OF ' + all.length + ' OPEN'), el('p', 'intro', c.intro));
+  sec.append(el('h2', '', c.name), el('p', 'state', open.length + T.of + all.length + T.open), el('p', 'intro', c.intro));
   var ul = el('ul', 'slots');
   all.forEach(function (e, i) {
     var li = el('li'); li.style.animationDelay = Math.min(i, 12) * 25 + 'ms';
     if (e.title) {
       var a = el('a', 'slot open'), im = el('img'); a.href = '#' + e.id; a.style.textDecoration = 'none';
-      im.src = '/assets/v3/wiki/e/' + e.id + '.webp'; im.alt = ''; im.loading = 'lazy'; im.width = 420; im.height = 420;
-      a.append(im, el('i', '', e.title), el('span', '', e.lead)); li.append(a);
+      if (e.pic !== false) im.src = '/assets/v3/wiki/e/' + e.id + '.webp'; im.alt = ''; im.loading = 'lazy'; im.width = 420; im.height = 420;
+      if (e.pic !== false) a.append(im); a.append(el('i', '', e.title), el('span', '', e.lead)); li.append(a);
     } else {
-      var d = el('div', 'slot shut'); d.append(el('b', '', 'SEALED'), el('i', '', 'Level ' + e.level), el('span', '', 'Your hero has not opened this.')); li.append(d);
+      var d = el('div', 'slot shut'); d.append(el('b', '', T.sealed), el('i', '', T.level + e.level), el('span', '', T.shut)); li.append(d);
     }
     ul.append(li);
   });
@@ -175,30 +214,38 @@ function entry(e) {
   var c = BOOK.cats.filter(function (x) { return x.id === e.cat; })[0], sib = inCat(e.cat).filter(function (x) { return x.title; }), i = sib.indexOf(e);
   mark(e.cat); sec.textContent = '';
   var pg = el('article', 'page'), back = el('a', 'back', '← ' + c.name.toUpperCase()), im = el('img'); back.href = '#' + c.id;
-  im.src = '/assets/v3/wiki/e/' + e.id + '.webp'; im.alt = e.title; im.width = 420; im.height = 420;
-  pg.append(back, el('h2', '', e.title), im, el('p', 'lead', e.lead));
+  if (e.pic !== false) im.src = '/assets/v3/wiki/e/' + e.id + '.webp'; im.alt = e.title; im.width = 420; im.height = 420;
+  pg.append(back, el('h2', '', e.title)); if (e.pic !== false) pg.append(im); pg.append(el('p', 'lead', e.lead));
   e.text.forEach(function (t) { pg.append(para(t)); });
   if (e.quote) { var q = el('blockquote', '', '“' + e.quote[0] + '”'); q.append(el('cite', '', e.quote[1].toUpperCase())); pg.append(q); }
   var nav = el('nav');
   [sib[i - 1], sib[i + 1]].forEach(function (s, k) { if (!s) { nav.append(el('span')); return; } var a = el('a', '', k ? s.title + ' →' : '← ' + s.title); a.href = '#' + s.id; nav.append(a); });
   pg.append(nav); sec.append(pg);
-  document.title = e.title + ' | The Book of Hexbound';
+  document.title = e.title + T.titleOf;
 }
 function render(scroll) {
   var id = location.hash.slice(1), e = byId[id], c = BOOK.cats.filter(function (x) { return x.id === id; })[0] || BOOK.cats[0];
-  document.title = 'The Book | Hexbound';
+  document.title = T.title;
   if (e) entry(e); else section(c);
   if (scroll) sec.scrollIntoView({ block: 'start' });
   var on = tabs.querySelector('[aria-selected=true]'); if (on && scroll) on.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
-fetch('/assets/v3/wiki/book.json').then(function (r) { return r.json(); }).then(function (b) {
-  BOOK = b; b.entries.forEach(function (e) { if (e.id) byId[e.id] = e; });
+/* Files under /assets are cached for a year, so the book is always checked against the server. */
+function load() {
+ var lang = LANG;
+ fetch('/assets/v3/wiki/' + (lang === 'ru' ? 'book-ru.json' : 'book.json'), { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (b) {
+  if (lang !== LANG) return;
+  BOOK = b; byId = {}; tabs.textContent = ''; b.entries.forEach(function (e) { if (e.id) byId[e.id] = e; });
   b.cats.forEach(function (c) {
     var all = inCat(c.id), n = all.filter(function (e) { return e.title; }).length, t = el('button', 'tab'); t.type = 'button'; t.setAttribute('role', 'tab'); t.dataset.id = c.id;
     t.append(el('span', '', c.name), el('small', '', n + ' / ' + all.length)); t.onclick = function () { location.hash = c.id; }; tabs.append(t);
   });
-  addEventListener('hashchange', function () { render(true); }); render(false);
-}).catch(function () { sec.append(el('p', 'intro', 'The book would not open. Try again in a moment.')); });
+  render(false);
+ }).catch(function () { sec.textContent = ''; sec.append(el('p', 'intro', T.fail)); });
+}
+addEventListener('hashchange', function () { if (BOOK) render(true); });
+[].forEach.call(document.querySelectorAll('.lang button'), function (b) { b.onclick = function () { if (b.dataset.lang !== LANG) setLang(b.dataset.lang, true); }; });
+setLang(pickLang(), false);
 tabs.addEventListener('keydown', function (e) {
   var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
   var all = [].slice.call(tabs.children), i = all.indexOf(document.activeElement); if (i < 0) return;
