@@ -54,6 +54,7 @@ h1{margin:0;font:400 clamp(40px,9vw,64px)/1 Pirata,serif;color:var(--cream);text
 .sec h2{margin:0;font:400 34px/1 Pirata,serif;color:var(--cream)}
 .sec .state{margin:6px 0 0;font:500 14px/1.3 Oswald,sans-serif;letter-spacing:.12em;color:#a8946e}
 .sec .intro{margin:8px 0 16px;max-width:38em;color:#cbb892}
+.slots li{list-style:none;animation:ink .35s ease-out both}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px;margin:0;padding:0;list-style:none}
 .slot{position:relative;min-height:112px;padding:14px 14px 16px;border-radius:6px;animation:ink .35s ease-out both}
 .slot b{display:block;font:500 13px/1.3 Oswald,sans-serif;letter-spacing:.12em}
@@ -65,6 +66,22 @@ h1{margin:0;font:400 clamp(40px,9vw,64px)/1 Pirata,serif;color:var(--cream);text
 .slot.shut{background:linear-gradient(#211811,#130e0a);border:1px dashed #5a4630;color:#a8946e}
 .slot.shut i{color:#a8946e}
 .slot.shut::after{content:"H";position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:400 18px/1 Pirata,serif;color:#3a0d07;background:radial-gradient(circle at 35% 30%,#c0402b,#7a1c10 70%);box-shadow:0 3px 6px rgba(0,0,0,.6),inset 0 0 0 3px rgba(0,0,0,.18);transform:rotate(-8deg)}
+.slot.open{cursor:pointer;display:block;width:100%;text-align:left;padding-top:10px}
+.slot.open img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;margin-bottom:6px}
+.slot.open:hover{box-shadow:0 0 0 2px #c49a52,0 10px 22px rgba(0,0,0,.55),inset 0 0 34px rgba(110,70,25,.28)}
+.slot.open span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.page{color:var(--ink);padding:22px clamp(18px,4vw,34px) 28px;border-radius:8px;background:radial-gradient(120% 60% at 20% 0,#f1dcab,#dcc28c 70%,#c9aa72);box-shadow:0 0 0 1px #8a6a3c,0 12px 28px rgba(0,0,0,.55),inset 0 0 60px rgba(110,70,25,.25);animation:ink .3s ease-out both}
+.page .back{display:inline-flex;align-items:center;min-height:44px;font:500 14px/1 Oswald,sans-serif;letter-spacing:.12em;color:var(--rust);text-decoration:none}
+.page h2{margin:4px 0 0;font:400 clamp(36px,8vw,52px)/1 Pirata,serif;color:var(--ink)}
+.page .lead{margin:12px 0 0;font:700 19px/1.45 Georgia,serif}
+.page img{display:block;width:min(100%,360px);height:auto;margin:10px auto 4px}
+.page p{margin:14px 0 0;font:400 18px/1.6 Georgia,serif}
+.page p a{color:#7a1c10;font-weight:700;text-underline-offset:3px}
+.page blockquote{margin:20px 0 0;padding:12px 16px;border-left:3px solid var(--rust);background:rgba(122,59,18,.1);font:italic 400 18px/1.5 Georgia,serif}
+.page cite{display:block;margin-top:6px;font:500 13px/1 Oswald,sans-serif;font-style:normal;letter-spacing:.1em;color:var(--rust)}
+.page nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding-top:14px;border-top:1px solid rgba(122,59,18,.35)}
+.page nav a{display:inline-flex;align-items:center;min-height:44px;font:400 20px/1.1 Pirata,serif;color:var(--rust);text-decoration:none}
+@media (min-width:700px){.page img{float:right;width:260px;margin:0 0 10px 22px}}
 @keyframes ink{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 .side{align-self:start;padding:20px;border-radius:12px;background:linear-gradient(#241b13,#15100c);border:2px solid #4a3c2c;box-shadow:inset 0 0 0 4px #1b140e,inset 0 0 0 5px rgba(224,172,69,.25)}
@@ -97,7 +114,7 @@ footer a{color:#b9ab92}
   </div>
   <div class="head">
     <h1>The Book</h1>
-    <p class="lede">The world of Hexbound, written down one page at a time. Most of it is sealed. It opens for the hero who earned it.</p>
+    <p class="lede">The world of Hexbound, written down one page at a time. The first pages are open to everyone. The rest opens for the hero who earned it.</p>
   </div>
 </div>
 
@@ -120,49 +137,74 @@ footer a{color:#b9ab92}
 <footer>© 2026 Osetrov Design LLC · <a href="/">Home</a> · <a href="/story">How it was made</a> · <a href="/support">Support</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></footer>
 
 <script>
-/* The book is empty on purpose: the frame ships first, the lore is written into it later.
-   `opened` is how many entries of a section the reader may see. When sign-in ships, the server
-   fills it per hero and sends the text of opened entries only; sealed text never reaches the page. */
-var BOOK = [
-  { id: 'world',  name: 'The world', label: 'Entry',    total: 4,  open: true, intro: 'What everybody in the city already knows. No hero needed.' },
-  { id: 'story',  name: 'The story', label: 'Page',     total: 11, roman: true, intro: 'Eleven pages. A hero opens them one at a time.' },
-  { id: 'places', name: 'Places',    label: 'Place',    total: 23, intro: 'A place is written down once a hero has stood in it.' },
-  { id: 'people', name: 'People',    label: 'Resident', total: 7,  intro: 'The residents of the city, and what each of them will admit to.' },
-  { id: 'relics', name: 'Relics',    label: 'Piece',    total: 5,  intro: 'Things worth carrying out of the dark.' }
-];
-var ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
-var opened = {};
-var tabs = document.getElementById('tabs'), sec = document.getElementById('sec');
+/* The book reads /assets/v3/wiki/book.json. Entries open from level one carry their text.
+   Sealed entries carry only a section and a level: their titles and text never reach the page.
+   When sign-in ships, the server will send the entries a hero has opened instead of this file. */
+var tabs = document.getElementById('tabs'), sec = document.getElementById('sec'), BOOK = null, byId = {};
 function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
-function show(id, focus) {
-  var s = BOOK.filter(function (x) { return x.id === id; })[0] || BOOK[0];
-  var n = s.open ? s.total : Math.min(opened[s.id] || 0, s.total);
-  [].forEach.call(tabs.children, function (b) { b.setAttribute('aria-selected', b.dataset.id === s.id); b.tabIndex = b.dataset.id === s.id ? 0 : -1; });
-  sec.textContent = '';
-  sec.append(el('h2', '', s.name), el('p', 'state', s.open ? 'OPEN TO ALL' : n + ' OF ' + s.total + ' OPENED'), el('p', 'intro', s.intro));
-  var ul = el('ul', 'slots');
-  for (var i = 0; i < s.total; i++) {
-    var isOpen = i < n, li = el('li', 'slot ' + (isOpen ? 'open' : 'shut'));
-    li.style.animationDelay = Math.min(i, 12) * 25 + 'ms';
-    li.append(el('b', '', isOpen ? (s.open ? 'OPEN TO ALL' : 'OPENED') : 'SEALED'), el('i', '', s.label + ' ' + (s.roman ? ROMAN[i] : i + 1)), el('span', '', isOpen ? 'Not written yet.' : 'Your hero has not opened this.'));
-    ul.append(li);
+function inCat(c) { return BOOK.entries.filter(function (e) { return e.cat === c; }).sort(function (a, b) { return a.level - b.level; }); }
+function para(t) {
+  var p = el('p'), re = /\[\[([^|\]]+)\|([^\]]+)\]\]/g, last = 0, m;
+  while ((m = re.exec(t))) {
+    p.append(t.slice(last, m.index));
+    if (byId[m[1]]) { var a = el('a', '', m[2]); a.href = '#' + m[1]; p.append(a); } else p.append(m[2]);
+    last = re.lastIndex;
   }
-  sec.append(ul);
-  if (history.replaceState) history.replaceState(null, '', '#' + s.id);
-  if (focus) tabs.querySelector('[aria-selected=true]').scrollIntoView({ block: 'nearest', inline: 'center' });
+  p.append(t.slice(last)); return p;
 }
-BOOK.forEach(function (s) {
-  var b = el('button', 'tab'); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.id = s.id;
-  b.append(el('span', '', s.name), el('small', '', s.open ? 'Open' : (opened[s.id] || 0) + ' / ' + s.total));
-  b.onclick = function () { show(s.id, true); };
-  tabs.append(b);
-});
+function mark(catId) { [].forEach.call(tabs.children, function (b) { var on = b.dataset.id === catId; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; }); }
+function section(c) {
+  var all = inCat(c.id), open = all.filter(function (e) { return e.title; });
+  mark(c.id); sec.textContent = '';
+  sec.append(el('h2', '', c.name), el('p', 'state', open.length + ' OF ' + all.length + ' OPEN'), el('p', 'intro', c.intro));
+  var ul = el('ul', 'slots');
+  all.forEach(function (e, i) {
+    var li = el('li'); li.style.animationDelay = Math.min(i, 12) * 25 + 'ms';
+    if (e.title) {
+      var a = el('a', 'slot open'), im = el('img'); a.href = '#' + e.id; a.style.textDecoration = 'none';
+      im.src = '/assets/v3/wiki/e/' + e.id + '.webp'; im.alt = ''; im.loading = 'lazy'; im.width = 420; im.height = 420;
+      a.append(im, el('i', '', e.title), el('span', '', e.lead)); li.append(a);
+    } else {
+      var d = el('div', 'slot shut'); d.append(el('b', '', 'SEALED'), el('i', '', 'Level ' + e.level), el('span', '', 'Your hero has not opened this.')); li.append(d);
+    }
+    ul.append(li);
+  });
+  sec.append(ul);
+}
+function entry(e) {
+  var c = BOOK.cats.filter(function (x) { return x.id === e.cat; })[0], sib = inCat(e.cat).filter(function (x) { return x.title; }), i = sib.indexOf(e);
+  mark(e.cat); sec.textContent = '';
+  var pg = el('article', 'page'), back = el('a', 'back', '← ' + c.name.toUpperCase()), im = el('img'); back.href = '#' + c.id;
+  im.src = '/assets/v3/wiki/e/' + e.id + '.webp'; im.alt = e.title; im.width = 420; im.height = 420;
+  pg.append(back, el('h2', '', e.title), im, el('p', 'lead', e.lead));
+  e.text.forEach(function (t) { pg.append(para(t)); });
+  if (e.quote) { var q = el('blockquote', '', '“' + e.quote[0] + '”'); q.append(el('cite', '', e.quote[1].toUpperCase())); pg.append(q); }
+  var nav = el('nav');
+  [sib[i - 1], sib[i + 1]].forEach(function (s, k) { if (!s) { nav.append(el('span')); return; } var a = el('a', '', k ? s.title + ' →' : '← ' + s.title); a.href = '#' + s.id; nav.append(a); });
+  pg.append(nav); sec.append(pg);
+  document.title = e.title + ' | The Book of Hexbound';
+}
+function render(scroll) {
+  var id = location.hash.slice(1), e = byId[id], c = BOOK.cats.filter(function (x) { return x.id === id; })[0] || BOOK.cats[0];
+  document.title = 'The Book | Hexbound';
+  if (e) entry(e); else section(c);
+  if (scroll) sec.scrollIntoView({ block: 'start' });
+  var on = tabs.querySelector('[aria-selected=true]'); if (on && scroll) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+fetch('/assets/v3/wiki/book.json').then(function (r) { return r.json(); }).then(function (b) {
+  BOOK = b; b.entries.forEach(function (e) { if (e.id) byId[e.id] = e; });
+  b.cats.forEach(function (c) {
+    var all = inCat(c.id), n = all.filter(function (e) { return e.title; }).length, t = el('button', 'tab'); t.type = 'button'; t.setAttribute('role', 'tab'); t.dataset.id = c.id;
+    t.append(el('span', '', c.name), el('small', '', n + ' / ' + all.length)); t.onclick = function () { location.hash = c.id; }; tabs.append(t);
+  });
+  addEventListener('hashchange', function () { render(true); }); render(false);
+}).catch(function () { sec.append(el('p', 'intro', 'The book would not open. Try again in a moment.')); });
 tabs.addEventListener('keydown', function (e) {
   var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
   var all = [].slice.call(tabs.children), i = all.indexOf(document.activeElement); if (i < 0) return;
   e.preventDefault(); var t = all[(i + d + all.length) % all.length]; t.focus(); t.click();
 });
-show(location.hash.slice(1));
 </script>
+
 </body>
 </html>
