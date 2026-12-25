@@ -14,163 +14,416 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.hexboundapp.com/assets/v2/og.jpg">
-<meta name="theme-color" content="#0d0d12">
+<meta name="theme-color" content="#0b0907">
 <link rel="icon" type="image/png" href="/assets/v2/icon-64.png">
 <link rel="apple-touch-icon" href="/assets/v2/touch-180.png">
+<link rel="preload" as="image" href="/assets/v3/wiki/lib/room.jpg">
 <style>
 @font-face{font-family:Pirata;src:url(/assets/v2/fonts/pirata.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Pirata;src:url(/assets/v3/wiki/lib/ruslan-cyr.woff2) format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
 @font-face{font-family:Oswald;src:url(/assets/v3/duel/oswald.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Inter;src:url(/assets/v3/challenge/inter.woff2) format("woff2");font-display:swap}
-/* Cyrillic for the Russian book. Pirata has none, so Russian headings fall back to the serif. */
 @font-face{font-family:Oswald;src:url(/assets/v3/wiki/oswald-cyr.woff2) format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:Inter;src:url(/assets/v3/wiki/inter-cyr.woff2) format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-/* Colours and plates are the game's own: DarkFantasyTheme and ForgedKit. */
-:root{--bg:#0d0d12;--cream:#f5e9cf;--gold:#ffd700;--grey:#b9b9c8;--ink:#2b1b0f;--rust:#7a3b12;--pad:clamp(16px,4vw,40px)}
+@font-face{font-family:Leaf;src:url(/assets/v3/wiki/lib/fell.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Leaf;font-style:italic;src:url(/assets/v3/wiki/lib/fell-i.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Leaf;src:url(/assets/v3/wiki/lib/oldstd-cyr.woff2) format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:Leaf;font-style:italic;src:url(/assets/v3/wiki/lib/oldstd-cyr-i.woff2) format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
 *{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;overflow-x:clip;color:#e9e3d6;font:16px/1.5 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-a{color:var(--gold)}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-[hidden]{display:none!important}
-
-.top{position:relative;overflow:hidden;border-bottom:2px solid #3a2f24;background:#120d09}
-.top::before{content:"";position:absolute;inset:0;background:url(/assets/v3/wiki/book-756.webp) 50% 44px/max(100%,480px) auto no-repeat;opacity:.9}
-.top::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(13,13,18,.25),rgba(13,13,18,.55) 55%,var(--bg))}
-.bar,.head{position:relative;z-index:1;max-width:1180px;margin:auto;padding:0 var(--pad)}
-.bar{display:flex;align-items:center;gap:12px;padding-top:max(14px,env(safe-area-inset-top));min-height:64px}
-.brand{display:flex;align-items:center;gap:10px;min-height:44px;font:400 26px/1 Pirata,serif;color:var(--gold);text-decoration:none;text-shadow:0 2px 6px #000}
-.brand img{width:40px;height:40px;border-radius:9px}
-.bar .get{margin-left:auto;display:flex;align-items:center;min-height:44px;padding:0 4px;font:400 16px/1 Oswald,sans-serif;letter-spacing:.06em;color:var(--cream);text-shadow:0 1px 4px #000}
-.lang{margin-left:auto;display:flex;border:1px solid #6b5a3e;border-radius:8px;overflow:hidden;background:rgba(18,13,9,.7)}
-.lang button{min-width:48px;min-height:44px;padding:0 12px;font:500 14px/1 Oswald,sans-serif;letter-spacing:.08em;color:#cbb892}
-.lang button[aria-pressed=true]{background:linear-gradient(#ecd6a6,#dcc491);color:var(--ink)}
-.bar .lang+.get{margin-left:4px}
-:lang(ru) h1,:lang(ru) .sec h2,:lang(ru) .tab,:lang(ru) .plate,:lang(ru) .side h2{font-family:Georgia,"Times New Roman",serif}
-:lang(ru) .tab{font-size:17px}
-:lang(ru) .plate{font-size:19px;font-weight:700}
-.head{padding-top:112px;padding-bottom:26px}
-h1{margin:0;font:400 clamp(40px,9vw,64px)/1 Pirata,serif;color:var(--cream);text-shadow:0 3px 0 #000,0 0 22px #000}
-.lede{margin:10px 0 0;max-width:34em;font-size:17px;line-height:1.5;color:#e4d9c2;text-shadow:0 1px 5px #000}
-
-.wrap{max-width:1180px;margin:auto;padding:22px var(--pad) 56px;display:grid;gap:22px}
-.tabs{display:flex;gap:8px;overflow-x:auto;margin:0 calc(var(--pad)*-1);padding:2px var(--pad) 6px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border:1px solid #3a2f24;border-radius:9px;background:#17110c;font:400 21px/1 Pirata,serif;color:#cbb892;white-space:nowrap}
-.tab small{font:500 14px/1 Oswald,sans-serif;letter-spacing:.04em;color:#a8946e}
-.tab[aria-selected=true]{border-color:#a08a64;background:linear-gradient(#ecd6a6,#dcc491);color:var(--ink)}
-.tab[aria-selected=true] small{color:var(--rust)}
-
-.sec h2{margin:0;font:400 34px/1 Pirata,serif;color:var(--cream)}
-.sec .state{margin:6px 0 0;font:500 14px/1.3 Oswald,sans-serif;letter-spacing:.12em;color:#a8946e}
-.sec .intro{margin:8px 0 16px;max-width:38em;color:#cbb892}
-.slots li{list-style:none;animation:ink .35s ease-out both}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px;margin:0;padding:0;list-style:none}
-.slot{position:relative;min-height:112px;padding:14px 14px 16px;border-radius:6px;animation:ink .35s ease-out both}
-.slot b{display:block;font:500 13px/1.3 Oswald,sans-serif;letter-spacing:.12em}
-.slot i{display:block;margin-top:4px;font:400 23px/1.05 Pirata,serif;font-style:normal}
-.slot span{display:block;margin-top:8px;font-size:14px;line-height:1.4}
-.slot.open{color:var(--ink);background:radial-gradient(120% 90% at 20% 10%,#f1dcab,#dcc28c 70%,#c9aa72);box-shadow:0 0 0 1px #8a6a3c,0 8px 18px rgba(0,0,0,.5),inset 0 0 34px rgba(110,70,25,.28)}
-.slot.open b{color:var(--rust)}
-.slot.open span{font:italic 400 15px/1.4 Georgia,serif;color:#4a3420}
-.slot.shut{background:linear-gradient(#211811,#130e0a);border:1px dashed #5a4630;color:#a8946e}
-.slot.shut i{color:#a8946e}
-.slot.shut::after{content:"H";position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:400 18px/1 Pirata,serif;color:#3a0d07;background:radial-gradient(circle at 35% 30%,#c0402b,#7a1c10 70%);box-shadow:0 3px 6px rgba(0,0,0,.6),inset 0 0 0 3px rgba(0,0,0,.18);transform:rotate(-8deg)}
-.slot.open{cursor:pointer;display:block;width:100%;text-align:left;padding-top:10px}
-.slot.open img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;margin-bottom:6px}
-.slot.open:hover{box-shadow:0 0 0 2px #c49a52,0 10px 22px rgba(0,0,0,.55),inset 0 0 34px rgba(110,70,25,.28)}
-.slot.open span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.page{color:var(--ink);padding:22px clamp(18px,4vw,34px) 28px;border-radius:8px;background:radial-gradient(120% 60% at 20% 0,#f1dcab,#dcc28c 70%,#c9aa72);box-shadow:0 0 0 1px #8a6a3c,0 12px 28px rgba(0,0,0,.55),inset 0 0 60px rgba(110,70,25,.25);animation:ink .3s ease-out both}
-.page .back{display:inline-flex;align-items:center;min-height:44px;font:500 14px/1 Oswald,sans-serif;letter-spacing:.12em;color:var(--rust);text-decoration:none}
-.page h2{margin:4px 0 0;font:400 clamp(36px,8vw,52px)/1 Pirata,serif;color:var(--ink)}
-.page .lead{margin:12px 0 0;font:700 19px/1.45 Georgia,serif}
-.page img{display:block;width:min(100%,360px);height:auto;margin:10px auto 4px}
-.page .listen{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:12px;padding:0 16px;border:1px solid #8a6a3c;border-radius:6px;background:rgba(122,59,18,.12);color:var(--rust);font:400 20px/1 Pirata,serif;cursor:pointer}
-.page .listen:hover{background:rgba(122,59,18,.2)}
-.page .listen small{font:500 14px/1 Oswald,sans-serif;font-variant-numeric:tabular-nums;color:#4a3420}
-.page p{margin:14px 0 0;font:400 18px/1.6 Georgia,serif}
-.page p a{color:#7a1c10;font-weight:700;text-underline-offset:3px}
-.page blockquote{margin:20px 0 0;padding:12px 16px;border-left:3px solid var(--rust);background:rgba(122,59,18,.1);font:italic 400 18px/1.5 Georgia,serif}
-.page cite{display:block;margin-top:6px;font:500 13px/1 Oswald,sans-serif;font-style:normal;letter-spacing:.1em;color:var(--rust)}
-.page nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding-top:14px;border-top:1px solid rgba(122,59,18,.35)}
-.page nav a{display:inline-flex;align-items:center;min-height:44px;font:400 20px/1.1 Pirata,serif;color:var(--rust);text-decoration:none}
-@media (min-width:700px){.page img{float:right;width:260px;margin:0 0 10px 22px}}
-@keyframes ink{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
-.side{align-self:start;padding:20px;border-radius:12px;background:linear-gradient(#241b13,#15100c);border:2px solid #4a3c2c;box-shadow:inset 0 0 0 4px #1b140e,inset 0 0 0 5px rgba(224,172,69,.25)}
-.side h2{margin:0;font:400 26px/1.05 Pirata,serif;color:var(--cream)}
-.side p{margin:10px 0 0;color:#cbb892}
-.side .soon{display:inline-block;margin-top:14px;padding:7px 12px;border:1px solid #a08a64;border-radius:5px;font:500 14px/1 Oswald,sans-serif;letter-spacing:.12em;color:var(--cream)}
-.plate{--p:url(/assets/v3/challenge/plate-gold.webp);display:flex;align-items:center;justify-content:center;width:100%;height:56px;margin-top:16px;color:#1a1208;border:0 solid transparent;border-width:0 50px;border-image:var(--p) 0 151 fill/0 50px stretch;font:400 25px/1 Pirata,serif;text-decoration:none;white-space:nowrap;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
-.plate:active{--p:url(/assets/v3/challenge/plate-gold-pressed.webp);transform:translateY(1px)}
-
-footer{padding:26px var(--pad) max(40px,env(safe-area-inset-bottom));text-align:center;font:400 13px Oswald,sans-serif;letter-spacing:.08em;color:#8d7f96;background:#0f0b15}
-footer a{color:#b9ab92}
-@media (min-width:900px){
-  .wrap{grid-template-columns:230px minmax(0,1fr) 290px;gap:30px;padding-top:30px}
-  .tabs{flex-direction:column;overflow:visible;margin:0;padding:0;gap:4px;align-self:start}
-  .tab{justify-content:space-between;border-color:transparent;background:none}
-  .tab:not([aria-selected=true]):hover{background:rgba(245,233,207,.06)}
-  .top::before{background-size:760px auto;background-position:0 0;-webkit-mask-image:linear-gradient(90deg,#000 420px,transparent 760px);mask-image:linear-gradient(90deg,#000 420px,transparent 760px)}
-  .head{padding-top:96px;padding-left:calc(var(--pad) + 330px)}
-  .bar{padding-left:calc(var(--pad) + 330px)}
-  .slots{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html{background:#070504}
+html,body{margin:0;color:#d9c9a8;overflow-x:hidden}
+body:before{content:"";position:fixed;left:-40px;top:-40px;right:-40px;bottom:-40px;background:url(/assets/v3/wiki/lib/room.jpg) center/cover;filter:blur(22px) brightness(.3);z-index:-1}
+body{font-family:Leaf,Georgia,serif;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+a{color:#e9c46a}
+#fit{position:relative;flex:none;box-shadow:0 0 60px rgba(0,0,0,.8)}
+#stage{position:absolute;left:0;top:0;width:390px;height:844px;overflow:hidden;background:#0b0907;color:#2a170c;transform-origin:0 0;user-select:none;-webkit-user-select:none}
+#stage>*{position:absolute}
+.osw{font-family:Oswald,sans-serif;font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.gold{color:#e9c46a;text-shadow:0 1px 3px #000}
+.pir{font-family:Pirata,serif;font-weight:400}
+.stud{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.stud:before{content:"";position:absolute;left:6px;top:6px;width:32px;height:32px;background:url(/assets/v3/wiki/lib/round.png) center/100% 100%;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.stud>*{position:relative}
+.lang{display:flex}.lang button{width:34px;height:44px;text-align:center;color:#a8946a}.lang button[aria-pressed=true]{color:#e9c46a;text-decoration:underline;text-underline-offset:4px}
+.spine{position:absolute;transition:transform .28s ease-out,opacity .2s}
+.spine>img{position:absolute;left:0;top:0;width:100%;height:100%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.6))}
+.spine .n{position:absolute;left:0;right:0;top:14px;text-align:center;font-size:13px}
+.spine .t{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;font-size:17px;letter-spacing:.03em}
+.spine .em{position:absolute;left:5px;top:8px;width:30px;height:30px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.7))}
+.paper{position:absolute;left:0;top:0;width:100%;height:100%;background:url(/assets/v3/wiki/lib/page.webp) center/100% 100% no-repeat}
+#read{position:absolute;left:36px;right:34px;top:40px;bottom:46px;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;user-select:text;-webkit-user-select:text}
+#read::-webkit-scrollbar{display:none}
+#read>*{flex:none;max-width:100%;min-width:0;overflow-wrap:anywhere}
+#read h2{margin:2px 0 0;font-family:Pirata,serif;font-weight:400;font-size:36px;line-height:1.05}
+#read .cap{color:#6b3d1c}
+#read .sub{margin:6px 0 0;font-style:italic;font-size:15px;line-height:1.3;color:#4a2f18}
+#read .lead{margin:8px 0 2px;font-style:italic;font-size:17px;line-height:1.3;color:#4a2f18}
+#read h3{margin:16px 0 2px;color:#7a1f14}
+#read p.t{margin:10px 0 0;font-size:16.5px;line-height:1.45;animation:ink .8s both}
+#read p.t a{color:#7a1f14;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer}
+#read p.t:first-of-type::first-letter{font-family:Pirata,serif;font-size:46px;line-height:.8;float:left;padding:5px 6px 0 0;color:#7a1f14}
+#read blockquote{margin:14px 0 0;padding:0 0 0 12px;border-left:2px solid #7a1f14;font-style:italic;font-size:16px;line-height:1.35}
+#read cite{display:block;margin-top:4px;font-style:normal;font-family:Oswald,sans-serif;font-size:11px;letter-spacing:.12em;color:#6b3d1c}
+.row{display:flex;flex-direction:column;gap:1px;padding:8px 0 7px;border-top:1px dashed rgba(74,47,24,.5);width:100%}
+.row b{font-family:Pirata,serif;font-weight:400;font-size:22px;line-height:1.1}
+.row span{font-size:14px;line-height:1.25;color:#4a2f18}
+.wax{display:flex;gap:8px;align-items:center;padding:6px 0 0;border-top:1px dashed rgba(74,47,24,.5);font-size:14px;line-height:1.25;color:#4a2f18}
+.wax img{flex:none;width:36px;height:36px;margin-left:-6px}
+.prog{margin:10px 0 2px;display:flex;align-items:center;gap:8px;color:#5a3a1e}
+.bed{flex:1;height:12px;padding:2px 3px;background:url(/assets/v3/wiki/lib/bar-bed.png) center/100% 100% no-repeat}
+.bed i{display:block;height:100%;background:url(/assets/v3/wiki/lib/bar-fill.png) left center/auto 100% repeat-x}
+.rib{position:relative;display:flex;align-items:center;gap:10px;min-height:46px;max-width:100%;padding:0 34px 2px 22px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.rib img{position:absolute;left:0;top:0;width:100%;height:100%}
+.rib b{position:relative;font-family:Pirata,serif;font-weight:400;font-size:20px;line-height:1.05}
+.rib small{position:relative;flex:none;font-family:Oswald,sans-serif;font-size:11px;letter-spacing:.1em}
+.listen{align-self:flex-start;display:flex;gap:10px;align-items:center;min-height:44px;margin:4px 0 0;padding:0 14px;border:1px solid #6b3d1c;border-radius:4px;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#4a2f18}
+.listen small{font-size:11px;color:#6b3d1c}
+#plate{left:14px;top:772px;width:206px;height:56px;display:flex;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6));transition:opacity .3s}
+#plate img{height:56px}#plate img.m{flex:1;min-width:0}#plate img.e{flex:none;width:50px}
+#plate span{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-family:Pirata,serif;font-size:21px;white-space:nowrap;color:#f0d28a;text-shadow:0 2px 2px rgba(0,0,0,.85)}
+@keyframes flick{0%,100%{opacity:.84;transform:scale(1)}18%{opacity:1;transform:scale(1.06)}33%{opacity:.7;transform:scale(.97)}52%{opacity:.95;transform:scale(1.03)}71%{opacity:.78;transform:scale(.99)}}
+@keyframes sway{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(4px) rotate(-.8deg)}}
+@keyframes ink{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:blur(0)}}
+@keyframes gust{0%,86%,100%{transform:skewX(0) scale(1);opacity:1}88%{transform:skewX(-14deg) scale(.86);opacity:.45}90%{transform:skewX(9deg) scale(.95);opacity:.8}92%{transform:skewX(-7deg) scale(.82);opacity:.4}95%{transform:skewX(4deg) scale(1.04);opacity:.9}}
+@keyframes spider{0%,12%{transform:translateY(0)}38%,58%{transform:translateY(96px)}64%{transform:translateY(88px)}70%,78%{transform:translateY(100px)}100%{transform:translateY(0)}}
+@keyframes web{0%,100%{transform:rotate(0) skewY(0)}50%{transform:rotate(-1.6deg) skewY(1.2deg)}}
+@keyframes roach{0%,82%{transform:translateX(0);opacity:0}83%{opacity:1}86%{transform:translateX(90px)}87.5%{transform:translateX(96px)}91%,92%{transform:translateX(215px)}95%{transform:translateX(320px);opacity:1}96%,100%{transform:translateX(330px);opacity:0}}
+@keyframes mouse{0%,90%{transform:translateX(0)}93%{transform:translateX(-170px)}94%{transform:translateX(-175px)}98%,100%{transform:translateX(-450px)}}
+@keyframes mote{0%{transform:translate(0,0);opacity:0}15%{opacity:.7}100%{transform:translate(26px,-120px);opacity:0}}
+.flick{animation:flick 2.6s infinite ease-in-out}.sway{animation:sway 3.6s infinite ease-in-out}.bob{animation:bob 4.2s infinite ease-in-out}
+.gust{animation:gust 13s infinite}.spider{animation:spider 34s infinite ease-in-out}.web{animation:web 5.5s infinite ease-in-out}
+.roach{animation:roach 19s infinite linear}.mouse{animation:mouse 31s infinite linear;animation-delay:-18s}.mote{animation:mote 15s infinite linear}
+.life{pointer-events:none}
+footer{flex:none;padding:14px 16px 22px;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.06em;color:#8a7a5c;text-align:center;line-height:1.9}
+footer a{color:#b9a372}
+@media (prefers-reduced-motion: reduce){.flick,.sway,.bob,.gust,.web{animation:none}.spider,.roach,.mouse,.mote{animation:none;display:none}#read p.t{animation:none}}
 </style>
 </head>
 <body>
-<div class="top">
-  <div class="bar">
-    <a class="brand" href="/"><img src="/assets/v3/icon-96.webp" width="96" height="96" alt="">Hexbound</a>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
-    </div>
-    <a class="get" href="/" data-t="game">The game</a>
-  </div>
-  <div class="head">
-    <h1 data-t="h1">The Book</h1>
-    <p class="lede" data-t="lede">The world of Hexbound, written down one page at a time. The first pages are open to everyone. The rest opens for the hero who earned it.</p>
-  </div>
+<div id="fit">
+<main id="stage">
+<img src="/assets/v3/wiki/lib/room.jpg" alt="" style="left:-43px;top:0;width:476px;height:844px">
+<a id="brand" href="/" aria-label="Hexbound" style="left:10px;top:4px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;transition:opacity .3s"><img src="/assets/v3/icon-96.webp" width="34" height="34" alt="" style="border-radius:8px"></a>
+<h1 id="ttl" class="pir" data-t="h1" style="left:0;right:0;top:48px;margin:0;text-align:center;font-size:34px;color:#e9c46a;text-shadow:0 2px 8px #000;pointer-events:none">The Library</h1>
+<div class="lang osw gold" role="group" aria-label="Language" style="right:56px;top:4px">
+<button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button>
 </div>
-
-<div class="wrap">
-  <div class="tabs" id="tabs" role="tablist" aria-label="Sections of the book"></div>
-
-  <section class="sec" id="sec" role="tabpanel" tabindex="-1" aria-live="polite">
-    <noscript><p class="intro">The book needs JavaScript to turn its pages.</p></noscript>
-  </section>
-
-  <aside class="side">
-    <h2 data-t="sideH">Reading as your hero</h2>
-    <p data-t="side1">Soon you will sign in with the account you play on, and the book will open to the page your hero has reached. Not one line further.</p>
-    <span class="soon" data-t="soon">SIGN-IN IS COMING</span>
-    <p data-t="side2">Until then, the way in is through the game.</p>
-    <a class="plate" href="/" data-t="plate">Get the game</a>
-  </aside>
+<button id="snd" class="stud" type="button" aria-label="Sound" style="right:10px;top:4px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#e2bd62" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h2.5L8 3v10L4.5 10H2z"/><path id="sndw" d="M11 6l3.5 4M14.5 6L11 10"/></svg></button>
+<div id="news" class="osw" style="left:0;right:0;top:100px;text-align:center;color:#ffb45a;text-shadow:0 1px 3px #000"></div>
+<div id="l1" class="osw gold" style="left:58px;top:152px"></div>
+<div id="shelf1" style="left:0;top:0"></div>
+<div id="l2" class="osw gold" data-t="crafts" style="left:58px;top:378px">The four crafts</div>
+<div id="shelf2" style="left:0;top:0"></div>
+<button id="rack" type="button" style="left:226px;top:382px;width:132px;height:150px">
+<span class="osw gold" data-t="scrolls" style="position:absolute;left:4px;top:0">Scrolls</span>
+<img src="/assets/v3/wiki/lib/rack.webp" alt="" style="position:absolute;left:3px;top:22px;width:126px;height:126px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.7))">
+</button>
+<img src="/assets/v3/wiki/lib/die1.webp" alt="" style="left:296px;top:716px;width:50px;transform:rotate(-8deg);filter:drop-shadow(0 5px 4px rgba(0,0,0,.7))">
+<img src="/assets/v3/wiki/lib/die2.webp" alt="" style="left:338px;top:748px;width:42px;transform:rotate(14deg);filter:drop-shadow(0 5px 4px rgba(0,0,0,.7))">
+<div class="life" aria-hidden="true" style="left:224px;top:168px;width:20px;height:150px;overflow:hidden"><div class="spider" style="position:absolute;left:0;top:-120px;width:20px;height:150px"><div style="position:absolute;left:9.5px;top:0;width:1px;height:138px;background:rgba(220,220,210,.55)"></div><svg width="20" height="14" viewBox="0 0 20 14" style="position:absolute;left:0;top:136px" fill="none" stroke="#0a0705" stroke-width="1.1" stroke-linecap="round"><ellipse cx="10" cy="8" rx="3.4" ry="4" fill="#0a0705"/><circle cx="10" cy="3.4" r="2" fill="#0a0705"/><path d="M7 6L2 3M7 8L1 8M7 10L2 13M13 6l5-3M13 8l6 0M13 10l5 3M8 5L5 1M12 5l3-4"/></svg></div></div>
+<svg class="life web" aria-hidden="true" width="74" height="62" viewBox="0 0 74 62" fill="none" stroke="rgba(225,225,215,.38)" stroke-width=".8" style="left:286px;top:372px;transform-origin:100% 0"><path d="M74 0L0 8M74 0L10 34M74 0L36 56M74 0L62 62M58 2L56 16L62 30L68 38M40 4L38 24L50 42L60 50M22 6L24 30L42 52"/></svg>
+<svg class="life roach" aria-hidden="true" width="14" height="8" viewBox="0 0 14 8" style="left:40px;top:533px" fill="#0a0604" stroke="#0a0604" stroke-width=".7" stroke-linecap="round"><ellipse cx="7" cy="4" rx="4.6" ry="2.3"/><path d="M11 3l3-2M11 5l3 2M4 2L3 0M7 2V0M9 2l1-2M4 6L3 8M7 6v2M9 6l1 2" fill="none"/></svg>
+<svg class="life mouse" aria-hidden="true" width="34" height="14" viewBox="0 0 34 14" style="left:400px;top:626px" fill="#0b0705"><path d="M2 10c0-5 5-8 11-8 5 0 8 3 9 8z"/><circle cx="5" cy="5" r="2.6"/><path d="M0 9l3-1v3z"/><path d="M21 10c5 0 7-3 12-2" fill="none" stroke="#0b0705" stroke-width="1.2" stroke-linecap="round"/></svg>
+<div class="life" aria-hidden="true" style="left:0;top:560px;width:200px;height:200px"><span class="mote" style="position:absolute;left:40px;top:150px;width:2px;height:2px;border-radius:1px;background:#ffd9a0"></span><span class="mote" style="position:absolute;left:86px;top:170px;width:2px;height:2px;border-radius:1px;background:#ffd9a0;animation-delay:-4s"></span><span class="mote" style="position:absolute;left:120px;top:130px;width:3px;height:3px;border-radius:2px;background:#ffd9a0;animation-delay:-8s"></span><span class="mote" style="position:absolute;left:62px;top:110px;width:2px;height:2px;border-radius:1px;background:#ffd9a0;animation-delay:-11s"></span></div>
+<div id="dim" aria-hidden="true" style="left:0;top:0;right:0;bottom:0;background:rgba(5,3,2,.5);transition:opacity .4s;opacity:0;pointer-events:none"></div>
+<button id="arrow" type="button" style="left:10px;top:44px;width:48px;height:44px;display:flex;align-items:center;justify-content:center;transition:opacity .3s;opacity:0"><img src="/assets/v3/wiki/lib/back.png" alt="" style="width:34px;height:30px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.9)) drop-shadow(0 0 6px rgba(0,0,0,.55))"></button>
+<button id="plate" type="button" style="opacity:0"><img class="e" src="/assets/v3/wiki/lib/plate-l.png" alt=""><img class="m" src="/assets/v3/wiki/lib/plate-m.png" alt=""><img class="e" src="/assets/v3/wiki/lib/plate-r.png" alt=""><span id="platet"></span></button>
+<div id="box" style="left:16px;top:150px;width:358px;height:590px;transform-origin:0 0;perspective:1400px;display:none">
+<div id="pagewrap" style="position:absolute;left:0;top:0;width:100%;height:100%"><div class="paper" style="filter:drop-shadow(0 12px 16px rgba(0,0,0,.8))"></div><div id="read"><noscript>The book needs JavaScript to turn its pages.</noscript></div></div>
+<div id="leaf" class="paper" aria-hidden="true" style="transform-origin:0 50%;display:none"><div style="position:absolute;left:0;top:0;right:0;bottom:0;background:linear-gradient(90deg,rgba(60,30,10,.35),rgba(60,30,10,0) 30%,rgba(0,0,0,.12))"></div></div>
+<div id="cover" aria-hidden="true" style="position:absolute;left:-13px;width:384px;transform-origin:0 50%;display:none"><img id="coverimg" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.85))"><div id="cap" class="pir" style="position:absolute;left:0;right:0;top:-46px;display:flex;justify-content:center;align-items:baseline;gap:10px;white-space:nowrap;color:#e9c46a;text-shadow:0 2px 6px #000"></div></div>
 </div>
-
-<footer>© 2026 Osetrov Design LLC · <a href="/">Home</a> · <a href="/story">How it was made</a> · <a href="/support">Support</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></footer>
+<div id="dark" aria-hidden="true" style="left:-600px;top:-1000px;width:1200px;height:2000px;pointer-events:none"><div class="sway" style="position:absolute;left:0;top:0;right:0;bottom:0;background:radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 0,rgba(0,0,0,.05) 130px,rgba(6,3,1,.3) 320px,rgba(6,3,1,.55) 560px)"></div></div>
+<div id="glow" aria-hidden="true" style="left:-170px;top:-170px;width:340px;height:340px;pointer-events:none"><div class="gust" style="position:absolute;left:0;top:0;right:0;bottom:0"><div class="flick" style="position:absolute;left:0;top:0;right:0;bottom:0;background:radial-gradient(circle,rgba(255,190,100,.6) 0,rgba(255,150,60,.2) 40%,rgba(0,0,0,0) 68%);mix-blend-mode:screen"></div></div></div>
+<div id="hand" role="img" aria-label="Your hand with the candle. Drag it to move the light." style="left:-93px;top:-43px;width:150px;height:273px;touch-action:none;cursor:grab"><img class="bob" src="/assets/v3/wiki/lib/hand.webp" alt="" draggable="false" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.7))"></div>
+</main>
+</div>
+<footer><a href="/" data-t="plate">Get the game</a> · <a href="/story">How it was made</a> · <a href="/support">Support</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a><br>© 2026 Osetrov Design LLC</footer>
 
 <script>
-/* The book reads /assets/v3/wiki/book.json. Entries open from level one carry their text.
+/* The library reads /assets/v3/wiki/book.json (book-ru.json in Russian). Entries open from level one carry their text.
    Sealed entries carry only a section and a level: their titles and text never reach the page.
-   When sign-in ships, the server will send the entries a hero has opened instead of this file. */
-var tabs = document.getElementById('tabs'), sec = document.getElementById('sec'), BOOK = null, byId = {};
-/* Two languages: the English book and the Russian one share entry addresses, so a link keeps its page when the language changes.
-   The choice comes from ?lang=, then from the last choice on this device, then from the browser's language. */
-var RU = { game: 'Игра', h1: 'Книга', lede: 'Мир Hexbound, записанный по странице. Первые страницы открыты всем. Остальное откроется герою, который до него дошёл.',
-  sideH: 'Читать за своего героя', side1: 'Скоро сюда можно будет войти с игровой учётной записью, и книга откроется на той странице, до которой дошёл ваш герой. Ни строчкой дальше.',
-  soon: 'ВХОД СКОРО', side2: 'А пока дорога сюда идёт через игру.', plate: 'Скачать игру',
-  of: ' ИЗ ', open: ' ОТКРЫТО', sealed: 'ЗАПЕЧАТАНО', level: 'Уровень ', shut: 'Ваш герой этого ещё не открыл.', fail: 'Книга не открылась. Попробуйте чуть позже.',
-  listen: 'Слушать', pause: 'Пауза', resume: 'Дальше', mute: 'Голос не дошёл. Ещё раз',
+   The same thirteen sections are bound into seven volumes; the four crafts also stand as volumes of their own. */
+var A = '/assets/v3/wiki/lib/', $ = function (id) { return document.getElementById(id); };
+var RU = { h1: 'Библиотека', crafts: 'Четыре ремесла', scrolls: 'Свитки', plate: 'Скачать игру',
+  book: 'Книга', pagesOpen: ' страниц открыто всем', of: ' из ', pages: ' стр.', volume: 'ТОМ ', ofVII: ' ИЗ VII', wax: 'Под сургучом: ', waxNext: '. Ближайшая откроется в игре на уровне ', follow: 'ПО ЛЕНТЕ',
+  shelf: 'На полку', contents: 'Оглавление', roll: 'Свернуть', found: 'НАЙДЕНО В ДОРОГЕ', scrollsLead: 'Свитки находят в игре: с хозяев испытаний, у торговцев, в шахте. Каждый дописывает страницу где-то на этих полках.', scrollsNote: 'Здесь они появятся, когда книга научится узнавать вашего героя.',
+  fail: 'Книга не открылась. Попробуйте чуть позже.', listen: 'Слушать', pause: 'Пауза', resume: 'Дальше', mute: 'Голос не дошёл. Ещё раз', soundOn: 'Включить звук', soundOff: 'Выключить звук',
   title: 'Книга | Hexbound', titleOf: ' | Книга Hexbound' };
-var EN = { of: ' OF ', open: ' OPEN', sealed: 'SEALED', level: 'Level ', shut: 'Your hero has not opened this.', fail: 'The book would not open. Try again in a moment.',
-  listen: 'Listen', pause: 'Pause', resume: 'Continue', mute: 'The voice did not come through. Try again',
+var EN = { book: 'The Book', pagesOpen: ' pages open to everyone', of: ' of ', pages: ' pages', volume: 'VOLUME ', ofVII: ' OF VII', wax: 'Under wax: ', waxNext: '. The next breaks in the game at level ', follow: 'FOLLOW THE RIBBON',
+  shelf: 'Back on the shelf', contents: 'Contents', roll: 'Roll it up', found: 'FOUND ON THE ROAD', scrollsLead: 'Scrolls are found in the game: on the keepers of the trials, at the merchants, in the mine. Each one writes a page somewhere on these shelves.', scrollsNote: 'They will lie here once the book learns to know your hero.',
+  fail: 'The book would not open. Try again in a moment.', listen: 'Listen', pause: 'Pause', resume: 'Continue', mute: 'The voice did not come through. Try again', soundOn: 'Sound on', soundOff: 'Sound off',
   title: 'The Book | Hexbound', titleOf: ' | The Book of Hexbound' };
-var LANG = 'en', T = EN;
+var VOLS = [
+  { num: 'I', cats: ['foundation', 'chronicle'], h: 154, asp: .775, en: ['Foundation', 'The Foundation', 'Whose blood it is, and why nobody can leave.'], ru: ['Основа', 'Основа', 'Чья это кровь и почему нельзя уйти.'] },
+  { num: 'II', cats: ['faith', 'peoples', 'crafts'], h: 130, asp: .716, en: ['Faiths', 'Faiths & Peoples', 'What they believe, who they were, what they do to eat.'], ru: ['Вера', 'Вера и народы', 'Во что тут верят, кем были и чем кормятся.'] },
+  { num: 'III', cats: ['city', 'games'], h: 148, asp: .715, en: ['The City', 'The City', 'Every building, and what it costs to walk in.'], ru: ['Город', 'Город', 'Каждое здание и чего стоит в него войти.'] },
+  { num: 'IV', cats: ['residents'], h: 162, asp: .755, en: ['Residents', 'Residents', 'Who lives here, and what they will not say twice.'], ru: ['Жители', 'Жители', 'Кто здесь живёт и чего не скажет дважды.'] },
+  { num: 'V', cats: ['trials', 'keepers'], h: 138, asp: .816, en: ['Beasts', 'Trials & Beasts', 'What waits past the gate, and who keeps it.'], ru: ['Твари', 'Испытания и твари', 'Что ждёт за воротами и кто это стережёт.'] },
+  { num: 'VI', cats: ['places'], h: 126, asp: .728, en: ['Places', 'Places', 'Where the road goes. Where it stops.'], ru: ['Места', 'Места', 'Куда ведёт дорога. И где она кончается.'] },
+  { num: 'VII', cats: ['relics', 'secrets'], h: 152, asp: .752, en: ['Relics', 'Relics & Secrets', 'Things that should have stayed buried.'], ru: ['Вещи', 'Вещи и тайны', 'То, чему лучше было остаться в земле.'] }
+];
+var CRAFTS = [{ id: 'warrior', h: 128, asp: .726 }, { id: 'rogue', h: 118, asp: .744 }, { id: 'mage', h: 132, asp: .731 }, { id: 'tank', h: 122, asp: .779 }];
+var DYE = ['none', 'hue-rotate(105deg) saturate(.75) brightness(.8)', 'hue-rotate(218deg) saturate(.85) brightness(.82)', 'saturate(0) brightness(.52)', 'hue-rotate(22deg) saturate(.7) brightness(.72)', 'grayscale(1) sepia(.4) brightness(1.75)', 'hue-rotate(282deg) saturate(.8) brightness(.8)'];
+var BOX = { l: 16, t: 150, w: 358, h: 590 };
+var LANG = 'en', T = EN, BOOK = null, byId = {}, volOf = {}, TOMES = [], timers = [], drawn = '';
+var S = { phase: 'shelf', kind: 'vol', vol: 0, view: 'toc', entry: null, leaf: 'off', cx: null, cy: null, held: false, sound: false };
 [].forEach.call(document.querySelectorAll('[data-t]'), function (n) { EN[n.dataset.t] = n.textContent; });
+
+function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
+function calm() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
+function set(p) { for (var k in p) S[k] = p[k]; paint(); }
+function rect(i) { if (i < 7) return { x: 49 + 44 * i, y: 342 - VOLS[i].h, w: 44, h: VOLS[i].h }; var h = CRAFTS[i - 7].h; return { x: 52 + 41 * (i - 7), y: 530 - h, w: 40, h: h }; }
+function pagesOf(i) { var t = TOMES[i]; return t ? t.groups.reduce(function (a, g) { return a.concat(g.items.map(function (e) { return e.id; })); }, []) : []; }
+function toTop() { $('read').scrollTop = 0; }
+
+/* ---------- the shelf ---------- */
+function bind() {
+  byId = {}; volOf = {}; TOMES = [];
+  BOOK.entries.forEach(function (e) { if (e.id) byId[e.id] = e; });
+  var catName = {}; BOOK.cats.forEach(function (c) { catName[c.id] = c.name; });
+  VOLS.forEach(function (v, i) {
+    var names = v[LANG], total = 0, open = 0;
+    var groups = v.cats.map(function (c) {
+      var all = BOOK.entries.filter(function (e) { return e.cat === c; }), items = all.filter(function (e) { return e.title; }), shut = all.filter(function (e) { return !e.title; });
+      total += all.length; open += items.length; items.forEach(function (e) { volOf[e.id] = i; });
+      return { name: catName[c], items: items, sealed: shut.length, next: shut.reduce(function (m, e) { return Math.min(m, e.level); }, 999) };
+    });
+    TOMES.push({ num: v.num, short: names[0], title: names[1], sub: names[2], label: T.volume + v.num + T.ofVII, groups: groups, total: total, open: open, asp: v.asp });
+  });
+  CRAFTS.forEach(function (c) {
+    var e = byId[c.id];
+    TOMES.push({ num: '', short: e ? e.title : c.id, title: e ? e.title : c.id, sub: e ? e.lead : '', label: T.crafts.toUpperCase(), groups: e ? [{ name: catName.crafts, items: [e], sealed: 0 }] : [], total: e ? 1 : 0, open: e ? 1 : 0, asp: c.asp });
+  });
+  var all = 0, op = 0; TOMES.slice(0, 7).forEach(function (t) { all += t.total; op += t.open; });
+  $('l1').textContent = T.book + ' · ' + op + T.of + all; $('news').textContent = op + T.pagesOpen;
+  [$('shelf1'), $('shelf2')].forEach(function (n) { n.textContent = ''; });
+  TOMES.forEach(function (t, i) {
+    var r = rect(i), b = el('button', 'spine pir'), im = el('img'), dark = i === 5; b.type = 'button'; b.dataset.i = i;
+    b.setAttribute('aria-label', (t.num ? T.volume.trim() + ' ' + t.num + ', ' : '') + t.title);
+    b.style.cssText = 'left:' + r.x + 'px;top:' + r.y + 'px;width:' + r.w + 'px;height:' + r.h + 'px;color:' + (dark ? '#2a170c' : '#f0d28a') + ';text-shadow:' + (dark ? 'none' : '0 1px 2px #000');
+    im.src = A + (i < 7 ? 'spine' + i : 'craft' + (i - 7)) + '.webp'; im.alt = ''; b.append(im);
+    if (i < 7) b.append(el('span', 'n', t.num)); else { var em = el('img', 'em'); em.src = A + 'em-' + CRAFTS[i - 7].id + '.webp'; em.alt = ''; b.append(em); }
+    var tt = el('span', 't', t.short); if (i >= 7) { tt.style.top = '66%'; tt.style.fontSize = '15px'; } b.append(tt);
+    b.onclick = function () { if (i >= 7 && byId[CRAFTS[i - 7].id]) take('vol', i, 'entry', CRAFTS[i - 7].id); else take('vol', i, 'toc'); };
+    (i < 7 ? $('shelf1') : $('shelf2')).append(b);
+  });
+}
+
+/* ---------- taking a volume, putting it back, turning pages ---------- */
+function take(kind, vol, view, entry) {
+  if (S.phase !== 'shelf') return;
+  if (!asked) { asked = true; setSound(true); }
+  var s = { kind: kind, vol: vol, view: view, entry: entry || null, leaf: 'off', cx: null, cy: null };
+  if (calm()) { s.phase = 'open'; set(s); return; }
+  s.phase = 'pull'; set(s);
+  later(280, function () { set({ phase: 'fly' }); });
+  later(kind === 'vol' ? 820 : 300, function () { sfx(kind === 'vol' ? 'thud' : 'page'); });
+  later(kind === 'vol' ? 920 : 320, function () { set({ phase: 'open' }); if (kind === 'vol') sfx('page'); });
+}
+function putBack() {
+  hush(); address('');
+  if (calm()) { set({ phase: 'shelf', cx: null, cy: null }); return; }
+  var vol = S.kind === 'vol'; set({ phase: vol ? 'shut' : 'back' }); sfx('page');
+  if (vol) { later(600, function () { sfx('thud'); }); later(640, function () { set({ phase: 'back' }); }); }
+  later(vol ? 1180 : 520, function () { set({ phase: 'shelf', cx: null, cy: null }); });
+}
+function turnTo(id) {
+  if (!byId[id] || !byId[id].title) return;
+  if (calm()) { set({ view: 'entry', entry: id }); toTop(); return; }
+  set({ leaf: 'a', view: 'entry', entry: id }); sfx('page');
+  later(50, function () { toTop(); set({ leaf: 'b' }); });
+  later(820, function () { set({ leaf: 'off' }); });
+}
+function turnBack(id) {
+  var next = id ? { view: 'entry', entry: id } : { view: 'toc' };
+  if (calm()) { set(next); toTop(); return; }
+  set({ leaf: 'c' }); sfx('page');
+  later(50, function () { set({ leaf: 'd' }); });
+  later(700, function () { next.leaf = 'off'; set(next); toTop(); });
+}
+function swipe(dir) {
+  if (S.phase !== 'open' || S.leaf !== 'off' || S.kind !== 'vol' || S.vol >= 7) return;
+  var list;
+  if (S.view === 'toc') { list = pagesOf(S.vol); if (dir > 0 && list.length) turnTo(list[0]); return; }
+  var home = S.vol >= 7 ? S.vol : volOf[S.entry]; list = pagesOf(home); var i = list.indexOf(S.entry);
+  if (dir > 0) { if (i >= 0 && i + 1 < list.length) turnTo(list[i + 1]); } else if (i > 0) turnBack(list[i - 1]); else turnBack();
+}
+function goBack() { if (S.phase !== 'open' || S.leaf !== 'off') return; if (S.view === 'entry' && S.vol < 7) turnBack(); else putBack(); }
+function address(id) { try { history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); } catch (e) {} }
+
+/* ---------- drawing ---------- */
+function paint() {
+  var on = S.phase !== 'shelf', vol = S.kind === 'vol', t = TOMES[S.vol] || TOMES[0], st;
+  var flame = S.cx != null ? { x: S.cx, y: S.cy } : on ? { x: 318, y: 610 } : { x: 70, y: 650 };
+  var move = 'translate(' + flame.x.toFixed(1) + 'px,' + flame.y.toFixed(1) + 'px)', tr = S.held ? 'none' : 'transform .75s cubic-bezier(.3,.7,.2,1)';
+  ['dark', 'glow', 'hand'].forEach(function (id) { $(id).style.transform = move; $(id).style.transition = tr; });
+  [].forEach.call(document.querySelectorAll('.spine'), function (b) {
+    var mine = on && vol && +b.dataset.i === S.vol;
+    b.style.transform = mine && S.phase === 'pull' ? 'translateY(-24px)' : ''; b.style.opacity = mine && S.phase !== 'pull' ? 0 : 1;
+  });
+  var lit = S.phase === 'open';
+  $('dim').style.opacity = S.phase === 'fly' || lit || S.phase === 'shut' ? 1 : 0;
+  $('arrow').style.opacity = $('plate').style.opacity = lit ? 1 : 0; $('arrow').style.pointerEvents = $('plate').style.pointerEvents = lit ? 'auto' : 'none';
+  $('brand').style.opacity = on ? 0 : 1; $('brand').style.pointerEvents = on ? 'none' : 'auto';
+  var word = S.view === 'entry' && S.vol < 7 ? T.contents : S.view === 'scrolls' ? T.roll : T.shelf; $('platet').textContent = word; $('arrow').setAttribute('aria-label', word);
+  var box = $('box'); box.style.display = on ? '' : 'none';
+  if (on) {
+    var r = vol ? rect(S.vol) : { x: 224, y: 420, w: 134, h: 60 };
+    var home = 'translate(' + (r.x - BOX.l) + 'px,' + (r.y - BOX.t) + 'px) scale(' + (r.w / BOX.w).toFixed(3) + ',' + (r.h / BOX.h).toFixed(3) + ')';
+    if (vol) st = { pull: [home, 0, 'none'], fly: ['none', 1, 'transform .6s cubic-bezier(.2,.8,.2,1),opacity .2s'], open: ['none', 1, 'transform .6s cubic-bezier(.2,.8,.2,1),opacity .2s'], shut: ['none', 1, 'none'], back: [home, 0, 'transform .5s ease-in,opacity .2s .32s'] }[S.phase];
+    else st = lit || S.phase === 'fly' ? ['none', 1, 'transform .55s cubic-bezier(.2,.8,.2,1),opacity .2s'] : ['scaleY(.04)', 0, 'transform .45s ease-in,opacity .2s .25s'];
+    box.style.transition = st[2]; box.style.transform = st[0]; box.style.opacity = st[1];
+    var pw = $('pagewrap'), showPage = lit || !vol;
+    pw.style.transition = showPage ? 'transform .5s .2s cubic-bezier(.2,.8,.2,1),opacity .2s .15s' : 'transform .4s,opacity .25s'; pw.style.transform = showPage ? 'none' : 'scale(.93,.8)'; pw.style.opacity = showPage ? 1 : 0;
+    var cv = $('cover'); cv.style.display = vol ? '' : 'none';
+    if (vol) {
+      var ch = Math.round(384 / t.asp); cv.style.height = ch + 'px'; cv.style.top = Math.round((BOX.h - ch) / 2) + 'px';
+      var src = A + 'cover' + S.vol + '.webp'; if ($('coverimg').getAttribute('src') !== src) $('coverimg').src = src;
+      st = { open: ['rotateY(-104deg)', 0, 'transform .8s ease-in,opacity .25s .55s'], shut: ['rotateY(0)', 1, 'transform .6s ease-out,opacity .1s'] }[S.phase] || ['none', 1, 'none'];
+      cv.style.transition = st[2]; cv.style.transform = st[0]; cv.style.opacity = st[1];
+      var cap = $('cap'); cap.textContent = ''; if (t.num) { var n = el('span', '', t.num); n.style.fontSize = '22px'; cap.append(n); } var tt = el('span', '', t.title); tt.style.fontSize = '32px'; cap.append(tt);
+    }
+    var lf = $('leaf'); lf.style.display = S.leaf === 'off' ? 'none' : '';
+    st = { a: ['rotateY(0)', 1, 'none'], b: ['rotateY(-106deg)', 0, 'transform .75s ease-in,opacity .2s .55s'], c: ['rotateY(-106deg)', 0, 'none'], d: ['rotateY(0)', 1, 'transform .62s ease-out,opacity .15s'] }[S.leaf];
+    if (st) { lf.style.transition = st[2]; lf.style.transform = st[0]; lf.style.opacity = st[1]; }
+    var key = [LANG, S.kind, S.vol, S.view, S.entry].join('|');
+    if (key !== drawn) { drawn = key; read(t); }
+  } else drawn = '';
+  $('snd').setAttribute('aria-label', S.sound ? T.soundOff : T.soundOn); $('sndw').setAttribute('d', S.sound ? 'M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6.5 6.5 0 0 1 0 9' : 'M11 6l3.5 4M14.5 6L11 10');
+}
+function para(t) {
+  var p = el('p', 't'), re = /\[\[([^|\]]+)\|([^\]]+)\]\]/g, last = 0, m;
+  while ((m = re.exec(t))) {
+    p.append(t.slice(last, m.index));
+    if (byId[m[1]] && byId[m[1]].title) { var a = el('a', '', m[2]); a.href = '#' + m[1]; a.dataset.go = m[1]; p.append(a); } else p.append(m[2]);
+    last = re.lastIndex;
+  }
+  p.append(t.slice(last)); return p;
+}
+function read(t) {
+  var box = $('read'); box.textContent = ''; hush(); document.title = T.title;
+  if (S.view === 'scrolls') { box.append(el('div', 'osw cap', T.found), el('h2', '', T.scrolls), el('p', 'sub', T.scrollsLead)); var p = el('p', 't', T.scrollsNote); box.append(p); return; }
+  if (S.view === 'toc') {
+    box.append(el('div', 'osw cap', t.label), el('h2', '', t.title), el('p', 'sub', t.sub));
+    if (t.total > 1) { var pr = el('div', 'prog osw'), bed = el('div', 'bed'), fill = el('i'); fill.style.width = Math.round(100 * t.open / t.total) + '%'; bed.append(fill); pr.append(bed, el('span', '', t.open + T.of + t.total + T.pages)); box.append(pr); }
+    t.groups.forEach(function (g) {
+      box.append(el('h3', 'osw', g.name));
+      g.items.forEach(function (e) { var b = el('button', 'row'); b.type = 'button'; b.append(el('b', '', e.title), el('span', '', e.lead)); b.onclick = function () { turnTo(e.id); }; box.append(b); });
+      if (g.sealed) { var w = el('div', 'wax'), im = el('img'); im.src = A + 'seal.webp'; im.alt = ''; w.append(im, el('span', '', T.wax + g.sealed + T.waxNext + g.next + '.')); box.append(w); }
+    });
+    address(''); return;
+  }
+  var e = byId[S.entry]; if (!e) return;
+  var c = BOOK.cats.filter(function (x) { return x.id === e.cat; })[0], home = S.vol >= 7 ? S.vol : volOf[e.id], list = pagesOf(home), lead = el('p', 'lead', e.lead);
+  box.append(el('div', 'osw cap', c ? c.name : ''), el('h2', '', e.title), lead);
+  e.text.forEach(function (x, i) { var p = para(x); p.style.animationDelay = (0.35 + i * 0.3).toFixed(2) + 's'; box.append(p); });
+  if (e.quote) { var q = el('blockquote', '', '“' + e.quote[0] + '”'); q.append(el('cite', '', e.quote[1].toUpperCase())); box.append(q); }
+  var no = el('div', 'osw cap', (list.indexOf(e.id) + 1) + ' / ' + list.length); no.style.cssText = 'margin:18px 0 0;text-align:center'; box.append(no);
+  var seen = {}, ids = []; e.text.join(' ').replace(/\[\[([^|\]]+)\|/g, function (_, id) { if (!seen[id] && id !== e.id && byId[id] && byId[id].title && ids.length < 4) { seen[id] = 1; ids.push(id); } return ''; });
+  if (ids.length) {
+    var h = el('div', 'osw', T.follow); h.style.cssText = 'margin:14px 0 0;color:#7a1f14'; var ul = el('div'); ul.style.cssText = 'display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:6px 0 8px -14px';
+    ids.forEach(function (id, i) {
+      var v = volOf[id] || 0, dark = v === 5, b = el('button', 'rib'), im = el('img'), nm = el('b', '', byId[id].title), nu = el('small', '', TOMES[v].num); b.type = 'button'; im.src = A + 'ribbon.webp'; im.alt = ''; im.style.filter = DYE[v];
+      b.style.transform = 'rotate(' + [-1.5, 1, -0.6, 1.4][i % 4] + 'deg)'; nm.style.color = dark ? '#2a170c' : '#f8ead0'; nu.style.color = dark ? '#4a2f18' : '#f1d9a8'; if (!dark) nm.style.textShadow = nu.style.textShadow = '0 1px 2px rgba(0,0,0,.7)';
+      b.setAttribute('aria-label', byId[id].title + ', ' + T.volume.trim().toLowerCase() + ' ' + TOMES[v].num + ', ' + TOMES[v].title); b.append(im, nm, nu); b.onclick = function () { turnTo(id); }; ul.append(b);
+    });
+    box.append(h, ul);
+  }
+  listen(e, lead); document.title = e.title + T.titleOf; address(e.id);
+}
+
+/* ---------- a page read aloud: a recording is found by the text it reads (see scripts/lore_voice/lore_voice.py in the game's repository) ---------- */
+var VOICE = null, AUDIO = null;
+function spoken(e) { return [e.title, e.lead || ''].concat(e.text, e.quote || []).map(function (t) { return t.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, '$1'); }).join('\n'); }
+function hush() { if (AUDIO) { AUDIO.pause(); AUDIO = null; duck(false); } }
+function clock(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+function listen(e, after) {
+  if (!window.crypto || !crypto.subtle) return;
+  var lang = LANG;
+  VOICE = VOICE || fetch('/assets/v3/wiki/voice.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { VOICE = null; return {}; });
+  Promise.all([VOICE, crypto.subtle.digest('SHA-256', new TextEncoder().encode(spoken(e)))]).then(function (r) {
+    var key = [].map.call(new Uint8Array(r[1]).slice(0, 8), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    var rec = (r[0][lang] || {})[key]; if (!rec || !after.isConnected) return;
+    var b = el('button', 'listen'), word = el('span', '', T.listen), left = el('small', '', clock(rec.seconds)), au = null; b.type = 'button'; b.append(word, left);
+    b.onclick = function () {
+      if (!au) {
+        hush(); au = AUDIO = new Audio('/assets/v3/wiki/voice/' + rec.file);
+        au.onplay = function () { word.textContent = T.pause; duck(true); };
+        au.onpause = function () { word.textContent = au && au.ended ? T.listen : T.resume; duck(false); };
+        au.ontimeupdate = function () { left.textContent = clock(au.ended ? rec.seconds : rec.seconds - au.currentTime); };
+        au.onended = function () { word.textContent = T.listen; left.textContent = clock(rec.seconds); duck(false); };
+        au.onerror = function () { word.textContent = T.mute; au = null; };
+      }
+      if (au.paused) au.play().catch(function () {}); else au.pause();
+    };
+    after.after(b);
+  });
+}
+
+/* ---------- the cellar: a hum, wind, drips with an echo, a slow note now and then; made in the browser, no files ---------- */
+var ac = null, master, echo, noise, want = false, asked = false, dripT, noteT, level = 0.55;
+function duck(on) { level = on ? 0.14 : 0.55; if (ac && want) master.gain.setTargetAtTime(level, ac.currentTime, 0.4); }
+function setSound(on) {
+  want = on; S.sound = on; asked = true;
+  try {
+    if (!on) { if (ac) { master.gain.setTargetAtTime(0, ac.currentTime, 0.2); clearTimeout(dripT); clearTimeout(noteT); } paint(); return; }
+    if (!ac) build();
+    ac.resume(); master.gain.setTargetAtTime(level, ac.currentTime, 1.2); clearTimeout(dripT); clearTimeout(noteT); drip(); note();
+  } catch (e) { S.sound = want = false; }
+  paint();
+}
+function build() {
+  var AC = window.AudioContext || window.webkitAudioContext; ac = new AC();
+  master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+  echo = ac.createDelay(1); echo.delayTime.value = 0.37; var fb = ac.createGain(); fb.gain.value = 0.42; var damp = ac.createBiquadFilter(); damp.type = 'lowpass'; damp.frequency.value = 1400;
+  echo.connect(damp); damp.connect(fb); fb.connect(echo); echo.connect(master);
+  var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 170; var dg = ac.createGain(); dg.gain.value = 0.16; lp.connect(dg); dg.connect(master);
+  [55, 55.35, 82.4].forEach(function (f) { var o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.connect(lp); o.start(); });
+  [[110, 0.07], [130.8, 0.05], [164.8, 0.09]].forEach(function (x) { var o = ac.createOscillator(); o.type = 'triangle'; o.frequency.value = x[0]; var g = ac.createGain(); g.gain.value = 0.02; var l = ac.createOscillator(); l.frequency.value = x[1]; var lg = ac.createGain(); lg.gain.value = 0.018; l.connect(lg); lg.connect(g.gain); o.connect(g); g.connect(master); o.start(); l.start(); });
+  noise = ac.createBuffer(1, ac.sampleRate * 3, ac.sampleRate); var d = noise.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  var n = ac.createBufferSource(); n.buffer = noise; n.loop = true; var bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 420; bp.Q.value = 0.7; var wg = ac.createGain(); wg.gain.value = 0.03;
+  var wl = ac.createOscillator(); wl.frequency.value = 0.077; var wlg = ac.createGain(); wlg.gain.value = 0.025; wl.connect(wlg); wlg.connect(wg.gain); var wf = ac.createGain(); wf.gain.value = 180; wl.connect(wf); wf.connect(bp.frequency);
+  n.connect(bp); bp.connect(wg); wg.connect(master); n.start(); wl.start();
+}
+function drip() {
+  if (!want) return; var t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(), f = 700 + Math.random() * 700;
+  o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.55, t + 0.12); g.gain.setValueAtTime(0.09, t); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.2);
+  o.connect(g); g.connect(echo); g.connect(master); o.start(t); o.stop(t + 0.25); dripT = setTimeout(drip, 2200 + Math.random() * 6000);
+}
+function note() {
+  if (!want) return; var t = ac.currentTime, scale = [220, 261.6, 293.7, 329.6, 392, 440, 196];
+  [scale[Math.floor(Math.random() * scale.length)], Math.random() < 0.4 ? 110 : 0].forEach(function (f) { if (!f) return; var o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 1.6); g.gain.exponentialRampToValueAtTime(0.0003, t + 7); o.connect(g); g.connect(echo); g.connect(master); o.start(t); o.stop(t + 7.2); });
+  noteT = setTimeout(note, 5000 + Math.random() * 7000);
+}
+function sfx(kind) {
+  if (!want || !ac) return; var t = ac.currentTime, g = ac.createGain(); g.connect(master);
+  if (kind === 'thud') { var o = ac.createOscillator(); o.frequency.setValueAtTime(95, t); o.frequency.exponentialRampToValueAtTime(38, t + 0.22); g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3); o.connect(g); o.start(t); o.stop(t + 0.32); return; }
+  var n = ac.createBufferSource(); n.buffer = noise; var bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(1200, t); bp.frequency.exponentialRampToValueAtTime(3600, t + 0.3);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.42); n.connect(bp); bp.connect(g); n.start(t, Math.random() * 2); n.stop(t + 0.45);
+}
+
+/* ---------- hands on: the candle, swipes, buttons, language, size ---------- */
+function at(e) { var p = (e.changedTouches && e.changedTouches[0]) || e, r = $('stage').getBoundingClientRect(), k = 390 / (r.width || 390); return { x: (p.clientX - r.left) * k, y: (p.clientY - r.top) * k }; }
+var hold = null, from = null;
+function grab(e) { var on = S.phase !== 'shelf', f = S.cx != null ? { x: S.cx, y: S.cy } : on ? { x: 318, y: 610 } : { x: 70, y: 650 }, p = at(e); hold = { dx: f.x - p.x, dy: f.y - p.y }; set({ held: true, cx: f.x, cy: f.y }); if (e.type === 'mousedown') e.preventDefault(); }
+function drag(e) { if (!hold) return; var p = at(e); set({ cx: Math.max(24, Math.min(366, p.x + hold.dx)), cy: Math.max(120, Math.min(800, p.y + hold.dy)) }); if (e.cancelable) e.preventDefault(); }
+function drop() { if (!hold) return; hold = null; set({ held: false }); }
+$('hand').addEventListener('touchstart', grab, { passive: true }); $('hand').addEventListener('mousedown', grab);
+addEventListener('touchmove', drag, { passive: false }); addEventListener('mousemove', drag); addEventListener('touchend', drop); addEventListener('mouseup', drop);
+function s0(e) { from = at(e); }
+function s1(e) { if (!from) return; var p = at(e), dx = p.x - from.x, dy = p.y - from.y; from = null; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) swipe(dx < 0 ? 1 : -1); }
+$('box').addEventListener('touchstart', s0, { passive: true }); $('box').addEventListener('touchend', s1); $('box').addEventListener('mousedown', s0); $('box').addEventListener('mouseup', s1);
+$('read').addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-go]'); if (a) { e.preventDefault(); turnTo(a.dataset.go); } });
+$('arrow').onclick = $('plate').onclick = goBack;
+$('rack').onclick = function () { take('scroll', 0, 'scrolls'); };
+$('snd').onclick = function () { setSound(!S.sound); };
+addEventListener('keydown', function (e) { if (S.phase !== 'open') return; if (e.key === 'Escape') goBack(); if (e.key === 'ArrowRight') swipe(1); if (e.key === 'ArrowLeft') swipe(-1); });
+function fit() { var k = Math.min(innerWidth / 390, innerHeight / 844); k = Math.max(0.5, Math.min(k, 1.6)); $('stage').style.transform = 'scale(' + k + ')'; $('fit').style.width = 390 * k + 'px'; $('fit').style.height = 844 * k + 'px'; }
+addEventListener('resize', fit); fit();
+
 function pickLang() {
   var q = /[?&]lang=(en|ru)\b/.exec(location.search), saved = null;
   try { saved = localStorage.getItem('hexbound-lang'); } catch (e) {}
@@ -181,111 +434,28 @@ function pickLang() {
 function setLang(l, remember) {
   LANG = l; T = l === 'ru' ? RU : EN; document.documentElement.lang = l;
   if (remember) { try { localStorage.setItem('hexbound-lang', l); } catch (e) {} }
-  [].forEach.call(document.querySelectorAll('[data-t]'), function (n) { n.textContent = T[n.dataset.t]; });
+  [].forEach.call(document.querySelectorAll('[data-t]'), function (n) { n.textContent = T[n.dataset.t] || EN[n.dataset.t]; });
   [].forEach.call(document.querySelectorAll('.lang button'), function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l); });
   load();
 }
-function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
-function inCat(c) { return BOOK.entries.filter(function (e) { return e.cat === c; }).sort(function (a, b) { return a.level - b.level; }); }
-function para(t) {
-  var p = el('p'), re = /\[\[([^|\]]+)\|([^\]]+)\]\]/g, last = 0, m;
-  while ((m = re.exec(t))) {
-    p.append(t.slice(last, m.index));
-    if (byId[m[1]]) { var a = el('a', '', m[2]); a.href = '#' + m[1]; p.append(a); } else p.append(m[2]);
-    last = re.lastIndex;
-  }
-  p.append(t.slice(last)); return p;
-}
-function mark(catId) { [].forEach.call(tabs.children, function (b) { var on = b.dataset.id === catId; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; }); }
-function section(c) {
-  var all = inCat(c.id), open = all.filter(function (e) { return e.title; });
-  mark(c.id); sec.textContent = '';
-  sec.append(el('h2', '', c.name), el('p', 'state', open.length + T.of + all.length + T.open), el('p', 'intro', c.intro));
-  var ul = el('ul', 'slots');
-  all.forEach(function (e, i) {
-    var li = el('li'); li.style.animationDelay = Math.min(i, 12) * 25 + 'ms';
-    if (e.title) {
-      var a = el('a', 'slot open'), im = el('img'); a.href = '#' + e.id; a.style.textDecoration = 'none';
-      if (e.pic !== false) im.src = '/assets/v3/wiki/e/' + e.id + '.webp'; im.alt = ''; im.loading = 'lazy'; im.width = 420; im.height = 420;
-      if (e.pic !== false) a.append(im); a.append(el('i', '', e.title), el('span', '', e.lead)); li.append(a);
-    } else {
-      var d = el('div', 'slot shut'); d.append(el('b', '', T.sealed), el('i', '', T.level + e.level), el('span', '', T.shut)); li.append(d);
-    }
-    ul.append(li);
-  });
-  sec.append(ul);
-}
-/* A page read aloud. A recording is found by the text it reads, so a rewritten page has none until it is voiced again.
-   `spoken` must match scripts/lore_voice/lore_voice.py in the game's repository. */
-var VOICE = null, AUDIO = null;
-function spoken(e) {
-  return [e.title, e.lead || ''].concat(e.text, e.quote || []).map(function (t) { return t.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, '$1'); }).join('\n');
-}
-function hush() { if (AUDIO) { AUDIO.pause(); AUDIO = null; } }
-function clock(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
-function listen(e, before) {
-  if (!window.crypto || !crypto.subtle) return;
-  var lang = LANG;
-  VOICE = VOICE || fetch('/assets/v3/wiki/voice.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { VOICE = null; return {}; });
-  Promise.all([VOICE, crypto.subtle.digest('SHA-256', new TextEncoder().encode(spoken(e)))]).then(function (r) {
-    var key = [].map.call(new Uint8Array(r[1]).slice(0, 8), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
-    var rec = (r[0][lang] || {})[key]; if (!rec || !before.isConnected) return;
-    var b = el('button', 'listen'), word = el('span', '', T.listen), left = el('small', '', clock(rec.seconds)), au = null; b.type = 'button'; b.append(word, left);
-    b.onclick = function () {
-      if (!au) {
-        hush(); au = AUDIO = new Audio('/assets/v3/wiki/voice/' + rec.file);
-        au.onplay = function () { word.textContent = T.pause; };
-        au.onpause = function () { word.textContent = au && au.ended ? T.listen : T.resume; };
-        au.ontimeupdate = function () { left.textContent = clock(au.ended ? rec.seconds : rec.seconds - au.currentTime); };
-        au.onended = function () { word.textContent = T.listen; left.textContent = clock(rec.seconds); };
-        au.onerror = function () { word.textContent = T.mute; au = null; };
-      }
-      if (au.paused) au.play().catch(function () {}); else au.pause();
-    };
-    before.before(b);
-  });
-}
-function entry(e) {
-  var c = BOOK.cats.filter(function (x) { return x.id === e.cat; })[0], sib = inCat(e.cat).filter(function (x) { return x.title; }), i = sib.indexOf(e);
-  mark(e.cat); sec.textContent = '';
-  var pg = el('article', 'page'), back = el('a', 'back', '← ' + c.name.toUpperCase()), im = el('img'); back.href = '#' + c.id;
-  if (e.pic !== false) im.src = '/assets/v3/wiki/e/' + e.id + '.webp'; im.alt = e.title; im.width = 420; im.height = 420;
-  pg.append(back, el('h2', '', e.title)); if (e.pic !== false) pg.append(im); var lead = el('p', 'lead', e.lead); pg.append(lead);
-  e.text.forEach(function (t) { pg.append(para(t)); });
-  if (e.quote) { var q = el('blockquote', '', '“' + e.quote[0] + '”'); q.append(el('cite', '', e.quote[1].toUpperCase())); pg.append(q); }
-  var nav = el('nav');
-  [sib[i - 1], sib[i + 1]].forEach(function (s, k) { if (!s) { nav.append(el('span')); return; } var a = el('a', '', k ? s.title + ' →' : '← ' + s.title); a.href = '#' + s.id; nav.append(a); });
-  pg.append(nav); sec.append(pg); listen(e, lead);
-  document.title = e.title + T.titleOf;
-}
-function render(scroll) {
-  var id = location.hash.slice(1), e = byId[id], c = BOOK.cats.filter(function (x) { return x.id === id; })[0] || BOOK.cats[0];
-  document.title = T.title; hush();
-  if (e) entry(e); else section(c);
-  if (scroll) sec.scrollIntoView({ block: 'start' });
-  var on = tabs.querySelector('[aria-selected=true]'); if (on && scroll) on.scrollIntoView({ block: 'nearest', inline: 'center' });
-}
 /* Files under /assets are cached for a year, so the book is always checked against the server. */
 function load() {
- var lang = LANG;
- fetch('/assets/v3/wiki/' + (lang === 'ru' ? 'book-ru.json' : 'book.json'), { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (b) {
-  if (lang !== LANG) return;
-  BOOK = b; byId = {}; tabs.textContent = ''; b.entries.forEach(function (e) { if (e.id) byId[e.id] = e; });
-  b.cats.forEach(function (c) {
-    var all = inCat(c.id), n = all.filter(function (e) { return e.title; }).length, t = el('button', 'tab'); t.type = 'button'; t.setAttribute('role', 'tab'); t.dataset.id = c.id;
-    t.append(el('span', '', c.name), el('small', '', n + ' / ' + all.length)); t.onclick = function () { location.hash = c.id; }; tabs.append(t);
-  });
-  render(false);
- }).catch(function () { sec.textContent = ''; sec.append(el('p', 'intro', T.fail)); });
+  var lang = LANG, first = !BOOK;
+  fetch('/assets/v3/wiki/' + (lang === 'ru' ? 'book-ru.json' : 'book.json'), { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (b) {
+    if (lang !== LANG) return;
+    BOOK = b; bind(); drawn = '';
+    if (first) openAt(location.hash.slice(1));
+    paint();
+  }).catch(function () { $('news').textContent = T.fail; });
 }
-addEventListener('hashchange', function () { if (BOOK) render(true); });
+/* A link to a page (#the-harvest) or to a section (#places) opens the book there, without the walk from the shelf. */
+function openAt(id) {
+  var e = byId[id]; if (e && e.title && volOf[id] != null) { S.phase = 'open'; S.kind = 'vol'; S.vol = volOf[id]; S.view = 'entry'; S.entry = id; return; }
+  VOLS.forEach(function (v, i) { if (v.cats.indexOf(id) >= 0) { S.phase = 'open'; S.kind = 'vol'; S.vol = i; S.view = 'toc'; S.entry = null; } });
+}
+addEventListener('hashchange', function () { var id = location.hash.slice(1); if (BOOK && byId[id] && byId[id].title && id !== S.entry) { if (S.phase === 'open') turnTo(id); else if (S.phase === 'shelf') take('vol', volOf[id], 'entry', id); } });
 [].forEach.call(document.querySelectorAll('.lang button'), function (b) { b.onclick = function () { if (b.dataset.lang !== LANG) setLang(b.dataset.lang, true); }; });
 setLang(pickLang(), false);
-tabs.addEventListener('keydown', function (e) {
-  var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
-  var all = [].slice.call(tabs.children), i = all.indexOf(document.activeElement); if (i < 0) return;
-  e.preventDefault(); var t = all[(i + d + all.length) % all.length]; t.focus(); t.click();
-});
 </script>
 
 </body>
