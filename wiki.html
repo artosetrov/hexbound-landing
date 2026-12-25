@@ -85,6 +85,9 @@ h1{margin:0;font:400 clamp(40px,9vw,64px)/1 Pirata,serif;color:var(--cream);text
 .page h2{margin:4px 0 0;font:400 clamp(36px,8vw,52px)/1 Pirata,serif;color:var(--ink)}
 .page .lead{margin:12px 0 0;font:700 19px/1.45 Georgia,serif}
 .page img{display:block;width:min(100%,360px);height:auto;margin:10px auto 4px}
+.page .listen{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:12px;padding:0 16px;border:1px solid #8a6a3c;border-radius:6px;background:rgba(122,59,18,.12);color:var(--rust);font:400 20px/1 Pirata,serif;cursor:pointer}
+.page .listen:hover{background:rgba(122,59,18,.2)}
+.page .listen small{font:500 14px/1 Oswald,sans-serif;font-variant-numeric:tabular-nums;color:#4a3420}
 .page p{margin:14px 0 0;font:400 18px/1.6 Georgia,serif}
 .page p a{color:#7a1c10;font-weight:700;text-underline-offset:3px}
 .page blockquote{margin:20px 0 0;padding:12px 16px;border-left:3px solid var(--rust);background:rgba(122,59,18,.1);font:italic 400 18px/1.5 Georgia,serif}
@@ -161,8 +164,10 @@ var RU = { game: 'Игра', h1: 'Книга', lede: 'Мир Hexbound, запи�
   sideH: 'Читать за своего героя', side1: 'Скоро сюда можно будет войти с игровой учётной записью, и книга откроется на той странице, до которой дошёл ваш герой. Ни строчкой дальше.',
   soon: 'ВХОД СКОРО', side2: 'А пока дорога сюда идёт через игру.', plate: 'Скачать игру',
   of: ' ИЗ ', open: ' ОТКРЫТО', sealed: 'ЗАПЕЧАТАНО', level: 'Уровень ', shut: 'Ваш герой этого ещё не открыл.', fail: 'Книга не открылась. Попробуйте чуть позже.',
+  listen: 'Слушать', pause: 'Пауза', resume: 'Дальше', mute: 'Голос не дошёл. Ещё раз',
   title: 'Книга | Hexbound', titleOf: ' | Книга Hexbound' };
 var EN = { of: ' OF ', open: ' OPEN', sealed: 'SEALED', level: 'Level ', shut: 'Your hero has not opened this.', fail: 'The book would not open. Try again in a moment.',
+  listen: 'Listen', pause: 'Pause', resume: 'Continue', mute: 'The voice did not come through. Try again',
   title: 'The Book | Hexbound', titleOf: ' | The Book of Hexbound' };
 var LANG = 'en', T = EN;
 [].forEach.call(document.querySelectorAll('[data-t]'), function (n) { EN[n.dataset.t] = n.textContent; });
@@ -210,22 +215,52 @@ function section(c) {
   });
   sec.append(ul);
 }
+/* A page read aloud. A recording is found by the text it reads, so a rewritten page has none until it is voiced again.
+   `spoken` must match scripts/lore_voice/lore_voice.py in the game's repository. */
+var VOICE = null, AUDIO = null;
+function spoken(e) {
+  return [e.title, e.lead || ''].concat(e.text, e.quote || []).map(function (t) { return t.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, '$1'); }).join('\n');
+}
+function hush() { if (AUDIO) { AUDIO.pause(); AUDIO = null; } }
+function clock(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+function listen(e, before) {
+  if (!window.crypto || !crypto.subtle) return;
+  var lang = LANG;
+  VOICE = VOICE || fetch('/assets/v3/wiki/voice.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { VOICE = null; return {}; });
+  Promise.all([VOICE, crypto.subtle.digest('SHA-256', new TextEncoder().encode(spoken(e)))]).then(function (r) {
+    var key = [].map.call(new Uint8Array(r[1]).slice(0, 8), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    var rec = (r[0][lang] || {})[key]; if (!rec || !before.isConnected) return;
+    var b = el('button', 'listen'), word = el('span', '', T.listen), left = el('small', '', clock(rec.seconds)), au = null; b.type = 'button'; b.append(word, left);
+    b.onclick = function () {
+      if (!au) {
+        hush(); au = AUDIO = new Audio('/assets/v3/wiki/voice/' + rec.file);
+        au.onplay = function () { word.textContent = T.pause; };
+        au.onpause = function () { word.textContent = au && au.ended ? T.listen : T.resume; };
+        au.ontimeupdate = function () { left.textContent = clock(au.ended ? rec.seconds : rec.seconds - au.currentTime); };
+        au.onended = function () { word.textContent = T.listen; left.textContent = clock(rec.seconds); };
+        au.onerror = function () { word.textContent = T.mute; au = null; };
+      }
+      if (au.paused) au.play().catch(function () {}); else au.pause();
+    };
+    before.before(b);
+  });
+}
 function entry(e) {
   var c = BOOK.cats.filter(function (x) { return x.id === e.cat; })[0], sib = inCat(e.cat).filter(function (x) { return x.title; }), i = sib.indexOf(e);
   mark(e.cat); sec.textContent = '';
   var pg = el('article', 'page'), back = el('a', 'back', '← ' + c.name.toUpperCase()), im = el('img'); back.href = '#' + c.id;
   if (e.pic !== false) im.src = '/assets/v3/wiki/e/' + e.id + '.webp'; im.alt = e.title; im.width = 420; im.height = 420;
-  pg.append(back, el('h2', '', e.title)); if (e.pic !== false) pg.append(im); pg.append(el('p', 'lead', e.lead));
+  pg.append(back, el('h2', '', e.title)); if (e.pic !== false) pg.append(im); var lead = el('p', 'lead', e.lead); pg.append(lead);
   e.text.forEach(function (t) { pg.append(para(t)); });
   if (e.quote) { var q = el('blockquote', '', '“' + e.quote[0] + '”'); q.append(el('cite', '', e.quote[1].toUpperCase())); pg.append(q); }
   var nav = el('nav');
   [sib[i - 1], sib[i + 1]].forEach(function (s, k) { if (!s) { nav.append(el('span')); return; } var a = el('a', '', k ? s.title + ' →' : '← ' + s.title); a.href = '#' + s.id; nav.append(a); });
-  pg.append(nav); sec.append(pg);
+  pg.append(nav); sec.append(pg); listen(e, lead);
   document.title = e.title + T.titleOf;
 }
 function render(scroll) {
   var id = location.hash.slice(1), e = byId[id], c = BOOK.cats.filter(function (x) { return x.id === id; })[0] || BOOK.cats[0];
-  document.title = T.title;
+  document.title = T.title; hush();
   if (e) entry(e); else section(c);
   if (scroll) sec.scrollIntoView({ block: 'start' });
   var on = tabs.querySelector('[aria-selected=true]'); if (on && scroll) on.scrollIntoView({ block: 'nearest', inline: 'center' });
