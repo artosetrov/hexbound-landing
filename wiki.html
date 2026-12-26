@@ -98,6 +98,8 @@ footer{flex:none;padding:14px 16px 22px;font-family:Oswald,sans-serif;font-size:
 footer a{color:#b9a372}
 @media (prefers-reduced-motion: reduce){.flick,.sway,.bob,.gust,.web{animation:none}.spider,.roach,.mouse,.mote{animation:none;display:none}.leafbox p.t{animation:none}}
 .row.on b{color:#7a1f14}
+.row.has{position:relative;padding-left:52px;min-height:58px}.row.has img{position:absolute;left:0;top:9px;width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.thing{display:block;width:150px;height:150px;object-fit:contain;margin:10px auto 6px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}
 .front{display:block;width:210px;margin:26px auto 22px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
 @keyframes mousew{0%,90%{transform:translateX(0)}93%{transform:translateX(-520px)}94%{transform:translateX(-530px)}98%,100%{transform:translateX(-1500px)}}
 .wide .mouse{animation-name:mousew}
@@ -151,12 +153,14 @@ footer a{color:#b9a372}
    The same thirteen sections are bound into seven volumes; the four crafts also stand as volumes of their own. */
 var A = '/assets/v3/wiki/lib/', $ = function (id) { return document.getElementById(id); };
 var RU = { h1: 'Библиотека', crafts: 'Четыре ремесла', scrolls: 'Свитки', plate: 'Скачать игру',
-  book: 'Книга', pagesOpen: ' страниц открыто всем', of: ' из ', pages: ' стр.', volume: 'ТОМ ', ofVII: ' ИЗ VII', wax: 'Под сургучом: ', waxNext: '. Ближайшая откроется в игре на уровне ', follow: 'ПО ЛЕНТЕ',
+  book: 'Книга', pagesOpen: ' страниц открыто всем', of: ' из ', pages: ' стр.', volume: 'ТОМ ', ofVII: ' ИЗ VIII', wax: 'Под сургучом: ', waxNext: '. Ближайшая откроется в игре на уровне ', follow: 'ПО ЛЕНТЕ',
   choose: 'Выберите страницу слева', shelf: 'На полку', contents: 'Оглавление', roll: 'Свернуть', found: 'НАЙДЕНО В ДОРОГЕ', scrollsLead: 'Свитки находят в игре: с хозяев испытаний, у торговцев, в шахте. Каждый дописывает страницу где-то на этих полках.', scrollsNote: 'Здесь они появятся, когда книга научится узнавать вашего героя.',
+  kind: { weapon: 'оружие', chest: 'нагрудник', gloves: 'перчатки', helmet: 'шлем', boots: 'сапоги', belt: 'пояс', relic: 'реликвия', legs: 'поножи', amulet: 'амулет', ring: 'кольцо', accessory: 'щит', necklace: 'ожерелье', consumable: 'расходник' }, rare: { common: 'обычная', uncommon: 'необычная', rare: 'редкая', epic: 'эпическая', legendary: 'легендарная' }, lvl: 'уровень ',
   fail: 'Книга не открылась. Попробуйте чуть позже.', listen: 'Слушать', pause: 'Пауза', resume: 'Дальше', mute: 'Голос не дошёл. Ещё раз', soundOn: 'Включить звук', soundOff: 'Выключить звук',
   title: 'Книга | Hexbound', titleOf: ' | Книга Hexbound' };
-var EN = { book: 'The Book', pagesOpen: ' pages open to everyone', of: ' of ', pages: ' pages', volume: 'VOLUME ', ofVII: ' OF VII', wax: 'Under wax: ', waxNext: '. The next breaks in the game at level ', follow: 'FOLLOW THE RIBBON',
+var EN = { book: 'The Book', pagesOpen: ' pages open to everyone', of: ' of ', pages: ' pages', volume: 'VOLUME ', ofVII: ' OF VIII', wax: 'Under wax: ', waxNext: '. The next breaks in the game at level ', follow: 'FOLLOW THE RIBBON',
   choose: 'Choose a page on the left', shelf: 'Back on the shelf', contents: 'Contents', roll: 'Roll it up', found: 'FOUND ON THE ROAD', scrollsLead: 'Scrolls are found in the game: on the keepers of the trials, at the merchants, in the mine. Each one writes a page somewhere on these shelves.', scrollsNote: 'They will lie here once the book learns to know your hero.',
+  kind: {}, rare: {}, lvl: 'level ',
   fail: 'The book would not open. Try again in a moment.', listen: 'Listen', pause: 'Pause', resume: 'Continue', mute: 'The voice did not come through. Try again', soundOn: 'Sound on', soundOff: 'Sound off',
   title: 'The Book | Hexbound', titleOf: ' | The Book of Hexbound' };
 var VOLS = [
@@ -166,16 +170,20 @@ var VOLS = [
   { num: 'IV', cats: ['residents'], h: 162, asp: .755, en: ['Residents', 'Residents', 'Who lives here, and what they will not say twice.'], ru: ['Жители', 'Жители', 'Кто здесь живёт и чего не скажет дважды.'] },
   { num: 'V', cats: ['trials', 'keepers'], h: 138, asp: .816, en: ['Beasts', 'Trials & Beasts', 'What waits past the gate, and who keeps it.'], ru: ['Твари', 'Испытания и твари', 'Что ждёт за воротами и кто это стережёт.'] },
   { num: 'VI', cats: ['places'], h: 126, asp: .728, en: ['Places', 'Places', 'Where the road goes. Where it stops.'], ru: ['Места', 'Места', 'Куда ведёт дорога. И где она кончается.'] },
-  { num: 'VII', cats: ['relics', 'secrets'], h: 152, asp: .752, en: ['Relics', 'Relics & Secrets', 'Things that should have stayed buried.'], ru: ['Вещи', 'Вещи и тайны', 'То, чему лучше было остаться в земле.'] }
+  { num: 'VII', cats: ['relics', 'secrets'], h: 152, asp: .752, en: ['Relics', 'Relics & Secrets', 'Things that should have stayed buried.'], ru: ['Вещи', 'Вещи и тайны', 'То, чему лучше было остаться в земле.'] },
+  /* The eighth volume is not a section of the Book: it is every thing of the game (assets/v3/wiki/items.json), bound by where it comes from. */
+  { num: 'VIII', cats: [], items: true, h: 144, asp: .754, en: ['Spoils', 'Spoils', 'Every thing in the game, and what it did to the last one who wore it.'], ru: ['Предметы', 'Предметы', 'Каждая вещь игры и что она сделала с прошлым хозяином.'] }
 ];
+var NV = VOLS.length;
+function coverOf(i) { return A + (VOLS[i] && VOLS[i].items ? 'cover-items' : i < NV ? 'cover' + i : 'cover' + (i - 1)) + '.webp'; }
 var CRAFTS = [{ id: 'warrior', h: 128, asp: .726 }, { id: 'rogue', h: 118, asp: .744 }, { id: 'mage', h: 132, asp: .731 }, { id: 'tank', h: 122, asp: .779 }];
-var DYE = ['none', 'hue-rotate(105deg) saturate(.75) brightness(.8)', 'hue-rotate(218deg) saturate(.85) brightness(.82)', 'saturate(0) brightness(.52)', 'hue-rotate(22deg) saturate(.7) brightness(.72)', 'grayscale(1) sepia(.4) brightness(1.75)', 'hue-rotate(282deg) saturate(.8) brightness(.8)'];
-var NARROW = { w: 390, h: 844, box: { l: 16, t: 150, w: 358, h: 590 }, shelf: [49, 342, 44, 1], craft: [52, 530, 41, 40, 1], rack: { x: 224, y: 420, w: 134, h: 60 }, flame: [70, 650, 318, 610], hand: 150, dark: [130, 320, 560],
+var DYE = ['none', 'hue-rotate(105deg) saturate(.75) brightness(.8)', 'hue-rotate(218deg) saturate(.85) brightness(.82)', 'saturate(0) brightness(.52)', 'hue-rotate(22deg) saturate(.7) brightness(.72)', 'grayscale(1) sepia(.4) brightness(1.75)', 'hue-rotate(282deg) saturate(.8) brightness(.8)', 'hue-rotate(30deg) saturate(1.05) brightness(.9)'];
+var NARROW = { w: 390, h: 844, box: { l: 16, t: 150, w: 358, h: 590 }, shelf: [47, 342, 39, 1], craft: [52, 530, 41, 40, 1], rack: { x: 224, y: 420, w: 134, h: 60 }, flame: [70, 650, 318, 610], hand: 150, dark: [130, 320, 560],
   at: { bg: [-43, 0, 476, 844, 'room.jpg'], brand: [10, 4], ttl: [48, 34], lang: [56, 4], snd: [10, 4], news: 100, l1: [58, 152], l2: [58, 378], rack: [226, 382, 132, 150, 126], die1: [296, 716, 50], die2: [338, 748, 42], arrow: [10, 44], plate: [14, 772, 206], spid: [224, 168], web: [286, 372], roach: [40, 533], mouse: [400, 626], motes: [0, 560] } };
 var BROAD = { w: 1280, h: 720, box: { l: 200, t: 130, w: 880, h: 560 }, shelf: [200, 320, 52, 0.9], craft: [200, 500, 50, 48, 1.06], rack: { x: 936, y: 400, w: 140, h: 60 }, flame: [112, 520, 1168, 470], hand: 190, dark: [220, 520, 900],
   at: { bg: [-96, -50, 1472, 828, 'room-wide.jpg'], brand: [16, 12], ttl: [26, 40], lang: [70, 12], snd: [16, 12], news: 76, l1: [200, 148], l2: [200, 327], rack: [932, 327, 146, 174, 140], die1: [1120, 628, 54], die2: [1172, 654, 46], arrow: [16, 66], plate: [10, 646, 180], spid: [620, 176], web: [1030, 350], roach: [190, 502], mouse: [1300, 596], motes: [40, 430] } };
 var G = NARROW, BOX = G.box, WIDE = false;
-var LANG = 'en', T = EN, BOOK = null, byId = {}, volOf = {}, TOMES = [], timers = [], drawn = '';
+var LANG = 'en', T = EN, BOOK = null, ITEMS = null, byId = {}, volOf = {}, TOMES = [], timers = [], drawn = '';
 var S = { phase: 'shelf', kind: 'vol', vol: 0, view: 'toc', entry: null, leaf: 'off', cx: null, cy: null, held: false, sound: false };
 [].forEach.call(document.querySelectorAll('[data-t]'), function (n) { EN[n.dataset.t] = n.textContent; });
 
@@ -183,7 +191,7 @@ function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.cl
 function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
 function calm() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
 function set(p) { for (var k in p) S[k] = p[k]; paint(); }
-function rect(i) { var h; if (i < 7) { h = Math.round(VOLS[i].h * G.shelf[3]); return { x: G.shelf[0] + G.shelf[2] * i, y: G.shelf[1] - h, w: G.shelf[2], h: h }; } h = Math.round(CRAFTS[i - 7].h * G.craft[4]); return { x: G.craft[0] + G.craft[2] * (i - 7), y: G.craft[1] - h, w: G.craft[3], h: h }; }
+function rect(i) { var h; if (i < NV) { h = Math.round(VOLS[i].h * G.shelf[3]); return { x: G.shelf[0] + G.shelf[2] * i, y: G.shelf[1] - h, w: G.shelf[2], h: h }; } h = Math.round(CRAFTS[i - NV].h * G.craft[4]); return { x: G.craft[0] + G.craft[2] * (i - NV), y: G.craft[1] - h, w: G.craft[3], h: h }; }
 function pagesOf(i) { var t = TOMES[i]; return t ? t.groups.reduce(function (a, g) { return a.concat(g.items.map(function (e) { return e.id; })); }, []) : []; }
 function toTop() { $('read').scrollTop = 0; }
 function flameAt(on) { return S.cx != null ? { x: S.cx, y: S.cy } : on ? { x: G.flame[2], y: G.flame[3] } : { x: G.flame[0], y: G.flame[1] }; }
@@ -195,6 +203,19 @@ function bind() {
   var catName = {}; BOOK.cats.forEach(function (c) { catName[c.id] = c.name; });
   VOLS.forEach(function (v, i) {
     var names = v[LANG], total = 0, open = 0;
+    if (v.items) {
+      var things = (ITEMS && ITEMS.items) || [], ru = LANG === 'ru';
+      var byOrigin = ((ITEMS && ITEMS.origins) || []).map(function (o) {
+        var mine = things.filter(function (t) { return t.origin === o.id; }).map(function (t) {
+          var e = { id: 'i-' + t.id, cat: 'items', item: t, place: o[LANG], title: t.name, lead: (ru && t.lineRu) || t.line, text: [ru ? t.taleRu : t.tale], level: 1,
+            links: t.book.concat(t.rel.map(function (r) { return 'i-' + r; })) };
+          byId[e.id] = e; volOf[e.id] = i; return e;
+        });
+        return { name: o[LANG], items: mine, sealed: 0, next: 0 };
+      }).filter(function (g) { return g.items.length; });
+      TOMES.push({ num: v.num, short: names[0], title: names[1], sub: names[2], label: T.volume + v.num + T.ofVII, groups: byOrigin, total: things.length, open: things.length, asp: v.asp, items: true });
+      return;
+    }
     var groups = v.cats.map(function (c) {
       var all = BOOK.entries.filter(function (e) { return e.cat === c; }), items = all.filter(function (e) { return e.title; }), shut = all.filter(function (e) { return !e.title; });
       total += all.length; open += items.length; items.forEach(function (e) { volOf[e.id] = i; });
@@ -206,18 +227,18 @@ function bind() {
     var e = byId[c.id];
     TOMES.push({ num: '', short: e ? e.title : c.id, title: e ? e.title : c.id, sub: e ? e.lead : '', label: T.crafts.toUpperCase(), groups: e ? [{ name: catName.crafts, items: [e], sealed: 0 }] : [], total: e ? 1 : 0, open: e ? 1 : 0, asp: c.asp });
   });
-  var all = 0, op = 0; TOMES.slice(0, 7).forEach(function (t) { all += t.total; op += t.open; });
+  var all = 0, op = 0; TOMES.slice(0, NV).forEach(function (t) { if (!t.items) { all += t.total; op += t.open; } });
   $('l1').textContent = T.book + ' · ' + op + T.of + all; $('news').textContent = op + T.pagesOpen;
   [$('shelf1'), $('shelf2')].forEach(function (n) { n.textContent = ''; });
   TOMES.forEach(function (t, i) {
     var r = rect(i), b = el('button', 'spine pir'), im = el('img'), dark = i === 5; b.type = 'button'; b.dataset.i = i;
     b.setAttribute('aria-label', (t.num ? T.volume.trim() + ' ' + t.num + ', ' : '') + t.title);
     b.style.cssText = 'left:' + r.x + 'px;top:' + r.y + 'px;width:' + r.w + 'px;height:' + r.h + 'px;color:' + (dark ? '#2a170c' : '#f0d28a') + ';text-shadow:' + (dark ? 'none' : '0 1px 2px #000');
-    im.src = A + (i < 7 ? 'spine' + i : 'craft' + (i - 7)) + '.webp'; im.alt = ''; b.append(im);
-    if (i < 7) b.append(el('span', 'n', t.num)); else { var em = el('img', 'em'); em.src = A + 'em-' + CRAFTS[i - 7].id + '.webp'; em.alt = ''; b.append(em); }
-    var tt = el('span', 't', t.short); if (i >= 7) { tt.style.top = '66%'; tt.style.fontSize = '15px'; } b.append(tt);
-    b.onclick = function () { if (i >= 7 && byId[CRAFTS[i - 7].id]) take('vol', i, 'entry', CRAFTS[i - 7].id); else take('vol', i, 'toc'); };
-    (i < 7 ? $('shelf1') : $('shelf2')).append(b);
+    im.src = A + (VOLS[i] && VOLS[i].items ? 'spine-items' : i < NV ? 'spine' + i : 'craft' + (i - NV)) + '.webp'; im.alt = ''; b.append(im);
+    if (i < NV) b.append(el('span', 'n', t.num)); else { var em = el('img', 'em'); em.src = A + 'em-' + CRAFTS[i - NV].id + '.webp'; em.alt = ''; b.append(em); }
+    var tt = el('span', 't', t.short); if (i >= NV) { tt.style.top = '66%'; tt.style.fontSize = '15px'; } b.append(tt);
+    b.onclick = function () { if (i >= NV && byId[CRAFTS[i - NV].id]) take('vol', i, 'entry', CRAFTS[i - NV].id); else take('vol', i, 'toc'); };
+    (i < NV ? $('shelf1') : $('shelf2')).append(b);
   });
 }
 
@@ -254,13 +275,13 @@ function turnBack(id) {
   later(700, function () { next.leaf = 'off'; set(next); toTop(); });
 }
 function swipe(dir) {
-  if (S.phase !== 'open' || S.leaf !== 'off' || S.kind !== 'vol' || S.vol >= 7) return;
+  if (S.phase !== 'open' || S.leaf !== 'off' || S.kind !== 'vol' || S.vol >= NV) return;
   var list;
   if (S.view === 'toc') { list = pagesOf(S.vol); if (dir > 0 && list.length) turnTo(list[0]); return; }
-  var home = S.vol >= 7 ? S.vol : volOf[S.entry]; list = pagesOf(home); var i = list.indexOf(S.entry);
+  var home = S.vol >= NV ? S.vol : volOf[S.entry]; list = pagesOf(home); var i = list.indexOf(S.entry);
   if (dir > 0) { if (i >= 0 && i + 1 < list.length) turnTo(list[i + 1]); } else if (i > 0) turnBack(list[i - 1]); else turnBack();
 }
-function goBack() { if (S.phase !== 'open' || S.leaf !== 'off') return; if (S.view === 'entry' && S.vol < 7 && !WIDE) turnBack(); else putBack(); }
+function goBack() { if (S.phase !== 'open' || S.leaf !== 'off') return; if (S.view === 'entry' && S.vol < NV && !WIDE) turnBack(); else putBack(); }
 function address(id) { try { history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); } catch (e) {} }
 
 /* ---------- drawing ---------- */
@@ -277,7 +298,7 @@ function paint() {
   $('dim').style.opacity = S.phase === 'fly' || lit || S.phase === 'shut' ? 1 : 0;
   $('arrow').style.opacity = $('plate').style.opacity = lit ? 1 : 0; $('arrow').style.pointerEvents = $('plate').style.pointerEvents = lit ? 'auto' : 'none';
   $('brand').style.opacity = on ? 0 : 1; $('brand').style.pointerEvents = on ? 'none' : 'auto';
-  var word = S.view === 'entry' && S.vol < 7 && !WIDE ? T.contents : S.view === 'scrolls' ? T.roll : T.shelf; $('platet').textContent = word; $('arrow').setAttribute('aria-label', word);
+  var word = S.view === 'entry' && S.vol < NV && !WIDE ? T.contents : S.view === 'scrolls' ? T.roll : T.shelf; $('platet').textContent = word; $('arrow').setAttribute('aria-label', word);
   var box = $('box'); box.style.display = on ? '' : 'none';
   if (on) {
     var r = vol ? rect(S.vol) : G.rack;
@@ -290,7 +311,7 @@ function paint() {
     var cv = $('cover'); cv.style.display = vol ? '' : 'none';
     if (vol) {
       var cw = WIDE ? Math.round(576 * t.asp) : 384, ch = Math.round(cw / t.asp); cv.style.width = cw + 'px'; cv.style.height = ch + 'px'; cv.style.top = Math.round((BOX.h - ch) / 2) + 'px'; cv.style.left = (WIDE ? BOX.w / 2 - 8 : -13) + 'px';
-      var src = A + 'cover' + S.vol + '.webp'; if ($('coverimg').getAttribute('src') !== src) $('coverimg').src = src;
+      var src = coverOf(S.vol); if ($('coverimg').getAttribute('src') !== src) $('coverimg').src = src;
       st = { open: ['rotateY(-104deg)', 0, 'transform .8s ease-in,opacity .25s .55s'], shut: ['rotateY(0)', 1, 'transform .6s ease-out,opacity .1s'] }[S.phase] || ['none', 1, 'none'];
       cv.style.transition = st[2]; cv.style.transform = st[0]; cv.style.opacity = st[1];
       var cap = $('cap'); cap.textContent = ''; if (t.num) { var n = el('span', '', t.num); n.style.fontSize = '22px'; cap.append(n); } var tt = el('span', '', t.title); tt.style.fontSize = '32px'; cap.append(tt);
@@ -317,7 +338,8 @@ function contents(box, t) {
   if (t.total > 1) { var pr = el('div', 'prog osw'), bed = el('div', 'bed'), fill = el('i'); fill.style.width = Math.round(100 * t.open / t.total) + '%'; bed.append(fill); pr.append(bed, el('span', '', t.open + T.of + t.total + T.pages)); box.append(pr); }
   t.groups.forEach(function (g) {
     box.append(el('h3', 'osw', g.name));
-    g.items.forEach(function (e) { var b = el('button', 'row' + (e.id === S.entry && S.view === 'entry' ? ' on' : '')); b.type = 'button'; b.append(el('b', '', e.title), el('span', '', e.lead)); b.onclick = function () { if (e.id !== S.entry || S.view !== 'entry') turnTo(e.id); }; box.append(b); });
+    g.items.forEach(function (e) { var b = el('button', 'row' + (e.id === S.entry && S.view === 'entry' ? ' on' : '')); b.type = 'button'; if (e.item) { var th = el('img'); th.src = '/assets/v3/wiki/items/' + e.item.id + '.webp'; th.alt = ''; th.loading = 'lazy'; b.className += ' has'; b.append(th); }
+      b.append(el('b', '', e.title), el('span', '', e.lead)); b.onclick = function () { if (e.id !== S.entry || S.view !== 'entry') turnTo(e.id); }; box.append(b); });
     if (g.sealed) { var w = el('div', 'wax'), im = el('img'); im.src = A + 'seal.webp'; im.alt = ''; w.append(im, el('span', '', T.wax + g.sealed + T.waxNext + g.next + '.')); box.append(w); }
   });
 }
@@ -325,16 +347,22 @@ function read(t) {
   var box = $('read'), left = $('toc'), keep = left.scrollTop; box.textContent = ''; left.textContent = ''; hush(); document.title = T.title;
   if (WIDE && S.view === 'scrolls') { left.append(el('div', 'osw cap', T.found), el('h2', '', T.scrolls), el('p', 'sub', T.scrollsLead), el('p', 't', T.scrollsNote)); var sc = el('img', 'front'); sc.src = A + 'scroll.webp'; sc.alt = ''; sc.style.marginTop = '120px'; box.append(sc); return; }
   if (WIDE && S.kind === 'vol') { contents(left, t); left.scrollTop = keep;
-    if (S.view === 'toc') { var fr = el('img', 'front'); fr.src = A + 'cover' + S.vol + '.webp'; fr.alt = ''; var hint = el('div', 'osw cap', T.choose); hint.style.textAlign = 'center'; box.append(fr, hint); address(''); return; } }
+    if (S.view === 'toc') { var fr = el('img', 'front'); fr.src = coverOf(S.vol); fr.alt = ''; var hint = el('div', 'osw cap', T.choose); hint.style.textAlign = 'center'; box.append(fr, hint); address(''); return; } }
   if (S.view === 'scrolls') { box.append(el('div', 'osw cap', T.found), el('h2', '', T.scrolls), el('p', 'sub', T.scrollsLead)); var p = el('p', 't', T.scrollsNote); box.append(p); return; }
   if (S.view === 'toc') { contents(box, t); address(''); return; }
   var e = byId[S.entry]; if (!e) return;
-  var c = BOOK.cats.filter(function (x) { return x.id === e.cat; })[0], home = S.vol >= 7 ? S.vol : volOf[e.id], list = pagesOf(home), lead = el('p', 'lead', e.lead);
-  box.append(el('div', 'osw cap', c ? c.name : ''), el('h2', '', e.title), lead);
+  var c = BOOK.cats.filter(function (x) { return x.id === e.cat; })[0], home = S.vol >= NV ? S.vol : volOf[e.id], list = pagesOf(home), lead = el('p', 'lead', e.lead);
+  box.append(el('div', 'osw cap', e.item ? e.place : c ? c.name : ''), el('h2', '', e.title));
+  if (e.item) {
+    var face = el('img', 'thing'); face.src = '/assets/v3/wiki/items/' + e.item.id + '.webp'; face.alt = '';
+    box.append(face, el('div', 'osw cap', [T.rare[e.item.rarity] || e.item.rarity, T.kind[e.item.type] || e.item.type, T.lvl + e.item.level].join(' · ')));
+  }
+  box.append(lead);
   e.text.forEach(function (x, i) { var p = para(x); p.style.animationDelay = (0.35 + i * 0.3).toFixed(2) + 's'; box.append(p); });
   if (e.quote) { var q = el('blockquote', '', '“' + e.quote[0] + '”'); q.append(el('cite', '', e.quote[1].toUpperCase())); box.append(q); }
   var no = el('div', 'osw cap', (list.indexOf(e.id) + 1) + ' / ' + list.length); no.style.cssText = 'margin:18px 0 0;text-align:center'; box.append(no);
-  var seen = {}, ids = []; e.text.join(' ').replace(/\[\[([^|\]]+)\|/g, function (_, id) { if (!seen[id] && id !== e.id && byId[id] && byId[id].title && ids.length < 4) { seen[id] = 1; ids.push(id); } return ''; });
+  var seen = {}, ids = []; (e.links || []).forEach(function (id) { if (!seen[id] && byId[id] && byId[id].title && ids.length < 6) { seen[id] = 1; ids.push(id); } });
+  e.text.join(' ').replace(/\[\[([^|\]]+)\|/g, function (_, id) { if (!seen[id] && id !== e.id && byId[id] && byId[id].title && ids.length < 4) { seen[id] = 1; ids.push(id); } return ''; });
   if (ids.length) {
     var h = el('div', 'osw', T.follow); h.style.cssText = 'margin:14px 0 0;color:#7a1f14'; var ul = el('div'); ul.style.cssText = 'display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:6px 0 8px -14px';
     ids.forEach(function (id, i) {
@@ -344,7 +372,7 @@ function read(t) {
     });
     box.append(h, ul);
   }
-  listen(e, lead); document.title = e.title + T.titleOf; address(e.id);
+  if (!e.item) listen(e, lead); document.title = e.title + T.titleOf; address(e.id);
 }
 
 /* ---------- a page read aloud: a recording is found by the text it reads (see scripts/lore_voice/lore_voice.py in the game's repository) ---------- */
@@ -474,9 +502,11 @@ function setLang(l, remember) {
 /* Files under /assets are cached for a year, so the book is always checked against the server. */
 function load() {
   var lang = LANG, first = !BOOK;
-  fetch('/assets/v3/wiki/' + (lang === 'ru' ? 'book-ru.json' : 'book.json'), { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (b) {
+  var things = ITEMS ? Promise.resolve(ITEMS) : fetch('/assets/v3/wiki/items.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return { origins: [], items: [] }; });
+  Promise.all([fetch('/assets/v3/wiki/' + (lang === 'ru' ? 'book-ru.json' : 'book.json'), { cache: 'no-cache' }).then(function (r) { return r.json(); }), things]).then(function (got) {
+    var b = got[0];
     if (lang !== LANG) return;
-    BOOK = b; bind(); drawn = '';
+    BOOK = b; ITEMS = got[1]; bind(); drawn = '';
     if (first) openAt(location.hash.slice(1));
     paint();
   }).catch(function () { $('news').textContent = T.fail; });
