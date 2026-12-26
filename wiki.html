@@ -661,7 +661,7 @@ function load() {
 /* A link to a page (#the-harvest) or to a section (#places) opens the book there, without the walk from the shelf. */
 function openAt(id) {
   var e = byId[id]; if (e && e.title && volOf[id] != null) { S.phase = 'open'; S.kind = 'vol'; S.vol = volOf[id]; S.view = 'entry'; S.entry = id; return; }
-  VOLS.forEach(function (v, i) { if (v.cats.indexOf(id) >= 0) { S.phase = 'open'; S.kind = 'vol'; S.vol = i; S.view = 'toc'; S.entry = null; } });
+  VOLS.forEach(function (v, i) { if (v.cats.indexOf(id) >= 0 || (v.items && id === 'spoils')) { S.phase = 'open'; S.kind = 'vol'; S.vol = i; S.view = 'toc'; S.entry = null; } });
 }
 addEventListener('hashchange', function () { var id = location.hash.slice(1); if (BOOK && byId[id] && byId[id].title && id !== S.entry) { if (S.phase === 'open') turnTo(id); else if (S.phase === 'shelf') take('vol', volOf[id], 'entry', id); } });
 [].forEach.call(document.querySelectorAll('.lang button'), function (b) { b.onclick = function () { if (b.dataset.lang !== LANG) setLang(b.dataset.lang, true); }; });
