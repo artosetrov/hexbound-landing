@@ -285,6 +285,27 @@ section{position:relative}
 .door h3{font:400 clamp(25px,2vw,38px)/1 Pirata,serif;margin:18px 7px 6px}
 .door p{margin:0 7px;color:#d6c8ad;line-height:1.3}
 
+/* ── book ── */
+.book{--x:50%;--y:62%;overflow:hidden;isolation:isolate;background:#0f0b12;padding:clamp(64px,7vw,110px) 0 clamp(56px,5vw,84px)}
+.book .bg{object-position:50% 100%;transition:none}
+.book::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(var(--ink),rgba(23,19,32,.55) 26%,rgba(15,11,18,.1) 60%,rgba(15,11,18,.2) 88%,var(--ink))}
+.book header{position:relative;z-index:3;display:grid;grid-template-columns:1.05fr 1fr;gap:24px clamp(24px,5vw,90px);align-items:end;padding:0 var(--pad);max-width:calc(1500px + 2*var(--pad));margin:0 auto clamp(40px,5vw,84px)}
+.book header>div{display:grid;gap:24px;justify-items:start}
+.book .lede{text-shadow:0 1px 0 #120d18,0 0 10px #120d18}
+.tomes{list-style:none;display:grid;grid-template-columns:repeat(8,1fr);align-items:end;gap:clamp(6px,.9vw,16px);padding:0 var(--pad);max-width:calc(1500px + 2*var(--pad));margin:auto}
+.tomes a{display:block;text-decoration:none}
+.tomes img{width:100%;filter:drop-shadow(0 14px 10px rgba(5,3,8,.75));transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s}
+.tomes li:nth-child(3n+1) img{rotate:-1.4deg}.tomes li:nth-child(3n) img{rotate:1.2deg}
+.tomes b{display:block;margin-top:14px;text-align:center;font:400 clamp(22px,1.75vw,32px)/1 Pirata,serif;text-shadow:0 2px 0 #120d18,0 0 10px #120d18}
+.tomes i{display:block;margin-bottom:5px;font:400 14px/1 Oswald,sans-serif;letter-spacing:.14em;color:var(--gold)}
+.tomes a:hover img,.tomes a:focus-visible img{transform:translateY(-14px) scale(1.06);filter:drop-shadow(0 26px 16px rgba(5,3,8,.8)) brightness(1.12)}
+.tomes a:hover b{color:var(--gold)}
+.book .fine{position:relative;z-index:3;text-align:center;margin:clamp(26px,3vw,44px) auto 0;padding:0 var(--pad);text-shadow:0 1px 0 #120d18,0 0 8px #120d18}
+.wick{position:absolute;right:max(1.5vw,calc(50vw - 860px));bottom:2.5%;width:clamp(84px,8vw,128px);z-index:2;pointer-events:none}
+.gloom{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle max(46vw,420px) at var(--x) var(--y),rgba(255,150,50,.15),rgba(15,9,14,.04) 50%,rgba(12,8,14,.34));animation:gutter 5s steps(1) infinite}
+@keyframes gutter{0%,100%{opacity:1}41%{opacity:.93}44%{opacity:1}47%{opacity:.88}50%{opacity:1}83%{opacity:.95}86%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.gloom{animation:none}}
+
 /* ── gate ── */
 .gate{min-height:min(96svh,1000px);overflow:hidden;isolation:isolate;display:grid;align-items:center;padding:clamp(80px,9vw,140px) var(--pad)}
 .gate::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(23,19,32,.95),rgba(23,19,32,.74) 34%,transparent 62%),linear-gradient(var(--ink),transparent 20%,transparent 80%,var(--ink))}
@@ -301,7 +322,10 @@ footer a{padding:9px 0}footer a:hover{color:var(--gold)}
 }}
 
 @media(max-width:899px){
-  .top nav{display:none}.top .get{margin-left:auto}
+  .top nav{display:flex;gap:0}.top nav a:not(.bk){display:none}.top .get{margin-left:0}.top{gap:18px}
+  .book header{grid-template-columns:1fr;align-items:start}
+  .tomes{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);padding-top:18px;padding-bottom:8px;scrollbar-width:none}.tomes::-webkit-scrollbar{display:none}
+  .tomes li{flex:0 0 min(54vw,230px);scroll-snap-align:start}.tomes b{font-size:27px}.wick{display:none}
   .screens header{grid-template-columns:auto 1fr;gap:16px}.screens header .ico{width:84px}.screens .inked{font-size:clamp(36px,9.6vw,64px)}.flip{display:none}
   .screens header>div:nth-child(2){display:contents}.screens header .lede{grid-column:1/-1;margin:0}
   .reel{scroll-snap-type:x mandatory;gap:14px}.reel li{flex-basis:min(70vw,300px)}
@@ -333,6 +357,7 @@ footer a{padding:9px 0}footer a:hover{color:var(--gold)}
   .gate::before{background:linear-gradient(var(--ink),transparent 18%,transparent 26%,rgba(23,19,32,.93) 56%,var(--ink))}
   footer p{margin-left:0;width:100%}
 }
+@media(max-width:480px){.top .mark{display:none}}
 @media(min-width:520px) and (max-width:899px){.cap .txt{width:560px;flex:0 0 560px}.cap{max-width:640px;margin:auto}}
 @media(max-width:700px){
   #still{top:0;height:100%;width:max(100%,61.6vh);left:calc(50% - max(100%,61.6vh)/2)}
@@ -356,7 +381,7 @@ footer a{padding:9px 0}footer a:hover{color:var(--gold)}
 <div class="top" id="top">
   <a class="home" href="#hero" aria-label="Hexbound, back to top"><img class="ico" src="/assets/v3/icon-96.webp" width="96" height="96" alt=""><img class="mark" src="/assets/v2/wordmark-420.webp" width="400" height="131" alt=""></a>
   <nav aria-label="Sections">
-    <a href="#screens">Screens</a><a href="#duel">Duel</a><a href="#heroes">Heroes</a><a href="#descent">The Descent</a><a href="#bosses">Bosses</a><a href="#town">Town</a>
+    <a href="#screens">Screens</a><a href="#duel">Duel</a><a href="#heroes">Heroes</a><a href="#descent">The Descent</a><a href="#bosses">Bosses</a><a href="#town">Town</a><a class="bk" href="#book">The Book</a>
   </nav>
   <a class="get" href="https://apps.apple.com/app/id6760667613">Get the game</a>
 </div>
@@ -480,6 +505,28 @@ if(c&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connec
   </div>
 </section>
 
+<section class="book" id="book">
+  <picture><source media="(max-width:700px)" srcset="/assets/v3/wiki/lib/room.jpg"><img class="bg" src="/assets/v3/wiki/lib/room-wide.jpg" width="1344" height="756" alt="" loading="lazy"></picture>
+  <header>
+    <h2 class="inked">The wells glow blue. The Book says why.</h2>
+    <div><p class="lede">Forty years ago five of the best tore the hand off something that never forgets. It bled into the city's water, and the city drank. Now everyone fights, because one day without a fight wakes the dragon.</p>
+    <a class="get big" href="/wiki">Open the Book</a></div>
+  </header>
+  <ol class="tomes" aria-label="Volumes of the Book">
+    <li><a href="/wiki#foundation"><img src="/assets/v3/wiki/lib/cover0-360.webp" srcset="/assets/v3/wiki/lib/cover0-360.webp 360w, /assets/v3/wiki/lib/cover0.webp 640w" sizes="(max-width:899px) 56vw, 12vw" width="640" height="826" alt="A cover of stretched skin with a face under it and a bone hand over the mouth" loading="lazy"><b><i>I</i>Foundation</b></a></li>
+    <li><a href="/wiki#faith"><img src="/assets/v3/wiki/lib/cover1-360.webp" srcset="/assets/v3/wiki/lib/cover1-360.webp 360w, /assets/v3/wiki/lib/cover1.webp 640w" sizes="(max-width:899px) 56vw, 12vw" width="640" height="894" alt="A cover drowned in candle wax, a cracked bell and rows of teeth" loading="lazy"><b><i>II</i>Faiths</b></a></li>
+    <li><a href="/wiki#city"><img src="/assets/v3/wiki/lib/cover2-360.webp" srcset="/assets/v3/wiki/lib/cover2-360.webp 360w, /assets/v3/wiki/lib/cover2.webp 640w" sizes="(max-width:899px) 56vw, 12vw" width="640" height="895" alt="A stone cover in chains with a barred well, blue at the bottom" loading="lazy"><b><i>III</i>The City</b></a></li>
+    <li><a href="/wiki#residents"><img src="/assets/v3/wiki/lib/cover3-360.webp" srcset="/assets/v3/wiki/lib/cover3-360.webp 360w, /assets/v3/wiki/lib/cover3.webp 640w" sizes="(max-width:899px) 56vw, 12vw" width="640" height="848" alt="Four faces sewn together: a man, a goblin, an orc and a skull" loading="lazy"><b><i>IV</i>Residents</b></a></li>
+    <li><a href="/wiki#trials"><img src="/assets/v3/wiki/lib/cover4-360.webp" srcset="/assets/v3/wiki/lib/cover4-360.webp 360w, /assets/v3/wiki/lib/cover4.webp 640w" sizes="(max-width:899px) 56vw, 12vw" width="640" height="784" alt="A scaled cover with a yellow eye and jaws for clasps" loading="lazy"><b><i>V</i>Beasts</b></a></li>
+    <li><a href="/wiki#places"><img src="/assets/v3/wiki/lib/cover5-360.webp" srcset="/assets/v3/wiki/lib/cover5-360.webp 360w, /assets/v3/wiki/lib/cover5.webp 640w" sizes="(max-width:899px) 56vw, 12vw" width="640" height="879" alt="A cover of bark and stone, roots growing over it" loading="lazy"><b><i>VI</i>Places</b></a></li>
+    <li><a href="/wiki#relics"><img src="/assets/v3/wiki/lib/cover6-360.webp" srcset="/assets/v3/wiki/lib/cover6-360.webp 360w, /assets/v3/wiki/lib/cover6.webp 640w" sizes="(max-width:899px) 56vw, 12vw" width="640" height="851" alt="A chained cover with a padlock and something blue behind bars" loading="lazy"><b><i>VII</i>Relics</b></a></li>
+    <li><a href="/wiki#spoils"><img src="/assets/v3/wiki/lib/cover-items-360.webp" srcset="/assets/v3/wiki/lib/cover-items-360.webp 360w, /assets/v3/wiki/lib/cover-items.webp 640w" sizes="(max-width:899px) 56vw, 12vw" width="640" height="849" alt="A leather cover hung with a dagger, rings, buckles and name tags" loading="lazy"><b><i>VIII</i>Spoils</b></a></li>
+  </ol>
+  <p class="fine">Free to read, or to have read to you. Some pages are under wax: those break in the game.</p>
+  <img class="wick" src="/assets/v3/wiki/lib/candlestick.webp" width="420" height="460" alt="" loading="lazy">
+  <div class="gloom" aria-hidden="true"></div>
+</section>
+
 <section class="gate">
   <img class="bg" src="/assets/v2/gate-2064.webp" srcset="/assets/v2/gate-1100.webp 1100w, /assets/v2/gate-2064.webp 2064w" sizes="max(100vw, 179vh)" alt="A caped fighter walks toward a burning arena gate" loading="lazy">
   <div>
@@ -592,6 +639,9 @@ $('#heroes').addEventListener('change',()=>{
   swap($('#fig'),`${V}hero-${o}-${c}-700.webp`,null,n);
   if(o!==lastO){lastO=o;swap($('#hbg'),...road(O[o][1]))}
 });
+
+/* the book: the candle light follows the pointer */
+{const k=$('#book');k.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=k.getBoundingClientRect();k.style.setProperty('--x',e.clientX-r.left+'px');k.style.setProperty('--y',e.clientY-r.top+'px')},{passive:true})}
 
 /* bosses */
 const B=[['training-camp','arena-warden','Bragg Bonebreaker','Training Camp','The final test. Only the worthy may pass.'],['desecrated-catacombs','lich-king','Lich King Verath','Desecrated Catacombs','Death incarnate. The catacombs are his domain.'],['fungal-grotto','the-overgrowth','Mycora, the Overgrowth','Fungal Grotto','The grotto itself fights back.'],['scorched-mines','pyrax-the-molten-king','Magroth the Molten King','Scorched Mines','The mines bow to him. So does the lava.'],['frozen-abyss','glacius-the-eternal','Iskarn the Eternal','Frozen Abyss','Winter incarnate. The abyss itself.'],['volcanic-forge','pyrox','Pyrox the Eternal','Volcanic Forge','Born when the world was fire. Will burn until it ends.'],['realm-of-light','the-heart-of-the-ray','Lumenar, the Heart of the Ray','Realm of Light','An artifact given life. Burning judgment.'],['shadow-realm','the-whispering-dark','Nyxul, the Whispering Dark','Shadow Realm','Not a creature. A place. That hates.'],['clockwork-citadel','the-grand-engine','Gyrrax, the Grand Engine','Clockwork Citadel',"The citadel's heart. Infinite gears. One mind."],['infernal-throne','archfiend-malachar','Archfiend Malachar','Infernal Throne','He sits on the throne. He waits. He wins.']];
