@@ -460,10 +460,10 @@ if(c&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connec
   <img class="bg" id="rbg" src="/assets/v2/road-frozen-abyss-2000.webp" srcset="/assets/v2/road-frozen-abyss-1100.webp 1100w, /assets/v2/road-frozen-abyss-2000.webp 2000w" sizes="max(100vw, 236vh)" alt="" loading="lazy">
   <header><h2 class="inked">Something waits at the end of every road</h2><p class="lede">Every boss shows its next attack. Read it, then answer it.</p></header>
   <div class="shade"></div>
-  <img class="beast" id="beast" src="/assets/v2/boss-glacius-the-eternal-820.webp" width="820" height="820" alt="Glacius the Eternal" loading="lazy">
+  <img class="beast" id="beast" src="/assets/v2/boss-glacius-the-eternal-820.webp" width="820" height="820" alt="Iskarn the Eternal" loading="lazy">
   <div class="cap">
     <button class="arrow" id="prev" aria-label="Previous boss"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
-    <div class="txt" aria-live="polite"><h3 class="plate" id="bname">Glacius the Eternal</h3><p id="bline"><b>Frozen Abyss.</b> Winter incarnate. The abyss itself.</p></div>
+    <div class="txt" aria-live="polite"><h3 class="plate" id="bname">Iskarn the Eternal</h3><p id="bline"><b>Frozen Abyss.</b> Winter incarnate. The abyss itself.</p></div>
     <button class="arrow" id="next" aria-label="Next boss"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
   </div>
   <svg class="tear" viewBox="0 0 1600 64" preserveAspectRatio="none" aria-hidden="true" data-tear></svg>
@@ -594,7 +594,7 @@ $('#heroes').addEventListener('change',()=>{
 });
 
 /* bosses */
-const B=[['training-camp','arena-warden','Arena Warden','Training Camp','The final test. Only the worthy may pass.'],['desecrated-catacombs','lich-king','Lich King Verath','Desecrated Catacombs','Death incarnate. The catacombs are his domain.'],['fungal-grotto','the-overgrowth','The Overgrowth','Fungal Grotto','The grotto itself fights back.'],['scorched-mines','pyrax-the-molten-king','Pyrax the Molten King','Scorched Mines','The mines bow to him. So does the lava.'],['frozen-abyss','glacius-the-eternal','Glacius the Eternal','Frozen Abyss','Winter incarnate. The abyss itself.'],['volcanic-forge','pyrox','Pyrox the Eternal','Volcanic Forge','Born when the world was fire. Will burn until it ends.'],['realm-of-light','the-heart-of-the-ray','The Heart of the Ray','Realm of Light','An artifact given life. Burning judgment.'],['shadow-realm','the-whispering-dark','The Whispering Dark','Shadow Realm','Not a creature. A place. That hates.'],['clockwork-citadel','the-grand-engine','The Grand Engine','Clockwork Citadel',"The citadel's heart. Infinite gears. One mind."],['infernal-throne','archfiend-malachar','Archfiend Malachar','Infernal Throne','He sits on the throne. He waits. He wins.']];
+const B=[['training-camp','arena-warden','Bragg Bonebreaker','Training Camp','The final test. Only the worthy may pass.'],['desecrated-catacombs','lich-king','Lich King Verath','Desecrated Catacombs','Death incarnate. The catacombs are his domain.'],['fungal-grotto','the-overgrowth','Mycora, the Overgrowth','Fungal Grotto','The grotto itself fights back.'],['scorched-mines','pyrax-the-molten-king','Magroth the Molten King','Scorched Mines','The mines bow to him. So does the lava.'],['frozen-abyss','glacius-the-eternal','Iskarn the Eternal','Frozen Abyss','Winter incarnate. The abyss itself.'],['volcanic-forge','pyrox','Pyrox the Eternal','Volcanic Forge','Born when the world was fire. Will burn until it ends.'],['realm-of-light','the-heart-of-the-ray','Lumenar, the Heart of the Ray','Realm of Light','An artifact given life. Burning judgment.'],['shadow-realm','the-whispering-dark','Nyxul, the Whispering Dark','Shadow Realm','Not a creature. A place. That hates.'],['clockwork-citadel','the-grand-engine','Gyrrax, the Grand Engine','Clockwork Citadel',"The citadel's heart. Infinite gears. One mind."],['infernal-throne','archfiend-malachar','Archfiend Malachar','Infernal Throne','He sits on the throne. He waits. He wins.']];
 let b=4;
 const go=d=>{b=(b+d+B.length)%B.length;const[r,f,n,w,t]=B[b];$('#bname').textContent=n;$('#bline').innerHTML=`<b>${w}.</b> ${t}`;
   swap($('#beast'),`${V}boss-${f}-820.webp`,null,n);swap($('#rbg'),...road(r));
