@@ -50,6 +50,7 @@ a{color:#e9c46a}
 .spine .t{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;font-size:17px;letter-spacing:.03em}
 .spine .em{position:absolute;left:5px;top:8px;width:30px;height:30px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.7))}
 .paper{position:absolute;left:0;top:0;width:100%;height:100%;background:url(/assets/v3/wiki/lib/page.webp) center/100% 100% no-repeat}
+.paper.s1{background-image:url(/assets/v3/wiki/lib/page1.webp)}.paper.s2{background-image:url(/assets/v3/wiki/lib/page2.webp)}.paper.s3{background-image:url(/assets/v3/wiki/lib/page3.webp)}
 .leafbox{position:absolute;left:36px;right:34px;top:40px;bottom:46px;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;user-select:text;-webkit-user-select:text}
 .leafbox::-webkit-scrollbar{display:none}
 .leafbox>*{flex:none;max-width:100%;min-width:0;overflow-wrap:anywhere}
@@ -142,7 +143,7 @@ footer a{color:#b9a372}
 </div>
 <div id="dark" aria-hidden="true" style="left:-1600px;top:-1300px;width:3200px;height:2600px;pointer-events:none"><div id="darkin" class="sway" style="position:absolute;left:0;top:0;right:0;bottom:0"></div></div>
 <div id="glow" aria-hidden="true" style="left:-170px;top:-170px;width:340px;height:340px;pointer-events:none"><div class="gust" style="position:absolute;left:0;top:0;right:0;bottom:0"><div class="flick" style="position:absolute;left:0;top:0;right:0;bottom:0;background:radial-gradient(circle,rgba(255,190,100,.6) 0,rgba(255,150,60,.2) 40%,rgba(0,0,0,0) 68%);mix-blend-mode:screen"></div></div></div>
-<div id="hand" role="img" aria-label="Your hand with the candle. Drag it to move the light." style="left:-93px;top:-43px;width:150px;height:273px;touch-action:none;cursor:grab"><img class="bob" src="/assets/v3/wiki/lib/hand.webp" alt="" draggable="false" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.7))"></div>
+<div id="hand" role="img" aria-label="The candle. Drag it to move the light." style="left:-60px;top:-30px;width:128px;height:140px;touch-action:none;cursor:grab"><img src="/assets/v3/wiki/lib/candlestick.webp" alt="" draggable="false" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.7))"></div>
 </main>
 </div>
 <footer><a href="/" data-t="plate">Get the game</a> · <a href="/story">How it was made</a> · <a href="/support">Support</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a><br>© 2026 Osetrov Design LLC</footer>
@@ -178,9 +179,9 @@ var NV = VOLS.length;
 function coverOf(i) { return A + (VOLS[i] && VOLS[i].items ? 'cover-items' : i < NV ? 'cover' + i : 'cover' + (i - 1)) + '.webp'; }
 var CRAFTS = [{ id: 'warrior', h: 128, asp: .726 }, { id: 'rogue', h: 118, asp: .744 }, { id: 'mage', h: 132, asp: .731 }, { id: 'tank', h: 122, asp: .779 }];
 var DYE = ['none', 'hue-rotate(105deg) saturate(.75) brightness(.8)', 'hue-rotate(218deg) saturate(.85) brightness(.82)', 'saturate(0) brightness(.52)', 'hue-rotate(22deg) saturate(.7) brightness(.72)', 'grayscale(1) sepia(.4) brightness(1.75)', 'hue-rotate(282deg) saturate(.8) brightness(.8)', 'hue-rotate(30deg) saturate(1.05) brightness(.9)'];
-var NARROW = { w: 390, h: 844, box: { l: 16, t: 150, w: 358, h: 590 }, shelf: [47, 342, 39, 1], craft: [52, 530, 41, 40, 1], rack: { x: 224, y: 420, w: 134, h: 60 }, flame: [70, 650, 318, 610], hand: 150, dark: [130, 320, 560],
+var NARROW = { w: 390, h: 844, box: { l: 16, t: 150, w: 358, h: 590 }, shelf: [47, 342, 39, 1], craft: [52, 530, 41, 40, 1], rack: { x: 224, y: 420, w: 134, h: 60 }, flame: [78, 664, 318, 692], hand: 128, dark: [130, 320, 560],
   at: { bg: [-43, 0, 476, 844, 'room.jpg'], brand: [10, 4], ttl: [48, 34], lang: [56, 4], snd: [10, 4], news: 100, l1: [58, 152], l2: [58, 378], rack: [226, 382, 132, 150, 126], die1: [296, 716, 50], die2: [338, 748, 42], arrow: [10, 44], plate: [14, 772, 206], spid: [224, 168], web: [286, 372], roach: [40, 533], mouse: [400, 626], motes: [0, 560] } };
-var BROAD = { w: 1280, h: 720, box: { l: 200, t: 130, w: 880, h: 560 }, shelf: [200, 320, 52, 0.9], craft: [200, 500, 50, 48, 1.06], rack: { x: 936, y: 400, w: 140, h: 60 }, flame: [112, 520, 1168, 470], hand: 190, dark: [220, 520, 900],
+var BROAD = { w: 1280, h: 720, box: { l: 200, t: 130, w: 880, h: 560 }, shelf: [200, 320, 52, 0.9], craft: [200, 500, 50, 48, 1.06], rack: { x: 936, y: 400, w: 140, h: 60 }, flame: [150, 540, 1180, 540], hand: 160, dark: [220, 520, 900],
   at: { bg: [-96, -50, 1472, 828, 'room-wide.jpg'], brand: [16, 12], ttl: [26, 40], lang: [70, 12], snd: [16, 12], news: 76, l1: [200, 148], l2: [200, 327], rack: [932, 327, 146, 174, 140], die1: [1120, 628, 54], die2: [1172, 654, 46], arrow: [16, 66], plate: [10, 646, 180], spid: [620, 176], web: [1030, 350], roach: [190, 502], mouse: [1300, 596], motes: [40, 430] } };
 var G = NARROW, BOX = G.box, WIDE = false;
 var LANG = 'en', T = EN, BOOK = null, ITEMS = null, byId = {}, volOf = {}, TOMES = [], timers = [], drawn = '';
@@ -290,6 +291,9 @@ function paint() {
   var flame = flameAt(on);
   var move = 'translate(' + flame.x.toFixed(1) + 'px,' + flame.y.toFixed(1) + 'px)', tr = S.held ? 'none' : 'transform .75s cubic-bezier(.3,.7,.2,1)';
   ['dark', 'glow', 'hand'].forEach(function (id) { $(id).style.transform = move; $(id).style.transition = tr; });
+  /* Four sheets, none alike: a page always lies on the same one; contents and scrolls on the first. */
+  var pick = 0; if (S.view === 'entry' && S.entry) { for (var k = 0; k < S.entry.length; k++) pick = (pick + S.entry.charCodeAt(k)) % 4; }
+  ['paperR', 'leaf'].forEach(function (id) { $(id).className = 'paper' + (pick ? ' s' + pick : ''); });
   [].forEach.call(document.querySelectorAll('.spine'), function (b) {
     var mine = on && vol && +b.dataset.i === S.vol;
     b.style.transform = mine && S.phase === 'pull' ? 'translateY(-24px)' : ''; b.style.opacity = mine && S.phase !== 'pull' ? 0 : 1;
@@ -476,7 +480,7 @@ function layout() {
     px('box', BOX.l, BOX.t, BOX.w, BOX.h); var half = wide ? BOX.w / 2 : BOX.w;
     $('paperL').style.display = $('gutter').style.display = $('toc').style.display = wide ? '' : 'none'; px('paperL', 0, 0, half); px('paperR', wide ? half : 0, 0, half); px('leaf', wide ? half : 0, 0, half);
     $('toc').style.left = '44px'; $('toc').style.right = (half + 30) + 'px'; $('read').style.left = wide ? (half + 34) + 'px' : '36px'; $('read').style.right = wide ? '40px' : '34px';
-    var hw = G.hand, hh = Math.round(hw / 0.549); px('hand', -Math.round(hw * 0.621), -Math.round(hh * 0.158), hw, hh);
+    var hw = G.hand, hh = Math.round(hw / 0.913); px('hand', -Math.round(hw * 0.469), -Math.round(hh * 0.214), hw, hh);
     $('darkin').style.background = 'radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 0,rgba(0,0,0,.05) ' + G.dark[0] + 'px,rgba(6,3,1,.3) ' + G.dark[1] + 'px,rgba(6,3,1,.55) ' + G.dark[2] + 'px)';
     S.cx = S.cy = null; if (BOOK) { bind(); drawn = ''; paint(); }
   }
