@@ -127,6 +127,7 @@ footer a{color:#b9a372}
 @media (prefers-reduced-motion: reduce){#bones.no{animation:none}.flick,.sway,.bob,.gust,.web{animation:none}.spider,.roach,.mouse,.mote{animation:none;display:none}.leafbox p.t{animation:none}}
 .row.on b{color:#7a1f14}
 .row.has{position:relative;padding-left:52px;min-height:58px}.row.has img{position:absolute;left:0;top:9px;width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.pic{display:block;max-width:82%;max-height:250px;margin:10px auto 6px;object-fit:contain;filter:drop-shadow(0 5px 5px rgba(60,40,20,.35))}
 .thing{display:block;width:150px;height:150px;object-fit:contain;margin:10px auto 6px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}
 .front{display:block;width:210px;margin:26px auto 22px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
 @keyframes mousew{0%,90%{transform:translateX(0)}93%{transform:translateX(-520px)}94%{transform:translateX(-530px)}98%,100%{transform:translateX(-1500px)}}
@@ -394,6 +395,8 @@ function read(t) {
     box.append(face, el('div', 'osw cap', [T.rare[e.item.rarity] || e.item.rarity, T.kind[e.item.type] || e.item.type, T.lvl + e.item.level].join(' · ')));
   }
   box.append(lead);
+  /* Every open page has a picture (assets/v3/wiki/e/<id>.webp); the game reads the same files. */
+  if (!e.item && e.pic !== false) { var art = el('img', 'pic'); art.alt = ''; art.onerror = function () { art.remove(); }; art.src = '/assets/v3/wiki/e/' + e.id + '.webp'; box.append(art); }
   e.text.forEach(function (x, i) { var p = para(x); p.style.animationDelay = (0.35 + i * 0.3).toFixed(2) + 's'; box.append(p); });
   if (e.quote) { var q = el('blockquote', '', '“' + e.quote[0] + '”'); q.append(el('cite', '', e.quote[1].toUpperCase())); box.append(q); }
   var no = el('div', 'osw cap', (list.indexOf(e.id) + 1) + ' / ' + list.length); no.style.cssText = 'margin:18px 0 0;text-align:center'; box.append(no);
