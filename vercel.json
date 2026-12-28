@@ -1,4 +1,72 @@
 {
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.hexboundapp.com"
+        }
+      ],
+      "destination": "https://www.skargath.com/",
+      "permanent": false
+    },
+    {
+      "source": "/story",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.hexboundapp.com"
+        }
+      ],
+      "destination": "https://www.skargath.com/story",
+      "permanent": false
+    },
+    {
+      "source": "/evolution",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.hexboundapp.com"
+        }
+      ],
+      "destination": "https://www.skargath.com/evolution",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "hexboundapp.com"
+        }
+      ],
+      "destination": "https://www.skargath.com/",
+      "permanent": false
+    },
+    {
+      "source": "/story",
+      "has": [
+        {
+          "type": "host",
+          "value": "hexboundapp.com"
+        }
+      ],
+      "destination": "https://www.skargath.com/story",
+      "permanent": false
+    },
+    {
+      "source": "/evolution",
+      "has": [
+        {
+          "type": "host",
+          "value": "hexboundapp.com"
+        }
+      ],
+      "destination": "https://www.skargath.com/evolution",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/privacy",
