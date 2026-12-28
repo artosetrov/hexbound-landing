@@ -306,11 +306,18 @@ section{position:relative}
 @keyframes gutter{0%,100%{opacity:1}41%{opacity:.93}44%{opacity:1}47%{opacity:.88}50%{opacity:1}83%{opacity:.95}86%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.gloom{animation:none}}
 
-/* ── gate ── */
-.gate{min-height:min(96svh,1000px);overflow:hidden;isolation:isolate;display:grid;align-items:center;padding:clamp(80px,9vw,140px) var(--pad)}
-.gate::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(23,19,32,.95),rgba(23,19,32,.74) 34%,transparent 62%),linear-gradient(var(--ink),transparent 20%,transparent 80%,var(--ink))}
-.gate .bg{object-position:72% 50%}.gate .ico{width:clamp(96px,9vw,148px)}
-.gate div{max-width:560px;display:grid;gap:24px;justify-items:start}
+/* ── gate: the game's own city, the first of the First dead behind the mountains ── */
+.gate{overflow:hidden;isolation:isolate;aspect-ratio:2800/1800;width:100%;display:grid;align-items:center;padding:0 var(--pad)}
+.gate::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(23,19,32,.93),rgba(23,19,32,.7) 30%,transparent 50%),linear-gradient(var(--ink),transparent 9%,transparent 90%,var(--ink))}
+.gate .view{position:absolute;inset:0;z-index:-2;width:100%;height:100%}.gate .view img{width:100%;height:100%;object-fit:cover}
+.gate .ico{width:clamp(96px,9vw,148px)}
+.gate .fire{position:absolute;z-index:-2;width:17%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;mix-blend-mode:screen;pointer-events:none;background:radial-gradient(closest-side,rgba(255,150,40,.62),rgba(255,100,20,.2) 45%,transparent);animation:flick 2.3s ease-in-out infinite}
+.gate .fire.a{left:56.6%;top:62%}.gate .fire.b{left:73.8%;top:62%}.gate .fire.c{left:65%;top:79%}.gate .fire.b{animation-duration:1.7s;animation-delay:-.6s}.gate .fire.c{width:15%;background:radial-gradient(closest-side,rgba(255,190,90,.5),transparent);animation-duration:4s}
+@keyframes flick{0%,100%{opacity:1}18%{opacity:.62;scale:.95}31%{opacity:.95}52%{opacity:.7;scale:1.04}74%{opacity:1}86%{opacity:.78}}
+.gate .murder{position:absolute;z-index:-1;left:0;top:9%;width:54px;aspect-ratio:1;background:url(/assets/v4/rem/crows.webp) 0 0/400% 100%;filter:brightness(.35);animation:flap .5s steps(4) infinite,flyby 26s linear infinite}
+.gate .murder+.murder{top:16%;width:38px;animation-duration:.42s,34s;animation-delay:0s,-15s}.gate .murder+.murder+.murder{top:5%;width:30px;animation-duration:.46s,41s;animation-delay:0s,-28s}
+@keyframes flap{to{background-position:-400% 0}}@keyframes flyby{from{transform:translateX(-10vw)}to{transform:translateX(108vw)}}
+.gate .call{max-width:min(560px,42vw);display:grid;gap:24px;justify-items:start}
 footer{background:var(--ink);padding:30px var(--pad) 44px;display:flex;flex-wrap:wrap;gap:12px 34px;align-items:center;font-size:.9em;color:#d6c8ad}
 footer img{width:150px}footer p{margin-left:auto}
 footer a{padding:9px 0}footer a:hover{color:var(--gold)}
@@ -353,8 +360,9 @@ footer a{padding:9px 0}footer a:hover{color:var(--gold)}
   .doors{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scroll-padding:0 var(--pad)}
   .door{flex:0 0 62vw;max-width:290px;scroll-snap-align:start}.door:nth-child(even){margin-top:0}
   .door .arch{border-radius:50vw 50vw 10px 10px/34vw 34vw 10px 10px}
-  .gate{align-items:end;min-height:min(92svh,780px)}
-  .gate::before{background:linear-gradient(var(--ink),transparent 18%,transparent 26%,rgba(23,19,32,.93) 56%,var(--ink))}
+  .gate{aspect-ratio:auto;display:block;padding-top:142vw;padding-bottom:20px}.gate .view{height:auto;bottom:auto;aspect-ratio:1100/1780}.gate .call{max-width:none;gap:18px}.gate .fire{width:36%}.gate .fire.c{width:34%}
+  .gate .fire.a{left:34.9%;top:117.7vw}.gate .fire.b{left:65.9%;top:117.7vw}.gate .fire.c{left:50%;top:136vw}
+  .gate::before{height:161.8vw;bottom:auto;background:linear-gradient(var(--ink),transparent 8%,transparent 82%,var(--ink) 99%)}
   footer p{margin-left:0;width:100%}
 }
 @media(max-width:480px){.top .mark{display:none}}
@@ -703,8 +711,9 @@ if(c&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connec
 </section>
 
 <section class="gate">
-  <img class="bg" src="/assets/v2/gate-2064.webp" srcset="/assets/v2/gate-1100.webp 1100w, /assets/v2/gate-2064.webp 2064w" sizes="max(100vw, 179vh)" alt="A caped fighter walks toward a burning arena gate" loading="lazy">
-  <div>
+  <picture class="view"><source media="(max-width:899px)" srcset="/assets/v4/world/gate-tall.webp"><img src="/assets/v4/world/gate-2800.webp" srcset="/assets/v4/world/gate-1500.webp 1500w, /assets/v4/world/gate-2800.webp 2800w" sizes="100vw" width="2800" height="1800" alt="The city behind its wall at night: the arena, the temple and the tavern, an open gate with a bridge, and behind the mountains a giant skeleton under a skull-faced moon" loading="lazy"></picture>
+  <i class="fire a"></i><i class="fire b"></i><i class="fire c"></i><i class="murder"></i><i class="murder"></i><i class="murder"></i>
+  <div class="call">
     <img class="ico" src="/assets/v3/icon-360.webp" width="360" height="360" alt="" loading="lazy">
     <h2 class="inked">The gate is open</h2>
     <p>Hexbound is free to play, with optional purchases. It needs an iPhone on iOS 17 or later and an internet connection.</p>
