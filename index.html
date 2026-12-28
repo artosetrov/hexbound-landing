@@ -842,7 +842,7 @@ const swap=async(img,src,set,alt)=>{const id=job[img.id]=(job[img.id]||0)+1,n=ne
 const road=n=>[`${V}road-${n}-2000.webp`,`${V}road-${n}-1100.webp 1100w, ${V}road-${n}-2000.webp 2000w`];
 
 /* heroes */
-const C={warrior:['Warrior','Walks up and ends it.'],rogue:['Assassin','Crits, dodges, is already behind you.'],mage:['Mage','Why swing when you can burn?'],tank:['Guardian','Takes the hit, stays standing, hits back.']};
+const C={warrior:['Warrior','Walks up and ends it.'],rogue:['Assassin','Crits, dodges, is already behind you.'],mage:['Warlock','Why swing when you can burn?'],tank:['Guardian','Takes the hit, stays standing, hits back.']};
 const O={human:['Human','training-camp','Crusader','Nightblade','Archmage','Templar Saint'],orc:['Orc','volcanic-forge','War Queen','Widowmaker','Storm Seer','Warwall'],skeleton:['Skeleton','desecrated-catacombs','Bone King','Phantom Blade','Lich Queen','Dread Bulwark'],demon:['Demon','infernal-throne','Hellblade Queen','Shadow Fiend','Hellfire Empress','Abyss Warden'],dogfolk:['Dogfolk','fungal-grotto','Wolf Lord','Night Huntress','Spirit Fox','Iron Saint']};
 const opt=(box,name,k,src,label,on)=>box.insertAdjacentHTML('beforeend',`<label><input type="radio" name="${name}" value="${k}"${on?' checked':''}><span class="tok"><img src="${V}${src}" width="170" height="170" alt="" loading="lazy"></span><span>${label}</span></label>`);
 for(const k in C)opt($('#cls'),'cls',k,`class-${k}-170.webp`,C[k][0],k==='tank');
