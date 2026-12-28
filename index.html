@@ -374,6 +374,129 @@ footer a{padding:9px 0}footer a:hover{color:var(--gold)}
   .store .ico{width:44px}.store .get.big{font-size:17px}.top:not(.on) .get{visibility:hidden}.fg{height:86vh}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}html{scroll-behavior:auto}}
+
+/* ── new art: He Who Remembers, the world, Skargath, the locals ── */
+.kit{border:26px solid transparent;border-image:url(/assets/v4/world/fk-panel.webp) 76 fill/38px;filter:drop-shadow(0 14px 16px rgba(6,4,10,.75))}
+.soon{display:inline-block;justify-self:start;font:400 14px/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#2a1a06;padding:.55em .9em .5em;border-radius:3px;background:linear-gradient(#f6dc8c,#d4a537,#8a6522);box-shadow:0 0 0 2px #120d18,0 3px 5px rgba(8,8,12,.6)}
+.link{color:var(--gold);font-weight:600;text-underline-offset:.2em;text-decoration-thickness:2px}
+.link:hover{color:#ffd98d}
+
+.rem{--bolt:0;--gx:0;--gy:0;height:clamp(760px,112svh,1220px);overflow:hidden;isolation:isolate;background:#0a0a10}
+.rem .sky{position:absolute;inset:-3% -2%;width:104%;height:106%;max-width:none;object-fit:cover;object-position:50% 22%;z-index:-5;opacity:.5;filter:saturate(.7);translate:calc(var(--gx)*-4px) calc(var(--gy)*-3px)}
+.rem::before{content:"";position:absolute;inset:0;z-index:-4;background:radial-gradient(ellipse 34% 60% at 62% 44%,rgba(8,8,12,.62),transparent),linear-gradient(90deg,rgba(10,10,16,.94),rgba(10,10,16,.55) 36%,transparent 56%),linear-gradient(var(--ink),transparent 16%)}
+.rem::after{content:"";position:absolute;inset:0;z-index:-4;background:radial-gradient(ellipse 70% 60% at 80% 0,rgba(150,170,225,.75),transparent);opacity:var(--bolt);pointer-events:none}
+#remgl{position:absolute;inset:0;width:100%;height:100%;z-index:-3;opacity:0;transition:opacity .6s;pointer-events:none}
+.rem.alive #remgl{opacity:1}
+#remman{position:absolute;top:1%;height:97%;aspect-ratio:900/1161;left:62%;translate:-50% 0;cursor:grab;z-index:0;border-radius:40%}
+#remman img{position:absolute;left:2.28%;top:3.54%;width:97.72%;height:96.46%;max-width:none;transition:opacity .4s}
+#remdrake{position:absolute;top:4%;height:62%;aspect-ratio:900/889;left:72%}
+#remdrake img{width:100%;height:100%;opacity:.8;transition:opacity .4s}
+#remman img,#remdrake img{pointer-events:none}
+.rem.alive #remman img,.rem.alive #remdrake img{opacity:0}
+.pack{position:absolute;inset:0;z-index:0;pointer-events:none}
+.pack img{position:absolute;width:auto;max-width:none;transform-origin:50% 100%;animation:heave 4.6s ease-in-out infinite;translate:calc(var(--gx)*-20px) calc(var(--gy)*-8px)}
+@keyframes heave{50%{transform:scale(1.018,1.03) rotate(.7deg)}}
+.pack img:nth-child(2n){animation-duration:5.7s;animation-delay:-2s}.pack img:nth-child(3n){animation-duration:3.9s;animation-delay:-1s}
+.haze{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:0;pointer-events:none;background:linear-gradient(transparent,rgba(14,13,22,.55) 46%,var(--ink) 93%)}
+.five{position:absolute;left:62%;bottom:-3%;width:clamp(620px,62vw,1080px);max-width:none;z-index:1;pointer-events:none;translate:calc(-50% + var(--gx)*-30px) 0}
+.rem .say{position:relative;z-index:3;max-width:calc(1500px + 2*var(--pad));margin:auto;height:100%;padding:0 var(--pad);display:grid;align-content:center;justify-items:start;gap:22px;pointer-events:none}
+.rem .say>*{max-width:min(29rem,29vw)}.rem .say .inked{max-width:36vw}.rem .say a,.rem .say button{pointer-events:auto}
+.rem .inked{font-size:clamp(44px,6vw,104px)}
+.rem .say p{text-shadow:0 1px 0 #120d18,0 0 10px #120d18}
+.rem blockquote{margin:0;padding-left:18px;border-left:3px solid var(--gold);color:#e2d3b4}
+.rem blockquote cite{display:block;font-style:normal;color:var(--gold);margin-top:4px}
+.row{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center}
+.rem.roar .stagey{animation:quake .5s 3 linear}
+@keyframes quake{25%{transform:translate(4px,-3px)}50%{transform:translate(-5px,2px)}75%{transform:translate(3px,4px)}}
+.film{border:0;padding:0;margin:auto;background:none;color:var(--bone);max-width:none;max-height:none;overflow:visible}
+.film::backdrop{background:rgba(14,10,20,.95)}
+.film video{display:block;height:min(86svh,1100px);max-width:92vw;aspect-ratio:9/16;border:4px solid #120d18;border-radius:18px;box-shadow:0 0 0 3px #8f7444;background:#000}
+.film .arrow{position:absolute;right:-84px;top:0}
+
+/* the whole land, from the wall down to the dragon: the page is the road */
+.world{background:linear-gradient(var(--ink) 80%,#0b0910);overflow:clip;padding-bottom:18px}
+.land{position:relative;width:100%;max-width:1900px;margin:auto;aspect-ratio:3/4}
+.land>picture img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.land::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(var(--ink),transparent 7%,transparent 91%,#0b0910),linear-gradient(90deg,var(--ink),transparent 7%,transparent 93%,var(--ink))}
+.world header{position:relative;z-index:3;padding:clamp(64px,7vw,110px) var(--pad) clamp(26px,3vw,44px);max-width:calc(1500px + 2*var(--pad));margin:auto;display:grid;grid-template-columns:1.05fr 1fr;gap:24px clamp(24px,5vw,90px);align-items:end}
+.world header>div{display:grid;gap:18px}
+.pin{position:absolute;z-index:3;width:clamp(58px,5.6vw,96px);aspect-ratio:200/230;margin:0;translate:-50% -50%;background:url(/assets/v4/world/pin.webp) center/contain no-repeat;filter:drop-shadow(0 5px 5px rgba(6,4,10,.8));transition:scale .25s cubic-bezier(.3,1.5,.5,1),filter .25s}
+.pin img{position:absolute;left:18%;top:20%;width:64%;height:60%;object-fit:contain}
+.pin b{position:absolute;left:50%;top:97%;translate:-50% 0;white-space:nowrap;font:400 clamp(20px,1.7vw,30px)/1 Pirata,serif;-webkit-text-stroke:.16em #120d18;paint-order:stroke fill}
+.pin:hover,.pin.on{scale:1.22;filter:drop-shadow(0 0 16px rgba(255,170,60,.85));z-index:4}.pin.on b,.pin:hover b{color:var(--gold)}
+.pin.wyrm{width:clamp(84px,9vw,150px)}.pin.wyrm img{left:-4%;top:-6%;width:108%;height:104%}
+.ember{position:absolute;z-index:1;border-radius:50%;translate:-50% -50%;pointer-events:none;mix-blend-mode:screen;animation:pulse 3.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.9)}}
+.mist{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.mist i{position:absolute;width:70%;height:13%;border-radius:50%;background:radial-gradient(closest-side,rgba(190,200,225,.24),transparent);animation:drift 60s linear infinite}
+@keyframes drift{from{transform:translateX(-120%)}to{transform:translateX(220%)}}
+.told{position:sticky;bottom:18px;z-index:6;width:min(600px,calc(100% - 28px));margin:-70px auto 0;display:grid;grid-template-columns:118px 1fr;gap:4px 18px;align-items:center;min-height:172px}
+.told img{grid-row:1/3;width:118px;height:118px;object-fit:contain;filter:drop-shadow(0 4px 4px #000)}
+.told h3{font:400 clamp(26px,2.4vw,36px)/1 Pirata,serif;color:var(--gold);align-self:end}
+.told p{line-height:1.25;align-self:start;min-height:2.5em}
+.told.swap>*{animation:rise2 .35s}
+@keyframes rise2{from{opacity:0;transform:translateY(8px)}}
+
+/* Skargath: the head and the lair are one painting, asleep and awake */
+.wyrmlair{height:clamp(680px,100svh,1100px);background:#0b0910;overflow:hidden;isolation:isolate}
+.wyrmlair .pic{position:absolute;right:0;top:0;bottom:0;width:min(100%,72vw);z-index:-2;-webkit-mask:linear-gradient(90deg,transparent,#000 38%);mask:linear-gradient(90deg,transparent,#000 38%)}
+.wyrmlair .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.wyrmlair .pic img+img{opacity:0;transition:opacity 1.1s}
+.wyrmlair.up .pic img+img{opacity:1}
+.wyrmlair.up .pic{animation:quake .4s 3 linear}
+.wyrmlair::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0b0910,transparent 16%,transparent 76%,var(--ink))}
+.wyrmlair .say{max-width:calc(1500px + 2*var(--pad));height:100%;margin:auto;padding:0 var(--pad);display:grid;align-content:center;justify-items:start;gap:20px}
+.wyrmlair .say>*{max-width:min(33rem,46vw)}
+.wyrmlair p{text-shadow:0 1px 0 #120d18,0 0 10px #120d18}
+
+/* everybody else */
+.wall{background:var(--ink);padding:0 0 clamp(10px,2vw,30px);overflow:hidden}
+.wall h3{font:400 clamp(30px,3vw,52px)/1 Pirata,serif;text-align:center;padding:0 var(--pad);margin-bottom:clamp(20px,2.4vw,36px)}
+.march{display:flex;width:max-content;animation:march 90s linear infinite}
+.march+.march{animation-direction:reverse;margin-top:-16px;animation-duration:110s}
+.wall:hover .march{animation-play-state:paused}
+@keyframes march{to{transform:translateX(-50%)}}
+.march img{height:clamp(130px,13vw,210px);width:auto;max-width:none;aspect-ratio:1;object-fit:contain;object-position:50% 100%;margin-right:clamp(2px,.8vw,14px);filter:drop-shadow(0 0 1px #000) brightness(.86);transition:filter .2s,scale .2s;transform-origin:50% 100%}
+.march img:hover{filter:brightness(1.15);scale:1.12}
+
+.folk{min-height:min(100svh,1050px);overflow:hidden;isolation:isolate;display:grid;grid-template-rows:auto 1fr auto;padding-top:clamp(64px,7vw,110px)}
+.folk .bg{object-position:50% 60%}
+.folk::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(var(--ink),rgba(23,19,32,.62) 30%,rgba(23,19,32,.35) 60%,var(--ink) 97%)}
+.folk header{padding:0 var(--pad);max-width:calc(1500px + 2*var(--pad));width:100%;margin:0 auto}
+.folk .inked{max-width:12em}
+.host{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,70px);align-items:end;max-width:1200px;width:100%;margin:0 auto;padding:0 var(--pad)}
+.host>img{height:clamp(340px,54svh,600px);width:100%;object-fit:contain;object-position:50% 100%;-webkit-mask:linear-gradient(#000 80%,transparent 99%);mask:linear-gradient(#000 80%,transparent 99%);filter:drop-shadow(0 0 2px #120d18)}
+.host .kit{align-self:center;display:grid;gap:10px;min-height:230px;align-content:center}
+.host h3{font:400 clamp(28px,2.7vw,44px)/1 Pirata,serif;color:var(--gold)}
+.host q{color:#e2d3b4}
+.cast{position:relative;z-index:2;display:flex;justify-content:center;gap:clamp(6px,1vw,16px);padding:18px var(--pad) clamp(50px,5vw,80px);background:linear-gradient(transparent,var(--ink) 40%)}
+.cast button{flex:0 1 92px;aspect-ratio:1;border-radius:50%;border:3px solid #120d18;overflow:hidden;background:radial-gradient(circle at 50% 35%,#5b4c63,#2a2036);box-shadow:inset 0 0 0 3px #7d6a4c,0 3px 0 #120d18;transition:translate .15s,box-shadow .15s}
+.cast img{width:100%;height:100%;object-fit:cover;object-position:50% 0;scale:1.5;transform-origin:50% 12%}
+.cast button:hover{translate:0 -4px}.cast button[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold),0 5px 0 3px #120d18}
+
+@media(max-width:899px){
+  .rem{height:auto;min-height:0;padding-bottom:min(150vw,900px)}
+  .rem::before{background:linear-gradient(var(--ink),rgba(10,10,16,.72) 34%,transparent 60%)}
+  .rem .say{height:auto;padding-top:64px;gap:16px}.rem .say>*,.rem .say .inked{max-width:none}
+  .rem .sky{object-position:50% 100%}
+  #remman{top:auto;bottom:4vw;height:auto;width:min(112vw,670px);left:47%}
+  #remdrake{top:auto;height:auto;width:min(66vw,400px);left:auto;right:-14vw;bottom:min(92vw,560px)}
+  .five{left:50%;width:min(132vw,790px);bottom:-3vw}
+  .pack img{scale:.62}.haze{height:min(70vw,420px)}
+  .film video{height:min(78svh,150vw)}.film .arrow{right:0;top:auto;bottom:-68px}.film{top:-50px}
+  .world header{grid-template-columns:1fr}
+  .roam{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.roam::-webkit-scrollbar{display:none}
+  .land{width:170vw;max-width:none}.pin b{font-size:21px}
+  .land::before{background:linear-gradient(var(--ink),transparent 7%,transparent 91%,#0b0910)}
+  .told{grid-template-columns:84px 1fr;gap:2px 12px;min-height:150px;margin-top:-60px}.told img{width:84px;height:84px}.told p{font-size:17px;min-height:3.7em}
+  .kit{border-width:20px;border-image-width:30px}
+  .wyrmlair{height:auto}.wyrmlair .pic{width:100%;height:118vw;bottom:auto;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+  .wyrmlair .say{padding-top:100vw;padding-bottom:60px}.wyrmlair .say>*{max-width:none}
+  .host{grid-template-columns:1fr;gap:0}.host>img{height:min(82vw,400px)}.host .kit{margin-top:-26px;min-height:210px;align-self:start}
+  .cast{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.cast button{flex:0 0 66px}
+}
+@media(min-width:900px) and (max-width:1240px){.top nav{gap:15px}.top .mark{display:none}}
+@media(prefers-reduced-motion:reduce){.march{transform:translateX(-6%)}}
 </style>
 </head>
 <body>
@@ -381,7 +504,7 @@ footer a{padding:9px 0}footer a:hover{color:var(--gold)}
 <div class="top" id="top">
   <a class="home" href="#hero" aria-label="Hexbound, back to top"><img class="ico" src="/assets/v3/icon-96.webp" width="96" height="96" alt=""><img class="mark" src="/assets/v2/wordmark-420.webp" width="400" height="131" alt=""></a>
   <nav aria-label="Sections">
-    <a href="#screens">Screens</a><a href="#duel">Duel</a><a href="#heroes">Heroes</a><a href="#descent">The Descent</a><a href="#bosses">Bosses</a><a href="#town">Town</a><a class="bk" href="#book">The Book</a>
+    <a href="#screens">Screens</a><a href="#duel">Duel</a><a href="#heroes">Heroes</a><a href="#world">World</a><a href="#bosses">Bosses</a><a href="#descent">The Descent</a><a href="#folk">Townsfolk</a><a class="bk" href="#book">The Book</a>
   </nav>
   <a class="get" href="https://apps.apple.com/app/id6760667613">Get the game</a>
 </div>
@@ -405,6 +528,24 @@ footer a{padding:9px 0}footer a:hover{color:var(--gold)}
 <script>/* decide before first paint, so the page never jumps */
 (()=>{const c=document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:!/[?&]force3d/.test(location.search)});
 if(c&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connection||{}).saveData){c.getExtension('WEBGL_lose_context')?.loseContext();document.getElementById('hero').classList.add('live');const s=document.createElement('script');s.src='/assets/v3/gate-scene.js';document.head.append(s)}})()</script>
+
+
+<section class="rem" id="rem">
+  <img class="sky" src="/assets/v4/rem/world.webp" width="1240" height="2204" alt="" loading="lazy">
+  <canvas id="remgl" aria-hidden="true"></canvas>
+  <div class="stagey" id="remdrake"><img src="/assets/v4/rem/dragon.webp" width="900" height="889" alt="" loading="lazy"></div>
+  <div id="remman"><img src="/assets/v4/rem/remembering.webp" width="1284" height="1635" alt="He Who Remembers: a scarred giant in a spiked crown, his hood packed with eyes, his right hand torn off" loading="lazy"></div>
+  <div class="pack" aria-hidden="true"><img src="/assets/v4/rem/b-glacier-troll.webp" width="400" height="400" style="left:33%;bottom:15%;height:36%;filter:brightness(.55)" alt="" loading="lazy"><img src="/assets/v4/rem/b-bone-colossus.webp" width="400" height="400" style="left:42%;bottom:20%;height:32%;filter:brightness(.5)" alt="" loading="lazy"><img src="/assets/v4/rem/b-lich-king.webp" width="400" height="400" style="left:77%;bottom:19%;height:32%;filter:brightness(.62)" alt="" loading="lazy"><img src="/assets/v4/rem/b-kraken-spawn.webp" width="400" height="400" style="left:86%;bottom:15%;height:40%;filter:brightness(.62)" alt="" loading="lazy"><img src="/assets/v4/rem/b-obsidian-guardian.webp" width="400" height="400" style="left:35.5%;bottom:3%;height:31%;filter:brightness(.8)" alt="" loading="lazy"><img src="/assets/v4/rem/b-plague-bearer.webp" width="400" height="400" style="left:80%;bottom:3%;height:31%;filter:brightness(.72)" alt="" loading="lazy"><img src="/assets/v4/rem/b-the-whispering-dark.webp" width="400" height="400" style="left:90%;bottom:0;height:36%" alt="" loading="lazy"></div>
+  <div class="haze"></div>
+  <img class="five" src="/assets/v4/rem/five.webp" width="1300" height="731" alt="Five fighters of five peoples stand on a ledge with their backs to you, dice on their belts" loading="lazy">
+  <div class="say">
+    <h2 class="inked">He remembers every blow</h2>
+    <p>Forty years ago five fighters tore off his right hand. He is alive, his blood is in the wells, and he is looking at you.</p>
+    <blockquote>“He is not cruel, son. The cruel forget. This one remembers.”<cite>Grotmund</cite></blockquote>
+    <div class="row"><button class="get big" id="play">Watch the film</button><a class="link" href="/wiki#he-who-remembers">Read his page</a></div>
+  </div>
+  <dialog class="film" id="film" aria-label="The Throw, the opening film"><video src="/assets/v4/rem/film.mp4" poster="/assets/v4/rem/film.jpg" preload="none" controls playsinline></video><button class="arrow" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></dialog>
+</section>
 
 <section class="screens" id="screens">
   <header>
@@ -469,15 +610,27 @@ if(c&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connec
   <svg class="tear" viewBox="0 0 1600 64" preserveAspectRatio="none" aria-hidden="true" data-tear></svg>
 </section>
 
-<section class="descent" id="descent">
+<section class="world" id="world">
   <header>
-    <h2 class="inked">Go down rich, come up alive</h2>
-    <p class="lede">The Descent is a dungeon run in three depths. Pick your tunnel by what you hear in the dark. Beat a guardian and choose: climb out with everything, or go deeper. Die, and half your bag stays below.</p>
+    <h2 class="inked">There is a world past the wall</h2>
+    <div><p class="lede">Ten ways down, a story under every stone, and one road that goes past all of them. Walk it: it starts at the city gate and ends at the dragon.</p><span class="soon">Opens with the next update</span></div>
   </header>
-  <div class="gates">
-    <article class="gateway"><img src="/assets/v2/depth-ossuary-1290.webp" srcset="/assets/v2/depth-ossuary-760.webp 760w, /assets/v2/depth-ossuary-1290.webp 1290w" sizes="(max-width:899px) 100vw, 50vw" alt="A crowned skeleton king steps out of a tomb doorway" loading="lazy"><div><h3>The Ossuary</h3><p>The city's last lamp gutters out behind you. Down here, the dead get up again.</p></div></article>
-    <article class="gateway"><img src="/assets/v2/depth-warrens-1290.webp" srcset="/assets/v2/depth-warrens-760.webp 760w, /assets/v2/depth-warrens-1290.webp 1290w" sizes="(max-width:899px) 100vw, 50vw" alt="A one-eyed horned shadow crouches in a mine tunnel" loading="lazy"><div><h3>The Shadow Warrens</h3><p>Your torch is the only light for a mile. Something down here hates it.</p></div></article>
-    <article class="gateway"><img src="/assets/v2/depth-molten-1290.webp" srcset="/assets/v2/depth-molten-760.webp 760w, /assets/v2/depth-molten-1290.webp 1290w" sizes="(max-width:899px) 100vw, 50vw" alt="A giant armoured warden blocks a gate between rivers of lava" loading="lazy"><div><h3>The Molten Heart</h3><p>The stone is hot underfoot. The Warden has held this gate for a thousand years.</p></div></article>
+  <div class="roam" id="roam"><div class="land" id="land">
+    <picture><source media="(max-width:899px)" srcset="/assets/v4/world/map-1300.webp"><img src="/assets/v4/world/map-2200.webp" width="2200" height="2933" alt="A painted map: the city wall at the top, then a glacier, red canyons, a volcano, a temple of light, a clockwork ruin and a crystal cave at the bottom" loading="lazy"></picture>
+    <i class="ember" style="left:55.9%;top:56.5%;width:26%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(255,110,20,.55),transparent)"></i><i class="ember" style="left:82.1%;top:90.0%;width:24%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(160,60,255,.5),transparent)"></i><i class="ember" style="left:14.1%;top:68.5%;width:17%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(255,225,140,.45),transparent)"></i><i class="ember" style="left:88.1%;top:62.5%;width:18%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(130,50,230,.45),transparent)"></i><i class="ember" style="left:50.1%;top:6.0%;width:14%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(255,170,60,.45),transparent)"></i>
+    <div class="mist"><i style="top:9%;animation-duration:70s;animation-delay:-20s"></i><i style="top:26%;animation-duration:95s;animation-delay:-60s"></i><i style="top:44%;animation-duration:80s;animation-delay:-10s"></i><i style="top:58%;animation-duration:110s;animation-delay:-75s"></i><i style="top:72%;animation-duration:76s;animation-delay:-44s"></i><i style="top:86%;animation-duration:90s;animation-delay:-30s"></i></div>
+    <button class="pin" data-r="training-camp" data-t="The first Arena fighters built it. They left. Something else moved in." style="left:20.00%;top:22.00%"><img src="/assets/v4/wall/boss-arena-warden.webp" width="260" height="260" alt="" loading="lazy"><b>Training Camp</b></button><button class="pin" data-r="desecrated-catacombs" data-t="Kings were buried here with their dice. They want another throw." style="left:80.80%;top:21.00%"><img src="/assets/v4/wall/boss-lich-king.webp" width="260" height="260" alt="" loading="lazy"><b>Desecrated Catacombs</b></button><button class="pin" data-r="frozen-abyss" data-t="An army marched in to hide. The ice kept every one of them." style="left:40.80%;top:40.00%"><img src="/assets/v4/wall/boss-glacius-the-eternal.webp" width="260" height="260" alt="" loading="lazy"><b>Frozen Abyss</b></button><button class="pin" data-r="scorched-mines" data-t="The miners dug for bones and struck fire. The carts still run. Nobody pushes them." style="left:87.87%;top:42.50%"><img src="/assets/v4/wall/boss-pyrax-the-molten-king.webp" width="260" height="260" alt="" loading="lazy"><b>Scorched Mines</b></button><button class="pin" data-r="fungal-grotto" data-t="Something fell asleep under the swamp. What grows on it breathes in its place." style="left:12.53%;top:47.50%"><img src="/assets/v4/wall/boss-the-overgrowth.webp" width="260" height="260" alt="" loading="lazy"><b>Fungal Grotto</b></button><button class="pin" data-r="volcanic-forge" data-t="The five peoples hammered the first runes here. The fire has not gone out since." style="left:55.87%;top:61.50%"><img src="/assets/v4/wall/boss-pyrox.webp" width="260" height="260" alt="" loading="lazy"><b>Volcanic Forge</b></button><button class="pin" data-r="shadow-realm" data-t="The gate stood here before the city did. It opens from the other side." style="left:88.13%;top:62.50%"><img src="/assets/v4/wall/boss-the-whispering-dark.webp" width="260" height="260" alt="" loading="lazy"><b>Shadow Realm</b></button><button class="pin" data-r="realm-of-light" data-t="The light in the last temple does not care who it burns." style="left:14.13%;top:68.50%"><img src="/assets/v4/wall/boss-the-heart-of-the-ray.webp" width="260" height="260" alt="" loading="lazy"><b>Realm of Light</b></button><button class="pin" data-r="clockwork-citadel" data-t="The gears still turn. The builders are inside them." style="left:17.47%;top:86.75%"><img src="/assets/v4/wall/boss-the-grand-engine.webp" width="260" height="260" alt="" loading="lazy"><b>Clockwork Citadel</b></button><button class="pin" data-r="infernal-throne" data-t="Whoever sat here last ruled the dead. The seat is still warm." style="left:46.00%;top:88.50%"><img src="/assets/v4/wall/boss-archfiend-malachar.webp" width="260" height="260" alt="" loading="lazy"><b>Infernal Throne</b></button><button class="pin wyrm" data-t="Skargath sleeps while the city fights. The watchman on the tower has looked only this way for forty years." style="left:82.1%;top:89%"><img src="/assets/v4/rem/dragon.webp" width="900" height="889" alt="" loading="lazy"><b>The Dragon’s Lair</b></button>
+  </div></div>
+  <div class="told kit" id="told" aria-live="polite"><img src="/assets/v4/wall/boss-arena-warden.webp" width="260" height="260" alt=""><h3>Training Camp</h3><p>The first Arena fighters built it. They left. Something else moved in.</p></div>
+</section>
+
+<section class="wyrmlair" id="dragon">
+  <div class="pic"><img src="/assets/v4/world/dragon-asleep.webp" width="1152" height="2048" alt="A black dragon with golden horns lying on a hill of bones" loading="lazy"><img src="/assets/v4/world/dragon-awake.webp" width="1152" height="2048" alt="" loading="lazy"></div>
+  <div class="say">
+    <h2 class="inked">He does not burn cities. He drinks them.</h2>
+    <p class="lede">Skargath, the Blue Hunger. On the first night he drank five. The walls still stand, and the people sit where they sat, dry and light.</p>
+    <p class="lede">The grate on his lair opens to one thing only, the Right Hand. Five hold its fingers, and none of them will give one up nicely.</p>
+    <div class="row"><span class="soon">His door is still shut</span><a class="link" href="/wiki#skargath-the-blue-hunger">Read about him first</a></div>
   </div>
 </section>
 
@@ -492,6 +645,28 @@ if(c&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connec
     <button class="arrow" id="next" aria-label="Next boss"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
   </div>
   <svg class="tear" viewBox="0 0 1600 64" preserveAspectRatio="none" aria-hidden="true" data-tear></svg>
+</section>
+
+<section class="wall" aria-label="More monsters"><h3>None of them came alone</h3><div class="march"><img src="/assets/v4/wall/boss-imp-swarm.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-kraken-spawn.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-bone-colossus.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-rot-witch.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-frost-wyvern.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-iron-demon.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-the-knot.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-mushroom-brute.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-ghoul-brute.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-shadow-dragon.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-plague-bearer.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-golden-golem.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-void-spider.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-flame-demoness.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-drowned-admiral.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-ice-lich.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-gear-dragon.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-scarecrow-mage.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-imp-swarm.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-kraken-spawn.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-bone-colossus.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-rot-witch.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-frost-wyvern.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-iron-demon.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-the-knot.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-mushroom-brute.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-ghoul-brute.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-shadow-dragon.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-plague-bearer.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-golden-golem.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-void-spider.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-flame-demoness.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-drowned-admiral.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-ice-lich.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-gear-dragon.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-scarecrow-mage.webp" width="260" height="260" alt="" loading="lazy"></div><div class="march"><img src="/assets/v4/wall/boss-abyss-hydra.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-corpse-weaver.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-rootmother.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-pit-fiend.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-glacier-troll.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-eclipse-wolf.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-steam-knight.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-siren.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-nameless-drowned.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-magma-titan.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-tomb-rat-king.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-prism-dragon.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-snuffer.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-obsidian-guardian.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-poison-toad.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-rime-scavenger.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-sawblade-dancer.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-hellhound-alpha.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-pool-keeper.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-abyss-hydra.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-corpse-weaver.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-rootmother.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-pit-fiend.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-glacier-troll.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-eclipse-wolf.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-steam-knight.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-siren.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-nameless-drowned.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-magma-titan.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-tomb-rat-king.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-prism-dragon.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-snuffer.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-obsidian-guardian.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-poison-toad.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-rime-scavenger.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-sawblade-dancer.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-hellhound-alpha.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-pool-keeper.webp" width="260" height="260" alt="" loading="lazy"></div></section>
+
+<section class="descent" id="descent">
+  <header>
+    <h2 class="inked">Go down rich, come up alive</h2>
+    <p class="lede">The Descent is a dungeon run in three depths. Pick your tunnel by what you hear in the dark. Beat a guardian and choose: climb out with everything, or go deeper. Die, and half your bag stays below.</p>
+  </header>
+  <div class="gates">
+    <article class="gateway"><img src="/assets/v2/depth-ossuary-1290.webp" srcset="/assets/v2/depth-ossuary-760.webp 760w, /assets/v2/depth-ossuary-1290.webp 1290w" sizes="(max-width:899px) 100vw, 50vw" alt="A crowned skeleton king steps out of a tomb doorway" loading="lazy"><div><h3>The Ossuary</h3><p>The city's last lamp gutters out behind you. Down here, the dead get up again.</p></div></article>
+    <article class="gateway"><img src="/assets/v2/depth-warrens-1290.webp" srcset="/assets/v2/depth-warrens-760.webp 760w, /assets/v2/depth-warrens-1290.webp 1290w" sizes="(max-width:899px) 100vw, 50vw" alt="A one-eyed horned shadow crouches in a mine tunnel" loading="lazy"><div><h3>The Shadow Warrens</h3><p>Your torch is the only light for a mile. Something down here hates it.</p></div></article>
+    <article class="gateway"><img src="/assets/v2/depth-molten-1290.webp" srcset="/assets/v2/depth-molten-760.webp 760w, /assets/v2/depth-molten-1290.webp 1290w" sizes="(max-width:899px) 100vw, 50vw" alt="A giant armoured warden blocks a gate between rivers of lava" loading="lazy"><div><h3>The Molten Heart</h3><p>The stone is hot underfoot. The Warden has held this gate for a thousand years.</p></div></article>
+  </div>
+</section>
+
+<section class="folk" id="folk">
+  <img class="bg" src="/assets/v4/folk/hall-2200.webp" srcset="/assets/v4/folk/hall-1100.webp 1100w, /assets/v4/folk/hall-2200.webp 2200w" sizes="max(100vw,134vh)" alt="" loading="lazy">
+  <header><h2 class="inked">Meet the neighbours. Count your fingers.</h2></header>
+  <div class="host"><img id="hostpic" src="/assets/v4/folk/arena.webp" width="620" height="733" alt="Kazzar, the Arena Master" loading="lazy">
+    <div class="kit" aria-live="polite"><h3 id="hostname">Kazzar, the Arena Master</h3><p id="hostline">Fought for thirty years himself. Now he reads the list.</p><q id="hostsay">Lost? Do not grieve. He does not care whose it is.</q><a class="link" id="hostpage" href="/wiki#kazzar-the-arena-master">Read their page</a></div></div>
+  <div class="cast" id="cast" role="group" aria-label="Townsfolk"><button aria-pressed="true" aria-label="Kazzar, the Arena Master"><img src="/assets/v4/folk/arena.webp" width="620" height="680" alt="" loading="lazy"></button><button aria-pressed="false" aria-label="Mort, the Gravedigger"><img src="/assets/v4/folk/city-digger.webp" width="620" height="680" alt="" loading="lazy"></button><button aria-pressed="false" aria-label="Sir Osric the Legless"><img src="/assets/v4/folk/city-knight.webp" width="620" height="680" alt="" loading="lazy"></button><button aria-pressed="false" aria-label="Snirk, the Merchant"><img src="/assets/v4/folk/merchant.webp" width="620" height="680" alt="" loading="lazy"></button><button aria-pressed="false" aria-label="Doctor Vran"><img src="/assets/v4/folk/city-doctor.webp" width="620" height="680" alt="" loading="lazy"></button><button aria-pressed="false" aria-label="Hargrim, the Smith"><img src="/assets/v4/folk/smith.webp" width="620" height="680" alt="" loading="lazy"></button><button aria-pressed="false" aria-label="The Butcher"><img src="/assets/v4/folk/city-butcher.webp" width="620" height="680" alt="" loading="lazy"></button><button aria-pressed="false" aria-label="Old Umber"><img src="/assets/v4/folk/sage.webp" width="620" height="680" alt="" loading="lazy"></button><button aria-pressed="false" aria-label="The Thief"><img src="/assets/v4/folk/city-thief.webp" width="620" height="680" alt="" loading="lazy"></button><button aria-pressed="false" aria-label="The Rat"><img src="/assets/v4/folk/city-rat.webp" width="620" height="680" alt="" loading="lazy"></button></div>
 </section>
 
 <section class="town" id="town">
@@ -654,6 +829,25 @@ const R=$('#bosses');let sx=null;
 R.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
 R.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
 R.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)go(d<0?1:-1)},{passive:true});
+/* the film */
+{const d=$('#film'),v=d.querySelector('video');$('#play').onclick=()=>{d.showModal();v.play().catch(()=>{})};d.querySelector('button').onclick=()=>d.close();
+d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>v.pause())}
+if(!(navigator.connection||{}).saveData){const s=document.createElement('script');s.src='/assets/v4/remembering.js';document.body.append(s)}
+
+/* the land: the card tells about the place you are passing, or the one you point at */
+{const pins=[...document.querySelectorAll('.pin')],told=$('#told'),roam=$('#roam');let on=null,held=0,q=0;
+const tell=p=>{if(p===on)return;on&&on.classList.remove('on');on=p;p.classList.add('on');const i=told.querySelector('img');i.src=p.querySelector('img').src;told.querySelector('h3').textContent=p.querySelector('b').textContent;told.querySelector('p').textContent=p.dataset.t;told.classList.remove('swap');void told.offsetWidth;told.classList.add('swap')};
+const near=()=>{q=0;if(Date.now()<held)return;const r=$('#land').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;let b=1e9,w=pins[0];for(const p of pins){const c=p.getBoundingClientRect(),d=Math.hypot((c.top+c.height/2-innerHeight*.42)*1.6,(c.left+c.width/2-innerWidth/2)*(innerWidth<900?1:.25));if(d<b){b=d;w=p}}tell(w)};
+const ask=()=>{q||(q=requestAnimationFrame(near))};addEventListener('scroll',ask,{passive:true});roam.addEventListener('scroll',ask,{passive:true});near();
+if(innerWidth<900)roam.scrollLeft=(roam.scrollWidth-roam.clientWidth)*.5;
+pins.forEach(p=>{const h=()=>{held=Date.now()+2500;tell(p)};p.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&h());p.addEventListener('focus',h);
+p.onclick=()=>{h();if(!p.dataset.r){$('#dragon').scrollIntoView();return}}})}
+
+/* the dragon wakes when you have come all the way in */
+new IntersectionObserver(e=>e.forEach(x=>x.target.parentNode.classList.toggle('up',x.intersectionRatio>.6)),{threshold:[0,.6,.61]}).observe($('.wyrmlair .pic'));
+
+/* townsfolk */
+{const F=[["arena", "Kazzar, the Arena Master", "Fought for thirty years himself. Now he reads the list.", "Lost? Do not grieve. He does not care whose it is.", "kazzar-the-arena-master"], ["city-digger", "Mort, the Gravedigger", "Forty years of digging. He buries deeper than is usual.", "This city has been dying for forty years. Mine is the one trade looking up.", "mort-the-gravedigger"], ["city-knight", "Sir Osric the Legless", "Refused to walk onto the sand for a year. It walked out by itself.", "I did not fight for a year. So it fought for me. At night. With me.", "sir-osric-the-legless"], ["merchant", "Snirk, the Merchant", "A goblin. Everything he has already belonged to somebody.", "", "snirk-the-merchant"], ["city-doctor", "Doctor Vran", "Drives the corpse cart. Counts fingers.", "", "doctor-vran"], ["smith", "Hargrim, the Smith", "Rude, mocking, the best craftsman in the city.", "", "hargrim-the-smith"], ["city-butcher", "The Butcher", "Fresh today. He did not ask what it was yesterday.", "", "the-butcher"], ["sage", "Old Umber", "The sage. Read what Gyrrax added up, and regrets it.", "", "old-umber"], ["city-thief", "The Thief", "In the bag: buttons, teeth and your glove.", "", "the-thief"], ["city-rat", "The Rat", "Answers ‘squeak’ to every question. Almost every question.", "", "the-rat"]],b=[...$('#cast').children];b.forEach((e,i)=>e.onclick=()=>{b.forEach(x=>x.setAttribute('aria-pressed',x===e));const[f,n,l,s,p]=F[i];swap($('#hostpic'),`/assets/v4/folk/${f}.webp`,null,n);$('#hostname').textContent=n;$('#hostline').textContent=l;$('#hostsay').textContent=s;$('#hostsay').hidden=!s;$('#hostpage').href='/wiki#'+p})}
 })();
 </script>
 </body>
