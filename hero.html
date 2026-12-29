@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your hero | Skargath</title>
+<meta name="description" content="Sign in with your game account and look your hero in the eye: his gear, his numbers, his record in the arena.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin">
+<meta name="theme-color" content="#171320">
+<link rel="icon" type="image/png" href="/assets/v4/icon/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/v4/icon/touch-180.png">
+<link rel="preload" as="font" type="font/woff2" href="/assets/v2/fonts/pirata.woff2" crossorigin>
+<style>
+@font-face{font-family:Oswald;src:url(/assets/v3/duel/oswald.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Pirata;src:url(/assets/v2/fonts/pirata.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Grenze;src:url(/assets/v2/fonts/grenze-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Grenze;src:url(/assets/v2/fonts/grenze-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--ink:#171320;--bone:#f0e3c8;--stone:#b9ab92;--gold:#e0a64a;--pad:clamp(16px,4vw,64px);
+  --common:#b9ab92;--uncommon:#7fc46a;--rare:#6aa8ec;--epic:#bd86f0;--legendary:#f2a53c}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--ink)}
+body{min-height:100vh;min-height:100dvh;color:var(--bone);font:400 19px/1.4 Grenze,Georgia,serif;display:flex;flex-direction:column}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.inked{font:400 clamp(40px,5vw,72px)/.95 Pirata,serif;-webkit-text-stroke:.11em #120d18;paint-order:stroke fill;filter:drop-shadow(0 .05em 0 #120d18);text-wrap:balance}
+
+.panel{border:30px solid transparent;border-image:url(/assets/hero/kit/fk-panel.webp) 92 fill/30px;padding:4px}
+.plate{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 30px 2px;border:0 solid transparent;border-width:0 40px;padding:0 4px 2px;
+  border-image:url(/assets/hero/kit/plate-gold.webp) 0 116 fill/0 40px;color:#2a1605;font:400 27px/1 Pirata,serif;text-decoration:none;white-space:nowrap}
+.plate:active,.plate[aria-busy=true]{border-image-source:url(/assets/hero/kit/plate-gold-pressed.webp)}
+.plate:hover{filter:brightness(1.1)}
+.plate.iron{border-image-source:url(/assets/hero/kit/plate-iron.webp);color:var(--bone)}
+.plate.iron:active{border-image-source:url(/assets/hero/kit/plate-iron-pressed.webp)}
+.plate.sm{height:46px;font-size:22px;border-width:0 30px;border-image-width:0 30px;padding:0 0 1px}
+.plate[disabled]{filter:saturate(.3) brightness(.75);cursor:default}
+
+.top{position:relative;z-index:3;display:flex;align-items:center;gap:12px 18px;padding:12px var(--pad)}
+.top .home{display:flex;align-items:center;gap:12px;margin-right:auto}
+.top .home .ico{width:40px}.top .home .mark{width:132px;height:auto}
+#out img{display:none}
+.chip{display:flex;align-items:center;gap:7px;font:400 21px/1 Oswald,sans-serif;font-variant-numeric:tabular-nums}
+.chip img{width:28px;height:28px;object-fit:contain}
+
+/* ── at the gate ── */
+#gate{flex:1;display:grid;place-items:center;padding:20px var(--pad) 56px;position:relative;isolation:isolate}
+.wall{position:fixed;inset:0;z-index:-1;background:var(--ink)}
+.wall img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.wall::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,12,22,.5),rgba(16,12,22,.72) 45%,#171320)}
+.door{width:min(100%,460px);display:grid;gap:14px}
+.door h1{text-align:center}
+.door .lead{text-align:center;color:#ded0b4;text-wrap:balance}
+.google{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:50px;border-radius:6px;background:#fff;color:#1f1f1f;font:500 17px/1 system-ui,-apple-system,Roboto,Arial,sans-serif;border:1px solid #747775}
+.google:hover{background:#f4f4f4}.google img{width:20px;height:20px}
+.or{display:block;height:20px;background:url(/assets/hero/kit/divider.webp) center/100% 100% no-repeat}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-weight:600;color:#ded0b4}
+.field{position:relative;display:block}
+.field input{width:100%;height:50px;padding:0 14px;background:#0e0b14;border:2px solid #57505f;border-radius:5px;font-size:19px;font-weight:400;color:var(--bone)}
+.field input:focus{outline:none;border-color:var(--gold)}
+.field input[type=password],.field input.pw{padding-right:52px}
+.eye{position:absolute;right:4px;top:3px;width:44px;height:44px;display:grid;place-items:center}
+.eye img{width:26px}
+.err{display:flex;gap:10px;align-items:center;color:#ffb3a1;font-weight:600}
+.err img{width:44px;flex:none}
+.fine{font-size:17px;color:var(--stone);text-align:center;text-wrap:balance}
+.fine b{color:var(--bone);font-weight:600}
+
+/* ── the hero ── */
+#hall{flex:1;position:relative;isolation:isolate;padding:4px var(--pad) 48px}
+.room{position:absolute;inset:-70px 0 auto;height:min(118vw,1050px);z-index:-1;overflow:hidden}
+.room img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:blur(14px) brightness(.5);transform:scale(1.06)}
+.room::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(23,19,32,.55),transparent 30%,transparent 50%,var(--ink))}
+.two{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+.stage{position:relative;isolation:isolate;aspect-ratio:540/690;container-type:inline-size;border:26px solid transparent;border-image:url(/assets/hero/kit/fk-panel.webp) 92/30px;}
+.stage .bg{position:absolute;inset:-18px;z-index:-3;overflow:hidden;background:#0e0b14;clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 20px,100% calc(100% - 20px),calc(100% - 20px) 100%,20px 100%,0 calc(100% - 20px),0 20px)}
+.stage .bg>img:first-child{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.stage .who{position:absolute;left:50%;top:-1%;width:104%;max-width:none;translate:-50% 0;filter:drop-shadow(0 10px 20px rgba(8,5,12,.8))}
+.stage .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(23,19,32,.28),transparent 18%,transparent 40%,rgba(23,19,32,.78) 66%,#171320 88%)}
+.slots{position:absolute;inset:auto 2cqw 2.5cqw;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3.6cqw 3.4cqw}
+.slot{position:relative;aspect-ratio:1;padding:0;display:block;width:100%}
+.slot>*{position:absolute}
+.slot .bed{inset:10%;width:80%;height:80%}
+.slot .it{left:50%;top:50%;width:72%;height:72%;object-fit:contain;translate:-50% -50%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}
+.slot .none{width:46%;height:46%;opacity:.28;filter:grayscale(1)}
+.slot .fr{inset:-3% 0 auto;width:100%;height:auto;max-width:none}
+.slot b{right:3%;bottom:1%;font:400 max(15px,3.4cqw)/1 Oswald,sans-serif;color:#ffe2a0;-webkit-text-stroke:4px #120d18;paint-order:stroke fill}
+button.slot:hover .it,.slot[aria-pressed=true] .it{scale:1.12}
+.slot .it{transition:scale .15s}
+.slot[aria-pressed=true]::after{content:"";position:absolute;inset:2%;box-shadow:0 0 22px 6px rgba(240,170,70,.75);border-radius:8px;z-index:-1}
+.plateq{position:absolute;left:25%;right:25%;bottom:27.5%;text-align:center;filter:drop-shadow(0 2px 3px #120d18)}
+.name{display:flex;align-items:center;justify-content:center;gap:2cqw;font:400 clamp(26px,8.4cqw,42px)/1 Pirata,serif;-webkit-text-stroke:.14em #120d18;paint-order:stroke fill;margin:0 -18cqw}
+.seal{flex:none;width:1.55em;height:1.55em;display:grid;place-items:center;background:url(/assets/hero/kit/hero-level-seal.webp) center/contain no-repeat;font:400 .56em/1 Oswald,sans-serif;width:2.6em;height:2.6em;color:#3a1f06;-webkit-text-stroke:0}
+.cls{font:400 clamp(17px,4.2cqw,23px)/1.2 Pirata,serif;color:#e9cf9a;-webkit-text-stroke:.16em #120d18;paint-order:stroke fill}
+
+.left{display:grid;gap:18px}
+.side{display:grid;gap:22px;padding-top:6px}
+.kin{display:flex;gap:10px;flex-wrap:wrap}
+.kin button{display:flex;align-items:center;gap:10px;height:62px;padding:0 16px 0 6px;border:0 solid transparent;border-width:0 14px;border-image:url(/assets/hero/kit/plate-smoke.webp) 0 116 fill/0 34px;font:400 23px/1 Pirata,serif;color:var(--stone)}
+.kin button span{font:400 17px/1 Oswald,sans-serif;color:var(--gold)}
+.kin button[aria-pressed=true]{color:var(--bone);border-image-source:url(/assets/hero/kit/plate-smoke-pressed.webp)}
+.kin img{width:46px;height:46px;object-fit:cover;object-position:50% 12%}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:5.2em 1fr;align-items:center;gap:12px;font-weight:600}
+.track{position:relative;height:38px}
+.track i{position:absolute;left:15px;top:11px;bottom:11px;width:calc((100% - 30px)*var(--p,0));background:url(/assets/hero/kit/hp-fill-blood.webp) 0 50%/auto 100%;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.track.xp i{background-image:url(/assets/hero/kit/fk-bar-fill.webp)}.track.st i{background-image:url(/assets/hero/kit/hp-fill-steel.webp)}
+.track::before{content:"";position:absolute;inset:9px 12px;background:#0e0b14}
+.track::after{content:"";position:absolute;inset:0;border:0 solid transparent;border-width:0 38px;border-image:url(/assets/hero/kit/bar-frame.webp) 0 112 fill/0 46px}
+.track em{position:absolute;inset:0;z-index:1;display:grid;place-items:center;font:400 17px/1 Oswald,sans-serif;-webkit-text-stroke:4px #120d18;paint-order:stroke fill}
+.panel h2{font:400 30px/1 Pirata,serif;color:#f1d79f;margin-bottom:12px}
+.record{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px 18px}
+.num b{display:block;font:400 32px/1.05 Oswald,sans-serif;font-variant-numeric:tabular-nums}
+.num span{color:var(--stone);font-size:17px}
+.attrs{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 34px}
+.attrs div{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(185,171,146,.2);padding:3px 0}
+.attrs b{font:400 21px/1.2 Oswald,sans-serif;font-variant-numeric:tabular-nums}
+.attrs .main{color:#ffd98d}
+.thing{display:flex;align-items:center;gap:14px;min-height:64px}
+.thing img{width:64px;height:64px;object-fit:contain}
+.thing strong{display:block;font:400 26px/1.05 Pirata,serif}
+.thing span{color:var(--stone)}
+.empty{max-width:560px;margin:8vh auto;text-align:center}.empty>div{display:grid;gap:16px;justify-items:center}.empty img{width:120px}
+footer{padding:20px var(--pad) 28px;color:var(--stone);font-size:17px;display:flex;gap:10px 26px;flex-wrap:wrap;position:relative}
+footer a{text-underline-offset:3px}footer span{margin-left:auto}
+@media(max-width:900px){
+  .two{grid-template-columns:minmax(0,560px);justify-content:center}
+  .top{flex-wrap:wrap}.top .home .mark{width:112px}
+  .panel{border-width:24px;border-image-width:24px;padding:2px}
+}
+@media(max-width:520px){
+  body{font-size:18px}
+  .stage{border-width:16px;border-image-width:24px;margin:0 -8px}
+  .top .home .mark{display:none}
+  .top{gap:9px;flex-wrap:nowrap;padding:10px 12px}.top .home .ico{width:36px}
+  .chip{font-size:17px;gap:4px}.chip img{width:21px;height:21px}
+  #out{border:0;border-image:none;width:44px;height:44px;padding:0;flex:none}#out img{display:block;width:34px}#out span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .stage .bg{inset:-12px;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px)}
+  .record{grid-template-columns:repeat(2,1fr)}.attrs{gap:2px 20px}
+  .plate.sm{height:42px;font-size:20px;border-width:0 22px;border-image-width:0 26px}
+  .bar{grid-template-columns:4.4em 1fr;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="/" aria-label="Skargath, front page"><img class="ico" src="/assets/v4/icon/icon-96.webp" width="96" height="96" alt=""><img class="mark" src="/assets/v5/wordmark-420.webp" width="420" height="137" alt=""></a>
+  <div class="chip" id="gold" hidden><img src="/assets/hero/kit/icon-gold.webp" alt="Gold"><span></span></div>
+  <div class="chip" id="gems" hidden><img src="/assets/hero/kit/icon-gems.webp" alt="Gems"><span></span></div>
+  <form id="admin" action="https://admin.hexboundapp.com/api/auth/site" method="post" hidden><input type="hidden" name="token"><button class="plate sm">Admin hall</button></form>
+  <button class="plate iron sm" id="out" hidden><img src="/assets/hero/kit/icon-door.webp" alt=""><span>Leave</span></button>
+</header>
+
+<main id="gate" hidden>
+  <div class="wall"><picture><source media="(max-width:700px)" srcset="/assets/v3/still-phone.webp"><img src="/assets/v3/still-wide.webp" alt=""></picture></div>
+  <section class="door">
+    <h1 class="inked">Who goes there?</h1>
+    <p class="lead">Sign in the way you do in the game, and see your hero here.</p>
+    <div class="panel"><div style="display:grid;gap:16px">
+      <button class="google" id="google"><img src="/assets/hero/kit/google.png" alt="">Sign in with Google</button>
+      <span class="or" aria-hidden="true"></span>
+      <form id="login" novalidate>
+        <label>Email<span class="field"><input name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required></span></label>
+        <label>Password<span class="field"><input class="pw" name="password" type="password" autocomplete="current-password" required><button class="eye" type="button" aria-label="Show the password" aria-pressed="false"><img src="/assets/hero/kit/mark-eye.webp" alt=""></button></span></label>
+        <p class="err" id="err" role="alert" hidden><img src="/assets/hero/kit/icon-pigeon-dead.webp" alt=""><span></span></p>
+        <button class="plate" id="enter">Open the gate</button>
+      </form>
+    </div></div>
+    <p class="fine"><b>Play through Apple or as a guest?</b> This door doesn't know you yet: your hero lives in the app for now.</p>
+  </section>
+</main>
+
+<main id="hall" hidden>
+  <h1 class="sr">Your hero</h1>
+  <div class="room" aria-hidden="true"><img id="room" alt=""></div>
+  <div class="two">
+    <div class="left"><div class="stage">
+      <div class="bg"><img id="bg" alt=""><img id="who" class="who" alt=""></div>
+      <div class="slots" id="slots"></div>
+      <div class="plateq"><p class="name"><span class="seal" id="lvl"></span><span id="name"></span></p><p class="cls" id="cls"></p></div>
+    </div>
+    <div class="panel" id="thingP" hidden><div class="thing" id="thing" aria-live="polite"></div></div></div>
+    <div class="side">
+      <div class="kin" id="kin" hidden></div>
+      <div class="bars">
+        <div class="bar">Health<div class="track"><i id="hpI"></i><em id="hp"></em></div></div>
+        <div class="bar">Stamina<div class="track st"><i id="stI"></i><em id="st"></em></div></div>
+        <div class="bar">XP<div class="track xp"><i id="xpI"></i><em id="xp"></em></div></div>
+      </div>
+      <section class="panel"><h2>In the arena</h2><div class="record" id="record"></div></section>
+      <section class="panel"><h2>What he fights with</h2><div class="attrs" id="attrs"></div></section>
+    </div>
+  </div>
+</main>
+
+<main id="nobody" hidden><div class="panel empty"><div><img src="/assets/hero/kit/icon-stranger.webp" alt=""><h1 class="inked" style="font-size:44px">Nobody by that name</h1><p id="nobodyT">This account has no hero yet. Heroes are born in the game.</p><a class="plate" href="https://apps.apple.com/app/id6760667613">Get the game</a></div></div></main>
+
+<footer><a href="/">The game</a><a href="/wiki">The Book</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><span>© 2026 Osetrov Design LLC</span></footer>
+<noscript><p style="padding:20px">This page needs JavaScript to read your hero.</p></noscript>
+<script src="/assets/hero/hero.js" defer></script>
+</body>
+</html>
