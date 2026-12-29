@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Book | Hexbound</title>
-<meta name="description" content="The book of Hexbound: the world, the story, its places and its people. Most of it is sealed until your hero opens it.">
+<title>The Book | Skargath</title>
+<meta name="description" content="The book of Skargath: the world, the story, its places and its people. Most of it is sealed until your hero opens it.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Hexbound">
-<meta property="og:title" content="The Book of Hexbound">
+<meta property="og:site_name" content="Skargath">
+<meta property="og:title" content="The Book of Skargath">
 <meta property="og:description" content="Most of it is sealed. It opens for the hero who earned it.">
-<meta property="og:image" content="https://www.hexboundapp.com/assets/v2/og.jpg">
+<meta property="og:image" content="https://www.skargath.com/assets/v5/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.hexboundapp.com/assets/v2/og.jpg">
+<meta name="twitter:image" content="https://www.skargath.com/assets/v5/og.jpg">
 <meta name="theme-color" content="#0b0907">
-<link rel="icon" type="image/png" href="/assets/v2/icon-64.png">
-<link rel="apple-touch-icon" href="/assets/v2/touch-180.png">
+<link rel="icon" type="image/png" href="/assets/v4/icon/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/v4/icon/touch-180.png">
 <link rel="preload" as="image" href="/assets/v3/wiki/lib/room.jpg">
 <style>
 @font-face{font-family:Pirata;src:url(/assets/v2/fonts/pirata.woff2) format("woff2");font-display:swap}
@@ -139,7 +139,7 @@ footer a{color:#b9a372}
 <div id="fit">
 <main id="stage">
 <img id="bg" src="/assets/v3/wiki/lib/room.jpg" alt="" style="left:-43px;top:0;width:476px;height:844px">
-<a id="brand" href="/" aria-label="Hexbound" style="left:10px;top:4px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;transition:opacity .3s"><img src="/assets/v3/icon-96.webp" width="34" height="34" alt="" style="border-radius:8px"></a>
+<a id="brand" href="/" aria-label="Skargath" style="left:10px;top:4px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;transition:opacity .3s"><img src="/assets/v4/icon/icon-96.webp" width="34" height="34" alt="" style="border-radius:8px"></a>
 <h1 id="ttl" class="pir" data-t="h1" style="left:0;right:0;top:48px;margin:0;text-align:center;font-size:34px;color:#e9c46a;text-shadow:0 2px 8px #000;pointer-events:none">The Library</h1>
 <div class="lang osw gold" role="group" aria-label="Language" style="right:56px;top:4px">
 <button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button>
@@ -190,12 +190,12 @@ var RU = { h1: 'Библиотека', crafts: 'Четыре ремесла', sc
   choose: 'Выберите страницу слева', shelf: 'На полку', contents: 'Оглавление', roll: 'Свернуть', found: 'НАЙДЕНО В ДОРОГЕ', scrollsLead: 'Свитки находят в игре: с хозяев испытаний, у торговцев, в шахте. Каждый дописывает страницу где-то на этих полках.', scrollsNote: 'Здесь они появятся, когда книга научится узнавать вашего героя.',
   kind: { weapon: 'оружие', chest: 'нагрудник', gloves: 'перчатки', helmet: 'шлем', boots: 'сапоги', belt: 'пояс', relic: 'реликвия', legs: 'поножи', amulet: 'амулет', ring: 'кольцо', accessory: 'щит', necklace: 'ожерелье', consumable: 'расходник' }, rare: { common: 'обычная', uncommon: 'необычная', rare: 'редкая', epic: 'эпическая', legendary: 'легендарная' }, lvl: 'уровень ',
   fail: 'Книга не открылась. Попробуйте чуть позже.', listen: 'Слушать', pause: 'Пауза', resume: 'Дальше', mute: 'Голос не дошёл. Ещё раз', soundOn: 'Включить звук', soundOff: 'Выключить звук',
-  title: 'Книга | Hexbound', titleOf: ' | Книга Hexbound' };
+  title: 'Книга | Skargath', titleOf: ' | Книга Skargath' };
 var EN = { book: 'The Book', pagesOpen: ' pages open to everyone', of: ' of ', pages: ' pages', volume: 'VOLUME ', ofVII: ' OF VIII', wax: 'Under wax: ', waxNext: '. The next breaks in the game at level ', follow: 'FOLLOW THE RIBBON',
   choose: 'Choose a page on the left', shelf: 'Back on the shelf', contents: 'Contents', roll: 'Roll it up', found: 'FOUND ON THE ROAD', scrollsLead: 'Scrolls are found in the game: on the keepers of the trials, at the merchants, in the mine. Each one writes a page somewhere on these shelves.', scrollsNote: 'They will lie here once the book learns to know your hero.',
   kind: {}, rare: {}, lvl: 'level ',
   fail: 'The book would not open. Try again in a moment.', listen: 'Listen', pause: 'Pause', resume: 'Continue', mute: 'The voice did not come through. Try again', soundOn: 'Sound on', soundOff: 'Sound off',
-  title: 'The Book | Hexbound', titleOf: ' | The Book of Hexbound' };
+  title: 'The Book | Skargath', titleOf: ' | The Book of Skargath' };
 var VOLS = [
   { num: 'I', cats: ['foundation', 'chronicle'], h: 154, asp: .775, en: ['Foundation', 'The Foundation', 'Whose blood it is, and why nobody can leave.'], ru: ['Основа', 'Основа', 'Чья это кровь и почему нельзя уйти.'] },
   { num: 'II', cats: ['faith', 'peoples', 'crafts'], h: 130, asp: .716, en: ['Faiths', 'Faiths & Peoples', 'What they believe, who they were, what they do to eat.'], ru: ['Вера', 'Вера и народы', 'Во что тут верят, кем были и чем кормятся.'] },

@@ -3,28 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hexbound: Dice Duels & Dungeons for iPhone</title>
-<meta name="description" content="Hexbound is a grimdark fantasy RPG for iPhone. Build a hero, duel with dice, hunt bosses and climb out of the dark alive. Free to play.">
-<link rel="canonical" href="https://www.hexboundapp.com/">
+<title>Skargath: Dice Duels & Dungeons for iPhone</title>
+<meta name="description" content="Skargath is a grimdark fantasy RPG for iPhone. Build a hero, duel with dice, hunt bosses and climb out of the dark alive. Free to play.">
+<link rel="canonical" href="https://www.skargath.com/">
 <meta name="apple-itunes-app" content="app-id=6760667613">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Hexbound">
-<meta property="og:url" content="https://www.hexboundapp.com/">
-<meta property="og:title" content="Hexbound: Dice Duels & Dungeons">
+<meta property="og:site_name" content="Skargath">
+<meta property="og:url" content="https://www.skargath.com/">
+<meta property="og:title" content="Skargath: Dice Duels & Dungeons">
 <meta property="og:description" content="Two fighters. Four dice. One walks out. Free on iPhone.">
-<meta property="og:image" content="https://www.hexboundapp.com/assets/v2/og.jpg">
+<meta property="og:image" content="https://www.skargath.com/assets/v5/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.hexboundapp.com/assets/v2/og.jpg">
+<meta name="twitter:image" content="https://www.skargath.com/assets/v5/og.jpg">
 <meta name="theme-color" content="#171320">
-<link rel="icon" type="image/png" href="/assets/v2/icon-64.png">
-<link rel="apple-touch-icon" href="/assets/v2/touch-180.png">
+<link rel="icon" type="image/png" href="/assets/v4/icon/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/v4/icon/touch-180.png">
 <link rel="preload" as="font" type="font/woff2" href="/assets/v2/fonts/pirata.woff2" crossorigin>
 <link rel="preload" as="image" href="/assets/v3/still-phone.webp" media="(max-width:700px)" fetchpriority="high">
 <link rel="preload" as="image" href="/assets/v3/still-wide.webp" media="(min-width:701px)" fetchpriority="high">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MobileApplication","name":"Hexbound: PvP Arena RPG","operatingSystem":"iOS 17.0 or later","applicationCategory":"GameApplication","contentRating":"18+","url":"https://www.hexboundapp.com/","installUrl":"https://apps.apple.com/app/id6760667613","image":"https://www.hexboundapp.com/assets/v2/og.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Skargath: PvP Arena RPG","operatingSystem":"iOS 17.0 or later","applicationCategory":"GameApplication","contentRating":"18+","url":"https://www.skargath.com/","installUrl":"https://apps.apple.com/app/id6760667613","image":"https://www.skargath.com/assets/v5/og.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <style>
 @font-face{font-family:Oswald;src:url(/assets/v3/duel/oswald.woff2) format("woff2");font-display:swap}
@@ -56,7 +56,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .top.on{background-color:rgba(23,19,32,.94)}
 .top .home{display:flex;align-items:center;gap:12px;opacity:0;transition:opacity .3s}
 .top.in .home,.top .home:focus-visible{opacity:1}
-.top .home .ico{width:38px;box-shadow:0 0 0 2px #120d18,0 0 0 3px #8f7444}.top .mark{width:124px}
+.top .home .ico{width:38px;box-shadow:0 0 0 2px #120d18}.top .mark{width:124px}
 .top::before{content:"";position:absolute;inset:0 0 -34px;z-index:-1;background:linear-gradient(rgba(16,14,25,.88),transparent);opacity:0;transition:opacity .3s;pointer-events:none}
 .top.in:not(.on)::before{opacity:1}
 .top nav{display:flex;gap:26px;margin-left:auto}
@@ -97,7 +97,7 @@ section{position:relative}
 #b{bottom:6%;width:min(92vw,760px);visibility:hidden}
 #b p{font:400 clamp(38px,5vw,84px)/.95 Pirata,serif;-webkit-text-stroke:.1em #0b0912;paint-order:stroke fill}
 .store{display:flex;align-items:center;gap:14px}
-.ico{border-radius:22.5%;background:#000;box-shadow:0 0 0 3px #120d18,0 0 0 5px #8f7444,0 5px 0 5px #120d18}
+.ico{border-radius:22.5%;background:#000;box-shadow:0 0 0 3px #120d18,0 5px 0 3px #120d18}
 .store .ico{width:60px;flex:none}
 .t small,.gate small{font-size:.86em;color:var(--bone);text-shadow:0 1px 0 #120d18,0 0 10px #120d18}
 .hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:grid;justify-items:center;gap:2px;text-shadow:0 1px 0 #000,0 0 10px #000;text-decoration:none}
@@ -115,7 +115,7 @@ section{position:relative}
 .reel::-webkit-scrollbar{display:none}
 .reel li{flex:0 0 clamp(236px,20.5vw,330px);scroll-snap-align:start}
 .shot{display:block;width:calc(100% - 14px);margin:7px;border:4px solid #120d18;border-radius:30px;overflow:hidden;background:#0c0a12;box-shadow:0 0 0 3px #8f7444,0 0 0 7px #120d18,0 22px 30px -8px rgba(6,4,10,.7);cursor:zoom-in;transition:translate .2s,box-shadow .2s}
-.shot img{width:100%;aspect-ratio:840/1720}
+.shot img{width:100%;aspect-ratio:840/1722}
 .shot:hover{translate:0 -6px;box-shadow:0 0 0 3px var(--gold),0 0 0 7px #120d18,0 28px 34px -8px rgba(6,4,10,.7)}
 .reel h3{font:400 clamp(25px,1.9vw,34px)/1 Pirata,serif;margin:20px 8px 6px}
 .reel p{margin:0 8px;color:#d6c8ad;line-height:1.3;text-wrap:pretty}
@@ -278,9 +278,8 @@ section{position:relative}
 .town .inked{padding:0 var(--pad);max-width:calc(1500px + 2*var(--pad));margin:0 auto clamp(26px,3.4vw,50px)}
 .doors{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1vw,18px);padding:0 var(--pad);max-width:calc(1700px + 2*var(--pad));margin:auto}
 .door{position:relative}
-.door .arch{overflow:hidden;border:4px solid #120d18;border-radius:50vw 50vw 10px 10px/22vw 22vw 10px 10px;box-shadow:0 0 0 3px #8f7444,0 0 0 7px #120d18;aspect-ratio:9/15;margin:7px}
-.door img{width:100%;height:100%;object-fit:cover;transition:scale .7s cubic-bezier(.2,.8,.2,1)}
-.door:hover img{scale:1.07}
+.portal{position:relative;filter:drop-shadow(0 16px 14px rgba(5,3,9,.7))}.portal span{position:absolute;overflow:hidden;background:#0c0a12}.portal span img{width:100%;height:100%;object-fit:cover;transition:scale .6s,filter .3s;filter:brightness(1.02)}.portal .case{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none}
+.door:hover .portal span img{scale:1.07;filter:brightness(1.18)}
 .door:nth-child(even){margin-top:clamp(0px,3vw,56px)}
 .door h3{font:400 clamp(25px,2vw,38px)/1 Pirata,serif;margin:18px 7px 6px}
 .door p{margin:0 7px;color:#d6c8ad;line-height:1.3}
@@ -306,18 +305,25 @@ section{position:relative}
 @keyframes gutter{0%,100%{opacity:1}41%{opacity:.93}44%{opacity:1}47%{opacity:.88}50%{opacity:1}83%{opacity:.95}86%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.gloom{animation:none}}
 
-/* ── gate ── */
-.gate{min-height:min(96svh,1000px);overflow:hidden;isolation:isolate;display:grid;align-items:center;padding:clamp(80px,9vw,140px) var(--pad)}
-.gate::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(23,19,32,.95),rgba(23,19,32,.74) 34%,transparent 62%),linear-gradient(var(--ink),transparent 20%,transparent 80%,var(--ink))}
-.gate .bg{object-position:72% 50%}.gate .ico{width:clamp(96px,9vw,148px)}
-.gate div{max-width:560px;display:grid;gap:24px;justify-items:start}
+/* ── gate: the game's own city, the first of the First dead behind the mountains ── */
+.gate{overflow:hidden;isolation:isolate;aspect-ratio:2800/1800;width:100%;display:grid;align-items:center;padding:0 var(--pad)}
+.gate::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(23,19,32,.93),rgba(23,19,32,.7) 30%,transparent 50%),linear-gradient(var(--ink),transparent 9%,transparent 90%,var(--ink))}
+.gate .view{position:absolute;inset:0;z-index:-2;width:100%;height:100%}.gate .view img{width:100%;height:100%;object-fit:cover}
+.gate .ico{width:clamp(96px,9vw,148px)}
+.gate .fire{position:absolute;z-index:-2;width:17%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;mix-blend-mode:screen;pointer-events:none;background:radial-gradient(closest-side,rgba(255,150,40,.62),rgba(255,100,20,.2) 45%,transparent);animation:flick 2.3s ease-in-out infinite}
+.gate .fire.a{left:56.6%;top:62%}.gate .fire.b{left:73.8%;top:62%}.gate .fire.c{left:65%;top:79%}.gate .fire.b{animation-duration:1.7s;animation-delay:-.6s}.gate .fire.c{width:15%;background:radial-gradient(closest-side,rgba(255,190,90,.5),transparent);animation-duration:4s}
+@keyframes flick{0%,100%{opacity:1}18%{opacity:.62;scale:.95}31%{opacity:.95}52%{opacity:.7;scale:1.04}74%{opacity:1}86%{opacity:.78}}
+.gate .murder{position:absolute;z-index:-1;left:0;top:9%;width:54px;aspect-ratio:1;background:url(/assets/v4/rem/crows.webp) 0 0/400% 100%;filter:brightness(.35);animation:flap .5s steps(4) infinite,flyby 26s linear infinite}
+.gate .murder+.murder{top:16%;width:38px;animation-duration:.42s,34s;animation-delay:0s,-15s}.gate .murder+.murder+.murder{top:5%;width:30px;animation-duration:.46s,41s;animation-delay:0s,-28s}
+@keyframes flap{to{background-position:-400% 0}}@keyframes flyby{from{transform:translateX(-10vw)}to{transform:translateX(108vw)}}
+.gate .call{max-width:min(560px,42vw);display:grid;gap:24px;justify-items:start}
 footer{background:var(--ink);padding:30px var(--pad) 44px;display:flex;flex-wrap:wrap;gap:12px 34px;align-items:center;font-size:.9em;color:#d6c8ad}
 footer img{width:150px}footer p{margin-left:auto}
 footer a{padding:9px 0}footer a:hover{color:var(--gold)}
 
 /* scenes ease in where the browser supports it; everything is visible without it */
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
-  .door .arch,.duel header>*,.descent header>*{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  .door .portal,.duel header>*,.descent header>*{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
   @keyframes lift{from{translate:0 60px}}
 }}
 
@@ -352,9 +358,9 @@ footer a{padding:9px 0}footer a:hover{color:var(--gold)}
   .cap{flex-wrap:wrap;bottom:40px}.cap .txt{width:100%;order:-1}.arrow{width:54px;height:54px}.cap{gap:14px}
   .doors{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scroll-padding:0 var(--pad)}
   .door{flex:0 0 62vw;max-width:290px;scroll-snap-align:start}.door:nth-child(even){margin-top:0}
-  .door .arch{border-radius:50vw 50vw 10px 10px/34vw 34vw 10px 10px}
-  .gate{align-items:end;min-height:min(92svh,780px)}
-  .gate::before{background:linear-gradient(var(--ink),transparent 18%,transparent 26%,rgba(23,19,32,.93) 56%,var(--ink))}
+  .gate{aspect-ratio:auto;display:block;padding-top:142vw;padding-bottom:20px}.gate .view{height:auto;bottom:auto;aspect-ratio:1100/1780}.gate .call{max-width:none;gap:18px}.gate .fire{width:36%}.gate .fire.c{width:34%}
+  .gate .fire.a{left:34.9%;top:117.7vw}.gate .fire.b{left:65.9%;top:117.7vw}.gate .fire.c{left:50%;top:136vw}
+  .gate::before{height:161.8vw;bottom:auto;background:linear-gradient(var(--ink),transparent 8%,transparent 82%,var(--ink) 99%)}
   footer p{margin-left:0;width:100%}
 }
 @media(max-width:480px){.top .mark{display:none}}
@@ -374,14 +380,163 @@ footer a{padding:9px 0}footer a:hover{color:var(--gold)}
   .store .ico{width:44px}.store .get.big{font-size:17px}.top:not(.on) .get{visibility:hidden}.fg{height:86vh}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}html{scroll-behavior:auto}}
+
+/* ── new art: He Who Remembers, the world, Skargath, the locals ── */
+.kit{border:26px solid transparent;border-image:url(/assets/v4/world/fk-panel.webp) 76 fill/38px;filter:drop-shadow(0 14px 16px rgba(6,4,10,.75))}
+.soon{display:inline-block;justify-self:start;font:400 14px/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#2a1a06;padding:.55em .9em .5em;border-radius:3px;background:linear-gradient(#f6dc8c,#d4a537,#8a6522);box-shadow:0 0 0 2px #120d18,0 3px 5px rgba(8,8,12,.6)}
+.link{color:var(--gold);font-weight:600;text-underline-offset:.2em;text-decoration-thickness:2px}
+.link:hover{color:#ffd98d}
+
+.rem{--bolt:0;--gx:0;--gy:0;height:clamp(760px,112svh,1220px);overflow:hidden;isolation:isolate;background:#0a0a10}
+.rem .sky{position:absolute;inset:-3% -2%;width:104%;height:106%;max-width:none;object-fit:cover;object-position:50% 22%;z-index:-5;opacity:.5;filter:saturate(.7);translate:calc(var(--gx)*-4px) calc(var(--gy)*-3px)}
+.rem::before{content:"";position:absolute;inset:0;z-index:-4;background:radial-gradient(ellipse 34% 60% at 62% 44%,rgba(8,8,12,.62),transparent),linear-gradient(90deg,rgba(10,10,16,.94),rgba(10,10,16,.55) 36%,transparent 56%),linear-gradient(var(--ink),transparent 16%)}
+.rem::after{content:"";position:absolute;inset:0;z-index:-4;background:radial-gradient(ellipse 70% 60% at 80% 0,rgba(150,170,225,.75),transparent);opacity:var(--bolt);pointer-events:none}
+#remgl{position:absolute;inset:0;width:100%;height:100%;z-index:-3;opacity:0;transition:opacity .6s;pointer-events:none}
+.rem.alive #remgl{opacity:1}
+#remman{position:absolute;top:1%;height:97%;aspect-ratio:900/1161;left:62%;translate:-50% 0;cursor:grab;z-index:0;border-radius:40%}
+#remman img{position:absolute;left:2.28%;top:3.54%;width:97.72%;height:96.46%;max-width:none;transition:opacity .4s}
+#remdrake{position:absolute;top:4%;height:62%;aspect-ratio:900/889;left:72%}
+#remdrake img{width:100%;height:100%;opacity:.8;transition:opacity .4s}
+#remman img,#remdrake img{pointer-events:none}
+.rem.alive #remman img,.rem.alive #remdrake img{opacity:0}
+.pack{position:absolute;inset:0;z-index:0;pointer-events:none}
+.pack img{position:absolute;width:auto;max-width:none;transform-origin:50% 100%;animation:heave 4.6s ease-in-out infinite;translate:calc(var(--gx)*-20px) calc(var(--gy)*-8px)}
+@keyframes heave{50%{transform:scale(1.018,1.03) rotate(.7deg)}}
+.pack img:nth-child(2n){animation-duration:5.7s;animation-delay:-2s}.pack img:nth-child(3n){animation-duration:3.9s;animation-delay:-1s}
+.haze{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:0;pointer-events:none;background:linear-gradient(transparent,rgba(14,13,22,.55) 46%,var(--ink) 93%)}
+.five{position:absolute;left:62%;bottom:-3%;width:clamp(620px,62vw,1080px);max-width:none;z-index:1;pointer-events:none;translate:calc(-50% + var(--gx)*-30px) 0}
+.rem .say{position:relative;z-index:3;max-width:calc(1500px + 2*var(--pad));margin:auto;height:100%;padding:0 var(--pad);display:grid;align-content:center;justify-items:start;gap:22px;pointer-events:none}
+.rem .say>*{max-width:min(29rem,29vw)}.rem .say .inked{max-width:36vw}.rem .say a,.rem .say button{pointer-events:auto}
+.rem .inked{font-size:clamp(44px,6vw,104px)}
+.rem .say p{text-shadow:0 1px 0 #120d18,0 0 10px #120d18}
+.rem blockquote{margin:0;padding-left:18px;border-left:3px solid var(--gold);color:#e2d3b4}
+.rem blockquote cite{display:block;font-style:normal;color:var(--gold);margin-top:4px}
+.row{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center}
+.rem.roar .stagey{animation:quake .5s 3 linear}
+@keyframes quake{25%{transform:translate(4px,-3px)}50%{transform:translate(-5px,2px)}75%{transform:translate(3px,4px)}}
+.film{border:0;padding:0;margin:auto;background:none;color:var(--bone);max-width:none;max-height:none;overflow:visible}
+.film::backdrop{background:rgba(14,10,20,.95)}
+.film video{display:block;height:min(86svh,1100px);max-width:92vw;aspect-ratio:9/16;border:4px solid #120d18;border-radius:18px;box-shadow:0 0 0 3px #8f7444;background:#000}
+.film .arrow{position:absolute;right:-84px;top:0}
+
+/* the whole land, from the wall down to the dragon: the page is the road */
+.world{background:linear-gradient(var(--ink) 80%,#0b0910);overflow:clip;padding-bottom:18px}
+.land{position:relative;width:100%;max-width:1900px;margin:auto;aspect-ratio:3/4}
+.land>picture img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.land::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(var(--ink),transparent 7%,transparent 91%,#0b0910),linear-gradient(90deg,var(--ink),transparent 7%,transparent 93%,var(--ink))}
+.world header{position:relative;z-index:3;padding:clamp(64px,7vw,110px) var(--pad) clamp(26px,3vw,44px);max-width:calc(1500px + 2*var(--pad));margin:auto;display:grid;grid-template-columns:1.05fr 1fr;gap:24px clamp(24px,5vw,90px);align-items:end}
+.world header>div{display:grid;gap:18px}
+.pin{position:absolute;z-index:3;width:clamp(58px,5.6vw,96px);aspect-ratio:200/230;margin:0;translate:-50% -50%;background:url(/assets/v4/world/pin.webp) center/contain no-repeat;filter:drop-shadow(0 5px 5px rgba(6,4,10,.8));transition:scale .25s cubic-bezier(.3,1.5,.5,1),filter .25s}
+.pin img{position:absolute;left:18%;top:20%;width:64%;height:60%;object-fit:contain}
+.pin b{position:absolute;left:50%;top:97%;translate:-50% 0;white-space:nowrap;font:400 clamp(20px,1.7vw,30px)/1 Pirata,serif;-webkit-text-stroke:.16em #120d18;paint-order:stroke fill}
+.pin:hover,.pin.on{scale:1.22;filter:drop-shadow(0 0 16px rgba(255,170,60,.85));z-index:4}.pin.on b,.pin:hover b{color:var(--gold)}
+.pin.wyrm{width:clamp(84px,9vw,150px)}.pin.wyrm img{left:-4%;top:-6%;width:108%;height:104%}
+.ember{position:absolute;z-index:1;border-radius:50%;translate:-50% -50%;pointer-events:none;mix-blend-mode:screen;animation:pulse 3.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.9)}}
+.mist{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.mist i{position:absolute;width:70%;height:13%;border-radius:50%;background:radial-gradient(closest-side,rgba(190,200,225,.24),transparent);animation:drift 60s linear infinite}
+@keyframes drift{from{transform:translateX(-120%)}to{transform:translateX(220%)}}
+.told{position:sticky;bottom:18px;z-index:6;width:min(600px,calc(100% - 28px));margin:-70px auto 0;display:grid;grid-template-columns:118px 1fr;gap:4px 18px;align-items:center;min-height:172px}
+.told img{grid-row:1/3;width:118px;height:118px;object-fit:contain;filter:drop-shadow(0 4px 4px #000)}
+.told h3{font:400 clamp(26px,2.4vw,36px)/1 Pirata,serif;color:var(--gold);align-self:end}
+.told p{line-height:1.25;align-self:start;min-height:2.5em}
+.told.swap>*{animation:rise2 .35s}
+@keyframes rise2{from{opacity:0;transform:translateY(8px)}}
+
+/* Skargath: the head and the lair are one painting, asleep and awake */
+.wyrmlair{height:clamp(680px,100svh,1100px);background:#0b0910;overflow:hidden;isolation:isolate}
+.wyrmlair .pic{position:absolute;right:0;top:0;bottom:0;width:min(100%,72vw);z-index:-2;-webkit-mask:linear-gradient(90deg,transparent,#000 38%);mask:linear-gradient(90deg,transparent,#000 38%)}
+.wyrmlair .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.wyrmlair .pic img+img{opacity:0;transition:opacity 1.1s}
+.wyrmlair.up .pic img+img{opacity:1}
+.wyrmlair.up .pic{animation:quake .4s 3 linear}
+.wyrmlair::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0b0910,transparent 16%,transparent 76%,var(--ink))}
+.wyrmlair .say{max-width:calc(1500px + 2*var(--pad));height:100%;margin:auto;padding:0 var(--pad);display:grid;align-content:center;justify-items:start;gap:20px}
+.wyrmlair .say>*{max-width:min(33rem,46vw)}
+.wyrmlair p{text-shadow:0 1px 0 #120d18,0 0 10px #120d18}
+
+/* everybody else */
+.wall{background:var(--ink);padding:0 0 clamp(10px,2vw,30px);overflow:hidden}
+.wall h3{font:400 clamp(30px,3vw,52px)/1 Pirata,serif;text-align:center;padding:0 var(--pad);margin-bottom:clamp(20px,2.4vw,36px)}
+.march{display:flex;width:max-content;animation:march 90s linear infinite}
+.march+.march{animation-direction:reverse;margin-top:-16px;animation-duration:110s}
+.wall:hover .march{animation-play-state:paused}
+@keyframes march{to{transform:translateX(-50%)}}
+.march img{height:clamp(130px,13vw,210px);width:auto;max-width:none;aspect-ratio:1;object-fit:contain;object-position:50% 100%;margin-right:clamp(2px,.8vw,14px);filter:drop-shadow(0 0 1px #000) brightness(.86);transition:filter .2s,scale .2s;transform-origin:50% 100%}
+.march img:hover{filter:brightness(1.15);scale:1.12}
+
+.folk{min-height:min(100svh,1050px);overflow:hidden;isolation:isolate;display:grid;grid-template-rows:auto 1fr auto;padding-top:clamp(64px,7vw,110px)}
+.folk .bg{object-position:50% 60%}
+.folk::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(var(--ink),rgba(23,19,32,.62) 30%,rgba(23,19,32,.35) 60%,var(--ink) 97%)}
+.folk header{padding:0 var(--pad);max-width:calc(1500px + 2*var(--pad));width:100%;margin:0 auto}
+.folk .inked{max-width:12em}
+.host{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,70px);align-items:end;max-width:1200px;width:100%;margin:0 auto;padding:0 var(--pad)}
+.host>img{height:clamp(340px,54svh,600px);width:100%;object-fit:contain;object-position:50% 100%;-webkit-mask:linear-gradient(#000 80%,transparent 99%);mask:linear-gradient(#000 80%,transparent 99%);filter:drop-shadow(0 0 2px #120d18)}
+.host .kit{align-self:center;display:grid;gap:10px;min-height:230px;align-content:center}
+.host h3{font:400 clamp(28px,2.7vw,44px)/1 Pirata,serif;color:var(--gold)}
+.host q{color:#e2d3b4}
+.cast{position:relative;z-index:2;display:flex;justify-content:center;gap:clamp(6px,1vw,16px);padding:18px var(--pad) clamp(50px,5vw,80px);background:linear-gradient(transparent,var(--ink) 40%)}
+.cast button{flex:0 1 92px;aspect-ratio:1;border-radius:50%;border:3px solid #120d18;overflow:hidden;background:radial-gradient(circle at 50% 35%,#5b4c63,#2a2036);box-shadow:inset 0 0 0 3px #7d6a4c,0 3px 0 #120d18;transition:translate .15s,box-shadow .15s}
+.cast img{width:100%;height:100%;object-fit:cover;object-position:50% 0;scale:1.5;transform-origin:50% 12%}
+.cast button:hover{translate:0 -4px}.cast button[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold),0 5px 0 3px #120d18}
+
+@media(max-width:899px){
+  .rem{height:auto;min-height:0;padding-bottom:min(150vw,900px)}
+  .rem::before{background:linear-gradient(var(--ink),rgba(10,10,16,.72) 34%,transparent 60%)}
+  .rem .say{height:auto;padding-top:64px;gap:16px}.rem .say>*,.rem .say .inked{max-width:none}
+  .rem .sky{object-position:50% 100%}
+  #remman{top:auto;bottom:4vw;height:auto;width:min(112vw,670px);left:47%}
+  #remdrake{top:auto;height:auto;width:min(66vw,400px);left:auto;right:-14vw;bottom:min(92vw,560px)}
+  .five{left:50%;width:min(132vw,790px);bottom:-3vw}
+  .pack img{scale:.62}.haze{height:min(70vw,420px)}
+  .film video{height:min(78svh,150vw)}.film .arrow{right:0;top:auto;bottom:-68px}.film{top:-50px}
+  .world header{grid-template-columns:1fr}
+  .roam{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.roam::-webkit-scrollbar{display:none}
+  .land{width:170vw;max-width:none}.pin b{font-size:21px}
+  .land::before{background:linear-gradient(var(--ink),transparent 7%,transparent 91%,#0b0910)}
+  .told{grid-template-columns:84px 1fr;gap:2px 12px;min-height:150px;margin-top:-60px}.told img{width:84px;height:84px}.told p{font-size:17px;min-height:3.7em}
+  .kit{border-width:20px;border-image-width:30px}
+  .wyrmlair{height:auto}.wyrmlair .pic{width:100%;height:118vw;bottom:auto;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+  .wyrmlair .say{padding-top:100vw;padding-bottom:60px}.wyrmlair .say>*{max-width:none}
+  .host{grid-template-columns:1fr;gap:0}.host>img{height:min(82vw,400px)}.host .kit{margin-top:-26px;min-height:210px;align-self:start}
+  .cast{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.cast button{flex:0 0 66px}
+}
+@media(min-width:900px) and (max-width:1240px){.top nav{gap:15px}.top .mark{display:none}}
+/* ── the relic: no phones in this city, so the screens sit in what people had: bone, iron and somebody's skull ── */
+.relic{--w:760;--h:1351;position:relative;display:block;width:100%;aspect-ratio:var(--w)/var(--h);cursor:pointer;filter:drop-shadow(0 18px 16px rgba(5,3,9,.7));transition:translate .25s cubic-bezier(.2,.8,.2,1),rotate .25s}
+.relic .scr{position:absolute;left:15.6%;top:11.6%;width:68.6%;height:77.6%;overflow:hidden;border-radius:7% / 3.4%;background:#0c0a12}
+.relic:not(.iron) .scr{filter:brightness(1.28) contrast(1.04)}.zoom img{filter:brightness(1.22) contrast(1.03)}
+.relic .scr img,.relic .scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.relic .scr video{opacity:0;transition:opacity .3s}.relic .scr video.on{opacity:1}
+.relic .case{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none}
+.relic.iron{--w:640;--h:1122}.relic.iron .scr{left:15%;top:12.4%;width:66%;height:80%;border-radius:2%}
+.relic:hover{translate:0 -8px;rotate:-.6deg}
+.playbtn{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;translate:-50% -50%;display:grid;place-items:center;border-radius:50%;border:3px solid #120d18;background:#eaa63f linear-gradient(#ffd07a,#e2902c 55%,#c76f1d);box-shadow:inset 0 2px 0 #ffe9b5,inset 0 -3px 0 #9c4f12,0 4px 0 #120d18,0 0 26px rgba(255,150,50,.45);transition:scale .2s}
+.relic:hover .playbtn{scale:1.1}.playbtn svg{width:52%;fill:#2a1405;margin-left:8%}
+.show{display:grid;grid-template-columns:minmax(0,430px) minmax(0,640px);gap:clamp(28px,6vw,110px);justify-content:center;align-items:center;padding:0 var(--pad);margin-bottom:clamp(40px,5vw,80px)}
+.pitch{display:grid;gap:26px;justify-items:start}.pitch .flip{margin-top:10px}
+.relic.big .playbtn{width:24%}
+.reel li{flex:0 0 clamp(218px,17vw,290px)}.reel h3{margin-top:16px}
+.films{background:var(--ink);padding:clamp(56px,6vw,100px) 0 clamp(20px,3vw,44px);overflow:hidden}
+.films header{display:grid;grid-template-columns:1.05fr 1fr;gap:24px clamp(24px,5vw,90px);align-items:end;padding:0 var(--pad);max-width:calc(1500px + 2*var(--pad));margin:0 auto clamp(26px,3vw,46px)}.films header>div{display:grid;gap:18px}
+.vault{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(18px,2.4vw,40px) clamp(10px,1.6vw,28px);padding:14px var(--pad);max-width:calc(1360px + 2*var(--pad));margin:auto}
+.vault h3{font:400 clamp(22px,1.8vw,32px)/1 Pirata,serif;text-align:center;margin-top:12px}
+.vault .scr img{filter:brightness(.82);transition:filter .3s,scale .6s}.vault .relic:hover .scr img{filter:brightness(1.1);scale:1.06}
+.vault .playbtn{width:26%}
+@media(max-width:899px){
+  .show{grid-template-columns:1fr;gap:26px}.show .relic.big{max-width:min(82vw,360px);margin:auto}.pitch{order:-1;gap:18px}.pitch .flip{display:none}
+  .reel li{flex-basis:min(62vw,270px)}
+  .films header{grid-template-columns:1fr}.vault{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);scrollbar-width:none;gap:16px}.vault::-webkit-scrollbar{display:none}.vault li{flex:0 0 min(56vw,240px);scroll-snap-align:start}
+}
+@media(prefers-reduced-motion:reduce){.march{transform:translateX(-6%)}}
 </style>
 </head>
 <body>
 
 <div class="top" id="top">
-  <a class="home" href="#hero" aria-label="Hexbound, back to top"><img class="ico" src="/assets/v3/icon-96.webp" width="96" height="96" alt=""><img class="mark" src="/assets/v2/wordmark-420.webp" width="400" height="131" alt=""></a>
+  <a class="home" href="#hero" aria-label="Skargath, back to top"><img class="ico" src="/assets/v4/icon/icon-96.webp" width="96" height="96" alt=""><img class="mark" src="/assets/v5/wordmark-420.webp" width="400" height="131" alt=""></a>
   <nav aria-label="Sections">
-    <a href="#screens">Screens</a><a href="#duel">Duel</a><a href="#heroes">Heroes</a><a href="#descent">The Descent</a><a href="#bosses">Bosses</a><a href="#town">Town</a><a class="bk" href="#book">The Book</a>
+    <a href="#screens">Screens</a><a href="#duel">Duel</a><a href="#heroes">Heroes</a><a href="#world">World</a><a href="#bosses">Bosses</a><a href="#descent">The Descent</a><a href="#folk">Townsfolk</a><a class="bk" href="#book">The Book</a>
   </nav>
   <a class="get" href="https://apps.apple.com/app/id6760667613">Get the game</a>
 </div>
@@ -395,10 +550,10 @@ footer a{padding:9px 0}footer a:hover{color:var(--gold)}
     <img class="fg r" id="R" src="/assets/v2/king-768.webp" width="720" height="707" alt="Bone King, a crowned skeleton warrior" fetchpriority="low">
     <div class="end"></div>
     <div class="t" id="a">
-      <h1><img src="/assets/v2/wordmark-1020.webp" width="972" height="318" alt="Hexbound" fetchpriority="high"></h1>
-      <div class="buy"><div class="store"><img class="ico" src="/assets/v3/icon-360.webp" width="360" height="360" alt="Hexbound app icon"><a class="get big" href="https://apps.apple.com/app/id6760667613"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.8 1.3 10.35.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.39.81 1.4-.02 2.29-1.27 3.14-2.53.99-1.45 1.4-2.85 1.42-2.93-.03-.01-2.72-1.04-2.74-4.13zM14.47 4.9c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.18 1.15.09 2.33-.59 3.04-1.45z"/></svg>Download on the App Store</a></div><small>Free on iPhone. Rated 18+.</small></div>
+      <h1><img src="/assets/v5/wordmark-1020.webp" width="972" height="318" alt="Skargath" fetchpriority="high"></h1>
+      <div class="buy"><div class="store"><img class="ico" src="/assets/v4/icon/icon-360.webp" width="360" height="360" alt="Skargath app icon"><a class="get big" href="https://apps.apple.com/app/id6760667613"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.8 1.3 10.35.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.39.81 1.4-.02 2.29-1.27 3.14-2.53.99-1.45 1.4-2.85 1.42-2.93-.03-.01-2.72-1.04-2.74-4.13zM14.47 4.9c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.18 1.15.09 2.33-.59 3.04-1.45z"/></svg>Download on the App Store</a></div><small>Free on iPhone. Rated 18+.</small></div>
     </div>
-    <div class="t" id="b"><p>Two fighters. Four dice.<br>One walks out.</p><div class="store"><img class="ico" src="/assets/v3/icon-360.webp" width="360" height="360" alt="Hexbound app icon"><a class="get big" href="https://apps.apple.com/app/id6760667613"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.8 1.3 10.35.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.39.81 1.4-.02 2.29-1.27 3.14-2.53.99-1.45 1.4-2.85 1.42-2.93-.03-.01-2.72-1.04-2.74-4.13zM14.47 4.9c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.18 1.15.09 2.33-.59 3.04-1.45z"/></svg>Download on the App Store</a></div></div>
+    <div class="t" id="b"><p>Two fighters. Four dice.<br>One walks out.</p><div class="store"><img class="ico" src="/assets/v4/icon/icon-360.webp" width="360" height="360" alt="Skargath app icon"><a class="get big" href="https://apps.apple.com/app/id6760667613"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.8 1.3 10.35.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.39.81 1.4-.02 2.29-1.27 3.14-2.53.99-1.45 1.4-2.85 1.42-2.93-.03-.01-2.72-1.04-2.74-4.13zM14.47 4.9c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.18 1.15.09 2.33-.59 3.04-1.45z"/></svg>Download on the App Store</a></div></div>
     <div class="hint" id="hint">Enter the city<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></div>
   </div>
 </section>
@@ -406,31 +561,49 @@ footer a{padding:9px 0}footer a:hover{color:var(--gold)}
 (()=>{const c=document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:!/[?&]force3d/.test(location.search)});
 if(c&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connection||{}).saveData){c.getExtension('WEBGL_lose_context')?.loseContext();document.getElementById('hero').classList.add('live');const s=document.createElement('script');s.src='/assets/v3/gate-scene.js';document.head.append(s)}})()</script>
 
+
+<section class="rem" id="rem">
+  <img class="sky" src="/assets/v4/rem/world.webp" width="1240" height="2204" alt="" loading="lazy">
+  <canvas id="remgl" aria-hidden="true"></canvas>
+  <div class="stagey" id="remdrake"><img src="/assets/v4/rem/dragon.webp" width="900" height="889" alt="" loading="lazy"></div>
+  <div id="remman"><img src="/assets/v4/rem/remembering.webp" width="1284" height="1635" alt="He Who Remembers: a scarred giant in a spiked crown, his hood packed with eyes, his right hand torn off" loading="lazy"></div>
+  <div class="pack" aria-hidden="true"><img src="/assets/v4/rem/b-glacier-troll.webp" width="400" height="400" style="left:33%;bottom:15%;height:36%;filter:brightness(.55)" alt="" loading="lazy"><img src="/assets/v4/rem/b-bone-colossus.webp" width="400" height="400" style="left:42%;bottom:20%;height:32%;filter:brightness(.5)" alt="" loading="lazy"><img src="/assets/v4/rem/b-lich-king.webp" width="400" height="400" style="left:77%;bottom:19%;height:32%;filter:brightness(.62)" alt="" loading="lazy"><img src="/assets/v4/rem/b-kraken-spawn.webp" width="400" height="400" style="left:86%;bottom:15%;height:40%;filter:brightness(.62)" alt="" loading="lazy"><img src="/assets/v4/rem/b-obsidian-guardian.webp" width="400" height="400" style="left:35.5%;bottom:3%;height:31%;filter:brightness(.8)" alt="" loading="lazy"><img src="/assets/v4/rem/b-plague-bearer.webp" width="400" height="400" style="left:80%;bottom:3%;height:31%;filter:brightness(.72)" alt="" loading="lazy"><img src="/assets/v4/rem/b-the-whispering-dark.webp" width="400" height="400" style="left:90%;bottom:0;height:36%" alt="" loading="lazy"></div>
+  <div class="haze"></div>
+  <img class="five" src="/assets/v4/rem/five.webp" width="1300" height="731" alt="Five fighters of five peoples stand on a ledge with their backs to you, dice on their belts" loading="lazy">
+  <div class="say">
+    <h2 class="inked">He remembers every blow</h2>
+    <p>Forty years ago five fighters tore off his right hand. He is alive, his blood is in the wells, and he is looking at you.</p>
+    <blockquote>“He is not cruel, son. The cruel forget. This one remembers.”<cite>Grotmund</cite></blockquote>
+    <div class="row"><button class="get big" id="play">Watch the film</button><a class="link" href="/wiki#he-who-remembers">Read his page</a></div>
+  </div>
+  <dialog class="film" id="film" aria-label="The Throw, the opening film"><video src="/assets/v5/film/intro.mp4" poster="/assets/v4/rem/film.jpg" preload="none" controls playsinline></video><button class="arrow" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></dialog>
+</section>
+
 <section class="screens" id="screens">
-  <header>
-    <img class="ico" src="/assets/v3/icon-360.webp" width="360" height="360" alt="Hexbound app icon: a grinning green goblin in a hexagonal frame" loading="lazy">
-    <div><h2 class="inked">See what you're walking into</h2><p class="lede">Real screens from the game. Tap one to get closer.</p></div>
-    <div class="flip"><button class="arrow" id="rp" aria-label="Previous screens"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button class="arrow" id="rn" aria-label="More screens"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div>
-  </header>
+  <div class="show">
+    <button class="relic big" id="trailer" aria-label="Watch the trailer, 30 seconds"><span class="scr"><img src="/assets/v4/film/trailer.jpg" width="720" height="1476" alt="A dragon rears up, violet light in its scales" loading="lazy"><video src="/assets/v4/shots/loop-deck.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span><img class="case" src="/assets/v4/relic/bone.webp" width="760" height="1351" alt="" loading="lazy"><span class="playbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+    <div class="pitch"><h2 class="inked">See what you're walking into</h2><p class="lede">Shot on a real iPhone, on the build that comes next: new city, new table, new everything. Thirty seconds, one fight, one dragon.</p>
+    <div class="row"><button class="get big" id="trailer2">Watch the trailer</button><span class="soon">Next update</span></div><div class="flip"><button class="arrow" id="rp" aria-label="Previous screens"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button class="arrow" id="rn" aria-label="More screens"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div></div>
+  </div>
   <ul class="reel" id="reel" tabindex="0" aria-label="Game screens">
-    <li><button class="shot" aria-label="Enlarge: Pick who walks in"><img src="/assets/v3/shots/gate-440.webp" srcset="/assets/v3/shots/gate-440.webp 440w, /assets/v3/shots/gate-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="Hero select screen with the goblin warrior Degon on a framed card" loading="lazy"></button><h3>Pick who walks in</h3><p>Swipe through your heroes, then open the gate.</p></li>
-    <li><button class="shot" aria-label="Enlarge: Roam the city"><img src="/assets/v3/shots/city2-440.webp" srcset="/assets/v3/shots/city2-440.webp 440w, /assets/v3/shots/city2-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="City hub with the torch-lit arena, the castle gate and quick buttons for quests and the inbox" loading="lazy"></button><h3>Roam the city</h3><p>Arena, dungeons, a tavern and a shop. The moon watches all of it.</p></li>
-    <li><button class="shot" aria-label="Enlarge: Pick your rival"><img src="/assets/v3/shots/arena2-440.webp" srcset="/assets/v3/shots/arena2-440.webp 440w, /assets/v3/shots/arena2-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="Arena screen with a hag assassin on a framed card, Silver II rank and an 18 percent win chance" loading="lazy"></button><h3>Pick your rival</h3><p>Real heroes, real ratings. Your odds glow on the card.</p></li>
-    <li><button class="shot" aria-label="Enlarge: Duel on the dice"><img src="/assets/v3/shots/duel2-440.webp" srcset="/assets/v3/shots/duel2-440.webp 440w, /assets/v3/shots/duel2-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="3D dice duel on a blood-red mat, the dice of round three tumbling across the table" loading="lazy"></button><h3>Duel on the dice</h3><p>Flick the dice up the table. Your guard against their strike.</p></li>
-    <li><button class="shot" aria-label="Enlarge: Win and get paid"><img src="/assets/v3/shots/victory2-440.webp" srcset="/assets/v3/shots/victory2-440.webp 440w, /assets/v3/shots/victory2-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="Victory card over the Shadow Stalker with gold, experience and leather sandals as loot" loading="lazy"></button><h3>Win and get paid</h3><p>Gold, experience and loot, stars for a clean win.</p></li>
-    <li><button class="shot" aria-label="Enlarge: Wake the next boss"><img src="/assets/v3/shots/reveal2-440.webp" srcset="/assets/v3/shots/reveal2-440.webp 440w, /assets/v3/shots/reveal2-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="New Boss Awakens screen with the armored Iron Guardian behind a spiked shield" loading="lazy"></button><h3>Wake the next boss</h3><p>Clear a stage and something bigger opens its eyes.</p></li>
-    <li><button class="shot" aria-label="Enlarge: Train on monsters"><img src="/assets/v3/shots/camp2-440.webp" srcset="/assets/v3/shots/camp2-440.webp 440w, /assets/v3/shots/camp2-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="Training Camp map with the Shadow Stalker on stage seven" loading="lazy"></button><h3>Train on monsters</h3><p>Ten stages in the camp. Each one bites harder.</p></li>
-    <li><button class="shot" aria-label="Enlarge: Descend"><img src="/assets/v3/shots/descent2-440.webp" srcset="/assets/v3/shots/descent2-440.webp 440w, /assets/v3/shots/descent2-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="The Descent title screen with a cross-section of three depths" loading="lazy"></button><h3>Descend</h3><p>Three depths, three guardians. Whatever you carry, you can lose.</p></li>
-    <li><button class="shot" aria-label="Enlarge: Choose a tunnel"><img src="/assets/v3/shots/paths2-440.webp" srcset="/assets/v3/shots/paths2-440.webp 440w, /assets/v3/shots/paths2-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="Two crypt passages, one with red eyes, one with violet mist, and a choice between Monster and Mystery" loading="lazy"></button><h3>Choose a tunnel</h3><p>A hiss in the left one, violet light in the right.</p></li>
-    <li><button class="shot" aria-label="Enlarge: Treasure, fire or a trader"><img src="/assets/v3/shots/tunnels2-440.webp" srcset="/assets/v3/shots/tunnels2-440.webp 440w, /assets/v3/shots/tunnels2-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="Three dark tunnels with Treasure, Campfire and Merchant to choose from" loading="lazy"></button><h3>Treasure, fire or a trader</h3><p>Three tunnels yawn ahead. Pick one.</p></li>
-    <li><button class="shot" aria-label="Enlarge: Crack the chest"><img src="/assets/v3/shots/chest2-440.webp" srcset="/assets/v3/shots/chest2-440.webp 440w, /assets/v3/shots/chest2-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="An old oak chest burst open, gold and an epic warhorn inside" loading="lazy"></button><h3>Crack the chest</h3><p>Gold spills out. Half of it is lost if you fall.</p></li>
-    <li><button class="shot" aria-label="Enlarge: Touch the right rune"><img src="/assets/v3/shots/runes2-440.webp" srcset="/assets/v3/shots/runes2-440.webp 440w, /assets/v3/shots/runes2-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="A vault door with three glowing violet runes lit by two torches" loading="lazy"></button><h3>Touch the right rune</h3><p>One opens the vault, one is a trap.</p></li>
-    <li><button class="shot" aria-label="Enlarge: Haggle in the dark"><img src="/assets/v3/shots/merchant2-440.webp" srcset="/assets/v3/shots/merchant2-440.webp 440w, /assets/v3/shots/merchant2-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="A hooded hag merchant behind her counter with a red potion, potions and torches for sale" loading="lazy"></button><h3>Haggle in the dark</h3><p>"Coin from your bag, friend. You won't need it if you're dead."</p></li>
-    <li><button class="shot" aria-label="Enlarge: Grow the tree"><img src="/assets/v3/shots/talents2-440.webp" srcset="/assets/v3/shots/talents2-440.webp 440w, /assets/v3/shots/talents2-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="Talent tree with Resilience, Faith, Executioner and Berserker branches" loading="lazy"></button><h3>Grow the tree</h3><p>Forty-eight points, four paths.</p></li>
-    <li><button class="shot" aria-label="Enlarge: Come back tomorrow"><img src="/assets/v3/shots/tribute2-440.webp" srcset="/assets/v3/shots/tribute2-440.webp 440w, /assets/v3/shots/tribute2-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="Daily Tribute screen with an iron-bound chest and seven days of rewards" loading="lazy"></button><h3>Come back tomorrow</h3><p>A chest a day, seven days, gems at the end.</p></li>
-    <li><button class="shot" aria-label="Enlarge: Drink with the locals"><img src="/assets/v3/shots/tavern2-440.webp" srcset="/assets/v3/shots/tavern2-440.webp 440w, /assets/v3/shots/tavern2-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="Tavern full of characters with the shared chest, Dungeon Rush and the Gold Mine" loading="lazy"></button><h3>Drink with the locals</h3><p>The barkeep, the fortune-teller and the dice table.</p></li>
-    <li><button class="shot" aria-label="Enlarge: Buy from a goblin"><img src="/assets/v3/shots/shop2-440.webp" srcset="/assets/v3/shots/shop2-440.webp 440w, /assets/v3/shots/shop2-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="Goblin Trading Post with weapons in rarity frames" loading="lazy"></button><h3>Buy from a goblin</h3><p>"Gold first. Then we talk."</p></li>
-    <li><button class="shot" aria-label="Enlarge: Change your face"><img src="/assets/v3/shots/looks-440.webp" srcset="/assets/v3/shots/looks-440.webp 440w, /assets/v3/shots/looks-840.webp 840w" sizes="(max-width:899px) 70vw, 330px" width="840" height="1720" alt="Appearance screen with a grid of hero portraits" loading="lazy"></button><h3>Change your face</h3><p>A wardrobe of portraits, from knight to lunatic.</p></li>
+    <li><button class="relic" aria-label="Enlarge: He looks up when you come in"><span class="scr"><img src="/assets/v5/title-460.webp" srcset="/assets/v5/title-460.webp 460w, /assets/v5/title-840.webp 840w" sizes="(max-width:899px) 54vw, 240px" width="840" height="1722" alt="Game screen: He looks up when you come in" loading="lazy"></span><img class="case" src="/assets/v4/relic/bone.webp" width="760" height="1351" alt="" loading="lazy"></button><h3>He looks up when you come in</h3><p>He Who Remembers, on the first screen. Tap him and find out why not.</p></li>
+    <li><button class="relic" aria-label="Enlarge: Pick who walks in"><span class="scr"><img src="/assets/v4/shots/gate-460.webp" srcset="/assets/v4/shots/gate-460.webp 460w, /assets/v4/shots/gate-840.webp 840w" sizes="(max-width:899px) 54vw, 240px" width="840" height="1722" alt="Game screen: Pick who walks in" loading="lazy"></span><img class="case" src="/assets/v4/relic/bone.webp" width="760" height="1351" alt="" loading="lazy"></button><h3>Pick who walks in</h3><p>Your heroes stand on the shelf as little wooden figures.</p></li>
+    <li><button class="relic" aria-label="Enlarge: Let the dragon deal"><span class="scr"><img src="/assets/v4/shots/born-460.webp" srcset="/assets/v4/shots/born-460.webp 460w, /assets/v4/shots/born-840.webp 840w" sizes="(max-width:899px) 54vw, 240px" width="840" height="1722" alt="Game screen: Let the dragon deal" loading="lazy"><video src="/assets/v4/shots/loop-deck.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span><img class="case" src="/assets/v4/relic/bone.webp" width="760" height="1351" alt="" loading="lazy"></button><h3>Let the dragon deal</h3><p>He holds the cards: what you were born, what you fight with, what you are called.</p></li>
+    <li><button class="relic" aria-label="Enlarge: Build something ugly"><span class="scr"><img src="/assets/v4/shots/create-460.webp" srcset="/assets/v4/shots/create-460.webp 460w, /assets/v4/shots/create-840.webp 840w" sizes="(max-width:899px) 54vw, 240px" width="840" height="1722" alt="Game screen: Build something ugly" loading="lazy"></span><img class="case" src="/assets/v4/relic/bone.webp" width="760" height="1351" alt="" loading="lazy"></button><h3>Build something ugly</h3><p>Five peoples, four crafts, every one of them a face only a crow could love.</p></li>
+    <li><button class="relic" aria-label="Enlarge: Roam the city"><span class="scr"><img src="/assets/v4/shots/hub-460.webp" srcset="/assets/v4/shots/hub-460.webp 460w, /assets/v4/shots/hub-840.webp 840w" sizes="(max-width:899px) 54vw, 240px" width="840" height="1722" alt="Game screen: Roam the city" loading="lazy"></span><img class="case" src="/assets/v4/relic/bone.webp" width="760" height="1351" alt="" loading="lazy"></button><h3>Roam the city</h3><p>The arena, the wells, the wall. The water is blue. Do not ask.</p></li>
+    <li><button class="relic" aria-label="Enlarge: Talk to the locals"><span class="scr"><img src="/assets/v4/shots/talk-460.webp" srcset="/assets/v4/shots/talk-460.webp 460w, /assets/v4/shots/talk-840.webp 840w" sizes="(max-width:899px) 54vw, 240px" width="840" height="1722" alt="Game screen: Talk to the locals" loading="lazy"></span><img class="case" src="/assets/v4/relic/bone.webp" width="760" height="1351" alt="" loading="lazy"></button><h3>Talk to the locals</h3><p>“Ten fingers. Good.” He counts everyone’s.</p></li>
+    <li><button class="relic" aria-label="Enlarge: Pick your rival"><span class="scr"><img src="/assets/v4/shots/arena-460.webp" srcset="/assets/v4/shots/arena-460.webp 460w, /assets/v4/shots/arena-840.webp 840w" sizes="(max-width:899px) 54vw, 240px" width="840" height="1722" alt="Game screen: Pick your rival" loading="lazy"><video src="/assets/v4/shots/loop-arena.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span><img class="case" src="/assets/v4/relic/bone.webp" width="760" height="1351" alt="" loading="lazy"></button><h3>Pick your rival</h3><p>Real heroes, real ratings. Your odds glow on the card.</p></li>
+    <li><button class="relic" aria-label="Enlarge: Meet him at the curtain"><span class="scr"><img src="/assets/v4/shots/vs-460.webp" srcset="/assets/v4/shots/vs-460.webp 460w, /assets/v4/shots/vs-840.webp 840w" sizes="(max-width:899px) 54vw, 240px" width="840" height="1722" alt="Game screen: Meet him at the curtain" loading="lazy"></span><img class="case" src="/assets/v4/relic/bone.webp" width="760" height="1351" alt="" loading="lazy"></button><h3>Meet him at the curtain</h3><p>Somebody’s face is still in it.</p></li>
+    <li><button class="relic" aria-label="Enlarge: Throw"><span class="scr"><img src="/assets/v4/shots/dice-460.webp" srcset="/assets/v4/shots/dice-460.webp 460w, /assets/v4/shots/dice-840.webp 840w" sizes="(max-width:899px) 54vw, 240px" width="840" height="1722" alt="Game screen: Throw" loading="lazy"><video src="/assets/v4/shots/loop-dice.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span><img class="case" src="/assets/v4/relic/bone.webp" width="760" height="1351" alt="" loading="lazy"></button><h3>Throw</h3><p>Your dice go up the table, his come down. The crowd leans in.</p></li>
+    <li><button class="relic" aria-label="Enlarge: See where it landed"><span class="scr"><img src="/assets/v4/shots/zones-460.webp" srcset="/assets/v4/shots/zones-460.webp 460w, /assets/v4/shots/zones-840.webp 840w" sizes="(max-width:899px) 54vw, 240px" width="840" height="1722" alt="Game screen: See where it landed" loading="lazy"></span><img class="case" src="/assets/v4/relic/bone.webp" width="760" height="1351" alt="" loading="lazy"></button><h3>See where it landed</h3><p>Head, chest or legs. What you hit, and what he did not guard.</p></li>
+    <li><button class="relic" aria-label="Enlarge: Hear them roar"><span class="scr"><img src="/assets/v4/shots/victory-460.webp" srcset="/assets/v4/shots/victory-460.webp 460w, /assets/v4/shots/victory-840.webp 840w" sizes="(max-width:899px) 54vw, 240px" width="840" height="1722" alt="Game screen: Hear them roar" loading="lazy"><video src="/assets/v4/shots/loop-win.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span><img class="case" src="/assets/v4/relic/bone.webp" width="760" height="1351" alt="" loading="lazy"></button><h3>Hear them roar</h3><p>They were cheering for him a minute ago.</p></li>
+    <li><button class="relic" aria-label="Enlarge: Cross him out"><span class="scr"><img src="/assets/v4/shots/wanted-460.webp" srcset="/assets/v4/shots/wanted-460.webp 460w, /assets/v4/shots/wanted-840.webp 840w" sizes="(max-width:899px) 54vw, 240px" width="840" height="1722" alt="Game screen: Cross him out" loading="lazy"></span><img class="case" src="/assets/v4/relic/bone.webp" width="760" height="1351" alt="" loading="lazy"></button><h3>Cross him out</h3><p>Rating, gold, experience. One poster fewer on the wall.</p></li>
+    <li><button class="relic" aria-label="Enlarge: Walk past the wall"><span class="scr"><img src="/assets/v4/shots/world-460.webp" srcset="/assets/v4/shots/world-460.webp 460w, /assets/v4/shots/world-840.webp 840w" sizes="(max-width:899px) 54vw, 240px" width="840" height="1722" alt="Game screen: Walk past the wall" loading="lazy"><video src="/assets/v4/shots/loop-world.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span><img class="case" src="/assets/v4/relic/bone.webp" width="760" height="1351" alt="" loading="lazy"></button><h3>Walk past the wall</h3><p>A glacier, a volcano, and somebody in the river who talks.</p></li>
+    <li><button class="relic" aria-label="Enlarge: Unroll the big map"><span class="scr"><img src="/assets/v4/shots/skin-460.webp" srcset="/assets/v4/shots/skin-460.webp 460w, /assets/v4/shots/skin-840.webp 840w" sizes="(max-width:899px) 54vw, 240px" width="840" height="1722" alt="Game screen: Unroll the big map" loading="lazy"></span><img class="case" src="/assets/v4/relic/bone.webp" width="760" height="1351" alt="" loading="lazy"></button><h3>Unroll the big map</h3><p>Nobody admits to drawing it.</p></li>
+    <li><button class="relic" aria-label="Enlarge: Take a book down"><span class="scr"><img src="/assets/v4/shots/lib-460.webp" srcset="/assets/v4/shots/lib-460.webp 460w, /assets/v4/shots/lib-840.webp 840w" sizes="(max-width:899px) 54vw, 240px" width="840" height="1722" alt="Game screen: Take a book down" loading="lazy"><video src="/assets/v4/shots/loop-library.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span><img class="case" src="/assets/v4/relic/bone.webp" width="760" height="1351" alt="" loading="lazy"></button><h3>Take a book down</h3><p>Eight volumes, a candle and something in the corner.</p></li>
+    <li><button class="relic" aria-label="Enlarge: Read what the city paid"><span class="scr"><img src="/assets/v4/shots/books-460.webp" srcset="/assets/v4/shots/books-460.webp 460w, /assets/v4/shots/books-840.webp 840w" sizes="(max-width:899px) 54vw, 240px" width="840" height="1722" alt="Game screen: Read what the city paid" loading="lazy"></span><img class="case" src="/assets/v4/relic/bone.webp" width="760" height="1351" alt="" loading="lazy"></button><h3>Read what the city paid</h3><p>Pages open as you live long enough to earn them.</p></li>
+    <li><button class="relic" aria-label="Enlarge: Break the seals"><span class="scr"><img src="/assets/v5/seal-460.webp" srcset="/assets/v5/seal-460.webp 460w, /assets/v5/seal-840.webp 840w" sizes="(max-width:899px) 54vw, 240px" width="840" height="1722" alt="Game screen: Break the seals" loading="lazy"></span><img class="case" src="/assets/v4/relic/bone.webp" width="760" height="1351" alt="" loading="lazy"></button><h3>Break the seals</h3><p>Three trials hold the gate. The skeleton is keeping count.</p></li>
+    <li><button class="relic" aria-label="Enlarge: Listen to Kazzar"><span class="scr"><img src="/assets/v4/shots/kazzar-460.webp" srcset="/assets/v4/shots/kazzar-460.webp 460w, /assets/v4/shots/kazzar-840.webp 840w" sizes="(max-width:899px) 54vw, 240px" width="840" height="1722" alt="Game screen: Listen to Kazzar" loading="lazy"></span><img class="case" src="/assets/v4/relic/bone.webp" width="760" height="1351" alt="" loading="lazy"></button><h3>Listen to Kazzar</h3><p>“Fresh meat!” That is his good mood.</p></li>
   </ul>
   <dialog class="zoom" id="zoom" aria-label="Game screen"><img alt=""><p></p>
     <button class="arrow p" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button class="arrow n" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button><button class="arrow x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
@@ -469,15 +642,27 @@ if(c&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connec
   <svg class="tear" viewBox="0 0 1600 64" preserveAspectRatio="none" aria-hidden="true" data-tear></svg>
 </section>
 
-<section class="descent" id="descent">
+<section class="world" id="world">
   <header>
-    <h2 class="inked">Go down rich, come up alive</h2>
-    <p class="lede">The Descent is a dungeon run in three depths. Pick your tunnel by what you hear in the dark. Beat a guardian and choose: climb out with everything, or go deeper. Die, and half your bag stays below.</p>
+    <h2 class="inked">There is a world past the wall</h2>
+    <div><p class="lede">Ten ways down, a story under every stone, and one road that goes past all of them. Walk it: it starts at the city gate and ends at the dragon.</p><span class="soon">Opens with the next update</span></div>
   </header>
-  <div class="gates">
-    <article class="gateway"><img src="/assets/v2/depth-ossuary-1290.webp" srcset="/assets/v2/depth-ossuary-760.webp 760w, /assets/v2/depth-ossuary-1290.webp 1290w" sizes="(max-width:899px) 100vw, 50vw" alt="A crowned skeleton king steps out of a tomb doorway" loading="lazy"><div><h3>The Ossuary</h3><p>The city's last lamp gutters out behind you. Down here, the dead get up again.</p></div></article>
-    <article class="gateway"><img src="/assets/v2/depth-warrens-1290.webp" srcset="/assets/v2/depth-warrens-760.webp 760w, /assets/v2/depth-warrens-1290.webp 1290w" sizes="(max-width:899px) 100vw, 50vw" alt="A one-eyed horned shadow crouches in a mine tunnel" loading="lazy"><div><h3>The Shadow Warrens</h3><p>Your torch is the only light for a mile. Something down here hates it.</p></div></article>
-    <article class="gateway"><img src="/assets/v2/depth-molten-1290.webp" srcset="/assets/v2/depth-molten-760.webp 760w, /assets/v2/depth-molten-1290.webp 1290w" sizes="(max-width:899px) 100vw, 50vw" alt="A giant armoured warden blocks a gate between rivers of lava" loading="lazy"><div><h3>The Molten Heart</h3><p>The stone is hot underfoot. The Warden has held this gate for a thousand years.</p></div></article>
+  <div class="roam" id="roam"><div class="land" id="land">
+    <picture><source media="(max-width:899px)" srcset="/assets/v4/world/map-1300.webp"><img src="/assets/v4/world/map-2200.webp" width="2200" height="2933" alt="A painted map: the city wall at the top, then a glacier, red canyons, a volcano, a temple of light, a clockwork ruin and a crystal cave at the bottom" loading="lazy"></picture>
+    <i class="ember" style="left:55.9%;top:56.5%;width:26%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(255,110,20,.55),transparent)"></i><i class="ember" style="left:82.1%;top:90.0%;width:24%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(160,60,255,.5),transparent)"></i><i class="ember" style="left:14.1%;top:68.5%;width:17%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(255,225,140,.45),transparent)"></i><i class="ember" style="left:88.1%;top:62.5%;width:18%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(130,50,230,.45),transparent)"></i><i class="ember" style="left:50.1%;top:6.0%;width:14%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(255,170,60,.45),transparent)"></i>
+    <div class="mist"><i style="top:9%;animation-duration:70s;animation-delay:-20s"></i><i style="top:26%;animation-duration:95s;animation-delay:-60s"></i><i style="top:44%;animation-duration:80s;animation-delay:-10s"></i><i style="top:58%;animation-duration:110s;animation-delay:-75s"></i><i style="top:72%;animation-duration:76s;animation-delay:-44s"></i><i style="top:86%;animation-duration:90s;animation-delay:-30s"></i></div>
+    <button class="pin" data-r="training-camp" data-t="The first Arena fighters built it. They left. Something else moved in." style="left:20.00%;top:22.00%"><img src="/assets/v4/wall/boss-arena-warden.webp" width="260" height="260" alt="" loading="lazy"><b>Training Camp</b></button><button class="pin" data-r="desecrated-catacombs" data-t="Kings were buried here with their dice. They want another throw." style="left:80.80%;top:21.00%"><img src="/assets/v4/wall/boss-lich-king.webp" width="260" height="260" alt="" loading="lazy"><b>Desecrated Catacombs</b></button><button class="pin" data-r="frozen-abyss" data-t="An army marched in to hide. The ice kept every one of them." style="left:40.80%;top:40.00%"><img src="/assets/v4/wall/boss-glacius-the-eternal.webp" width="260" height="260" alt="" loading="lazy"><b>Frozen Abyss</b></button><button class="pin" data-r="scorched-mines" data-t="The miners dug for bones and struck fire. The carts still run. Nobody pushes them." style="left:87.87%;top:42.50%"><img src="/assets/v4/wall/boss-pyrax-the-molten-king.webp" width="260" height="260" alt="" loading="lazy"><b>Scorched Mines</b></button><button class="pin" data-r="fungal-grotto" data-t="Something fell asleep under the swamp. What grows on it breathes in its place." style="left:12.53%;top:47.50%"><img src="/assets/v4/wall/boss-the-overgrowth.webp" width="260" height="260" alt="" loading="lazy"><b>Fungal Grotto</b></button><button class="pin" data-r="volcanic-forge" data-t="The five peoples hammered the first runes here. The fire has not gone out since." style="left:55.87%;top:61.50%"><img src="/assets/v4/wall/boss-pyrox.webp" width="260" height="260" alt="" loading="lazy"><b>Volcanic Forge</b></button><button class="pin" data-r="shadow-realm" data-t="The gate stood here before the city did. It opens from the other side." style="left:88.13%;top:62.50%"><img src="/assets/v4/wall/boss-the-whispering-dark.webp" width="260" height="260" alt="" loading="lazy"><b>Shadow Realm</b></button><button class="pin" data-r="realm-of-light" data-t="The light in the last temple does not care who it burns." style="left:14.13%;top:68.50%"><img src="/assets/v4/wall/boss-the-heart-of-the-ray.webp" width="260" height="260" alt="" loading="lazy"><b>Realm of Light</b></button><button class="pin" data-r="clockwork-citadel" data-t="The gears still turn. The builders are inside them." style="left:17.47%;top:86.75%"><img src="/assets/v4/wall/boss-the-grand-engine.webp" width="260" height="260" alt="" loading="lazy"><b>Clockwork Citadel</b></button><button class="pin" data-r="infernal-throne" data-t="Whoever sat here last ruled the dead. The seat is still warm." style="left:46.00%;top:88.50%"><img src="/assets/v4/wall/boss-archfiend-malachar.webp" width="260" height="260" alt="" loading="lazy"><b>Infernal Throne</b></button><button class="pin wyrm" data-t="Skargath sleeps while the city fights. The watchman on the tower has looked only this way for forty years." style="left:82.1%;top:89%"><img src="/assets/v4/rem/dragon.webp" width="900" height="889" alt="" loading="lazy"><b>The Dragon’s Lair</b></button>
+  </div></div>
+  <div class="told kit" id="told" aria-live="polite"><img src="/assets/v4/wall/boss-arena-warden.webp" width="260" height="260" alt=""><h3>Training Camp</h3><p>The first Arena fighters built it. They left. Something else moved in.</p></div>
+</section>
+
+<section class="wyrmlair" id="dragon">
+  <div class="pic"><img src="/assets/v4/world/dragon-asleep.webp" width="1152" height="2048" alt="A black dragon with golden horns lying on a hill of bones" loading="lazy"><img src="/assets/v4/world/dragon-awake.webp" width="1152" height="2048" alt="" loading="lazy"></div>
+  <div class="say">
+    <h2 class="inked">He does not burn cities. He drinks them.</h2>
+    <p class="lede">Skargath, the Blue Hunger. On the first night he drank five. The walls still stand, and the people sit where they sat, dry and light.</p>
+    <p class="lede">The grate on his lair opens to one thing only, the Right Hand. Five hold its fingers, and none of them will give one up nicely.</p>
+    <div class="row"><span class="soon">His door is still shut</span><a class="link" href="/wiki#skargath-the-blue-hunger">Read about him first</a></div>
   </div>
 </section>
 
@@ -494,14 +679,41 @@ if(c&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connec
   <svg class="tear" viewBox="0 0 1600 64" preserveAspectRatio="none" aria-hidden="true" data-tear></svg>
 </section>
 
+<section class="films" id="films">
+  <header><h2 class="inked">Ten films about ten bad places</h2><div><p class="lede">Every trial stands on something, and it is not always dead. Twenty seconds each. Turn the sound on.</p><span class="soon">Living dungeons, next update</span></div></header>
+  <ol class="vault" tabindex="0" aria-label="Dungeon films"><li><button class="relic iron" data-film="/assets/v5/film/training-camp.mp4" data-poster="/assets/v4/film/training-camp.jpg" aria-label="Watch: Training Camp"><span class="scr"><img src="/assets/v4/film/training-camp.jpg" width="608" height="1080" alt="" loading="lazy"></span><img class="case" src="/assets/v4/relic/iron.webp" width="640" height="1122" alt="" loading="lazy"><span class="playbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button><h3>Training Camp</h3></li><li><button class="relic iron" data-film="/assets/v5/film/desecrated-catacombs.mp4" data-poster="/assets/v4/film/desecrated-catacombs.jpg" aria-label="Watch: Desecrated Catacombs"><span class="scr"><img src="/assets/v4/film/desecrated-catacombs.jpg" width="608" height="1080" alt="" loading="lazy"></span><img class="case" src="/assets/v4/relic/iron.webp" width="640" height="1122" alt="" loading="lazy"><span class="playbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button><h3>Desecrated Catacombs</h3></li><li><button class="relic iron" data-film="/assets/v5/film/volcanic-forge.mp4" data-poster="/assets/v4/film/volcanic-forge.jpg" aria-label="Watch: Volcanic Forge"><span class="scr"><img src="/assets/v4/film/volcanic-forge.jpg" width="608" height="1080" alt="" loading="lazy"></span><img class="case" src="/assets/v4/relic/iron.webp" width="640" height="1122" alt="" loading="lazy"><span class="playbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button><h3>Volcanic Forge</h3></li><li><button class="relic iron" data-film="/assets/v5/film/fungal-grotto.mp4" data-poster="/assets/v4/film/fungal-grotto.jpg" aria-label="Watch: Fungal Grotto"><span class="scr"><img src="/assets/v4/film/fungal-grotto.jpg" width="608" height="1080" alt="" loading="lazy"></span><img class="case" src="/assets/v4/relic/iron.webp" width="640" height="1122" alt="" loading="lazy"><span class="playbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button><h3>Fungal Grotto</h3></li><li><button class="relic iron" data-film="/assets/v5/film/scorched-mines.mp4" data-poster="/assets/v4/film/scorched-mines.jpg" aria-label="Watch: Scorched Mines"><span class="scr"><img src="/assets/v4/film/scorched-mines.jpg" width="608" height="1080" alt="" loading="lazy"></span><img class="case" src="/assets/v4/relic/iron.webp" width="640" height="1122" alt="" loading="lazy"><span class="playbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button><h3>Scorched Mines</h3></li><li><button class="relic iron" data-film="/assets/v5/film/frozen-abyss.mp4" data-poster="/assets/v4/film/frozen-abyss.jpg" aria-label="Watch: Frozen Abyss"><span class="scr"><img src="/assets/v4/film/frozen-abyss.jpg" width="608" height="1080" alt="" loading="lazy"></span><img class="case" src="/assets/v4/relic/iron.webp" width="640" height="1122" alt="" loading="lazy"><span class="playbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button><h3>Frozen Abyss</h3></li><li><button class="relic iron" data-film="/assets/v5/film/realm-of-light.mp4" data-poster="/assets/v4/film/realm-of-light.jpg" aria-label="Watch: Realm of Light"><span class="scr"><img src="/assets/v4/film/realm-of-light.jpg" width="608" height="1080" alt="" loading="lazy"></span><img class="case" src="/assets/v4/relic/iron.webp" width="640" height="1122" alt="" loading="lazy"><span class="playbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button><h3>Realm of Light</h3></li><li><button class="relic iron" data-film="/assets/v5/film/shadow-realm.mp4" data-poster="/assets/v4/film/shadow-realm.jpg" aria-label="Watch: Shadow Realm"><span class="scr"><img src="/assets/v4/film/shadow-realm.jpg" width="608" height="1080" alt="" loading="lazy"></span><img class="case" src="/assets/v4/relic/iron.webp" width="640" height="1122" alt="" loading="lazy"><span class="playbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button><h3>Shadow Realm</h3></li><li><button class="relic iron" data-film="/assets/v5/film/clockwork-citadel.mp4" data-poster="/assets/v4/film/clockwork-citadel.jpg" aria-label="Watch: Clockwork Citadel"><span class="scr"><img src="/assets/v4/film/clockwork-citadel.jpg" width="608" height="1080" alt="" loading="lazy"></span><img class="case" src="/assets/v4/relic/iron.webp" width="640" height="1122" alt="" loading="lazy"><span class="playbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button><h3>Clockwork Citadel</h3></li><li><button class="relic iron" data-film="/assets/v5/film/infernal-throne.mp4" data-poster="/assets/v4/film/infernal-throne.jpg" aria-label="Watch: Infernal Throne"><span class="scr"><img src="/assets/v4/film/infernal-throne.jpg" width="608" height="1080" alt="" loading="lazy"></span><img class="case" src="/assets/v4/relic/iron.webp" width="640" height="1122" alt="" loading="lazy"><span class="playbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button><h3>Infernal Throne</h3></li></ol>
+</section>
+
+<section class="wall" aria-label="More monsters"><h3>And everyone who lives there</h3><div class="march"><img src="/assets/v4/wall/boss-imp-swarm.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-kraken-spawn.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-bone-colossus.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-rot-witch.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-frost-wyvern.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-iron-demon.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-the-knot.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-mushroom-brute.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-ghoul-brute.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-shadow-dragon.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-plague-bearer.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-golden-golem.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-void-spider.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-flame-demoness.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-drowned-admiral.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-ice-lich.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-gear-dragon.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-scarecrow-mage.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-imp-swarm.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-kraken-spawn.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-bone-colossus.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-rot-witch.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-frost-wyvern.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-iron-demon.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-the-knot.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-mushroom-brute.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-ghoul-brute.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-shadow-dragon.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-plague-bearer.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-golden-golem.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-void-spider.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-flame-demoness.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-drowned-admiral.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-ice-lich.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-gear-dragon.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-scarecrow-mage.webp" width="260" height="260" alt="" loading="lazy"></div><div class="march"><img src="/assets/v4/wall/boss-abyss-hydra.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-corpse-weaver.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-rootmother.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-pit-fiend.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-glacier-troll.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-eclipse-wolf.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-steam-knight.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-siren.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-nameless-drowned.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-magma-titan.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-tomb-rat-king.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-prism-dragon.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-snuffer.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-obsidian-guardian.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-poison-toad.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-rime-scavenger.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-sawblade-dancer.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-hellhound-alpha.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-pool-keeper.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-abyss-hydra.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-corpse-weaver.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-rootmother.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-pit-fiend.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-glacier-troll.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-eclipse-wolf.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-steam-knight.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-siren.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-nameless-drowned.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-magma-titan.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-tomb-rat-king.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-prism-dragon.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-snuffer.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-obsidian-guardian.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-poison-toad.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-rime-scavenger.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-sawblade-dancer.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-hellhound-alpha.webp" width="260" height="260" alt="" loading="lazy"><img src="/assets/v4/wall/boss-pool-keeper.webp" width="260" height="260" alt="" loading="lazy"></div></section>
+
+<section class="descent" id="descent">
+  <header>
+    <h2 class="inked">Go down rich, come up alive</h2>
+    <p class="lede">The Descent is a dungeon run in three depths. Pick your tunnel by what you hear in the dark. Beat a guardian and choose: climb out with everything, or go deeper. Die, and half your bag stays below.</p>
+  </header>
+  <div class="gates">
+    <article class="gateway"><img src="/assets/v2/depth-ossuary-1290.webp" srcset="/assets/v2/depth-ossuary-760.webp 760w, /assets/v2/depth-ossuary-1290.webp 1290w" sizes="(max-width:899px) 100vw, 50vw" alt="A crowned skeleton king steps out of a tomb doorway" loading="lazy"><div><h3>The Ossuary</h3><p>The city's last lamp gutters out behind you. Down here, the dead get up again.</p></div></article>
+    <article class="gateway"><img src="/assets/v2/depth-warrens-1290.webp" srcset="/assets/v2/depth-warrens-760.webp 760w, /assets/v2/depth-warrens-1290.webp 1290w" sizes="(max-width:899px) 100vw, 50vw" alt="A one-eyed horned shadow crouches in a mine tunnel" loading="lazy"><div><h3>The Shadow Warrens</h3><p>Your torch is the only light for a mile. Something down here hates it.</p></div></article>
+    <article class="gateway"><img src="/assets/v2/depth-molten-1290.webp" srcset="/assets/v2/depth-molten-760.webp 760w, /assets/v2/depth-molten-1290.webp 1290w" sizes="(max-width:899px) 100vw, 50vw" alt="A giant armoured warden blocks a gate between rivers of lava" loading="lazy"><div><h3>The Molten Heart</h3><p>The stone is hot underfoot. The Warden has held this gate for a thousand years.</p></div></article>
+  </div>
+</section>
+
+<section class="folk" id="folk">
+  <img class="bg" src="/assets/v4/folk/hall-2200.webp" srcset="/assets/v4/folk/hall-1100.webp 1100w, /assets/v4/folk/hall-2200.webp 2200w" sizes="max(100vw,134vh)" alt="" loading="lazy">
+  <header><h2 class="inked">Meet the neighbours. Count your fingers.</h2></header>
+  <div class="host"><img id="hostpic" src="/assets/v4/folk/arena.webp" width="620" height="733" alt="Kazzar, the Arena Master" loading="lazy">
+    <div class="kit" aria-live="polite"><h3 id="hostname">Kazzar, the Arena Master</h3><p id="hostline">Fought for thirty years himself. Now he reads the list.</p><q id="hostsay">Lost? Do not grieve. He does not care whose it is.</q><a class="link" id="hostpage" href="/wiki#kazzar-the-arena-master">Read their page</a></div></div>
+  <div class="cast" id="cast" role="group" aria-label="Townsfolk"><button aria-pressed="true" aria-label="Kazzar, the Arena Master"><img src="/assets/v4/folk/arena.webp" width="620" height="680" alt="" loading="lazy"></button><button aria-pressed="false" aria-label="Mort, the Gravedigger"><img src="/assets/v4/folk/city-digger.webp" width="620" height="680" alt="" loading="lazy"></button><button aria-pressed="false" aria-label="Sir Osric the Legless"><img src="/assets/v4/folk/city-knight.webp" width="620" height="680" alt="" loading="lazy"></button><button aria-pressed="false" aria-label="Snirk, the Merchant"><img src="/assets/v4/folk/merchant.webp" width="620" height="680" alt="" loading="lazy"></button><button aria-pressed="false" aria-label="Doctor Vran"><img src="/assets/v4/folk/city-doctor.webp" width="620" height="680" alt="" loading="lazy"></button><button aria-pressed="false" aria-label="Hargrim, the Smith"><img src="/assets/v4/folk/smith.webp" width="620" height="680" alt="" loading="lazy"></button><button aria-pressed="false" aria-label="The Butcher"><img src="/assets/v4/folk/city-butcher.webp" width="620" height="680" alt="" loading="lazy"></button><button aria-pressed="false" aria-label="Old Umber"><img src="/assets/v4/folk/sage.webp" width="620" height="680" alt="" loading="lazy"></button><button aria-pressed="false" aria-label="The Thief"><img src="/assets/v4/folk/city-thief.webp" width="620" height="680" alt="" loading="lazy"></button><button aria-pressed="false" aria-label="The Rat"><img src="/assets/v4/folk/city-rat.webp" width="620" height="680" alt="" loading="lazy"></button></div>
+</section>
+
 <section class="town" id="town">
   <h2 class="inked">Spend it before you bleed it</h2>
   <div class="doors">
-    <article class="door"><div class="arch"><img src="/assets/v2/town-forge-900.webp" srcset="/assets/v2/town-forge-520.webp 520w, /assets/v2/town-forge-900.webp 900w" sizes="(max-width:899px) 62vw, 19vw" alt="An anvil in a shaft of golden light" loading="lazy"></div><h3>Forge</h3><p>Push your gear from Common to Legendary, up to +10.</p></article>
-    <article class="door"><div class="arch"><img src="/assets/v2/town-mine-900.webp" srcset="/assets/v2/town-mine-520.webp 520w, /assets/v2/town-mine-900.webp 900w" sizes="(max-width:899px) 62vw, 19vw" alt="A timbered mine shaft with rails and gold ore" loading="lazy"></div><h3>Gold Mine</h3><p>Start a shift, go fight, come back for the gold.</p></article>
-    <article class="door"><div class="arch"><img src="/assets/v2/town-shop-900.webp" srcset="/assets/v2/town-shop-520.webp 520w, /assets/v2/town-shop-900.webp 900w" sizes="(max-width:899px) 62vw, 19vw" alt="A crowded shop of potions, blades and armour" loading="lazy"></div><h3>Shop</h3><p>Weapons, armour and the potion you forgot last time.</p></article>
-    <article class="door"><div class="arch"><img src="/assets/v2/town-market-900.webp" srcset="/assets/v2/town-market-520.webp 520w, /assets/v2/town-market-900.webp 900w" sizes="(max-width:899px) 62vw, 19vw" alt="A dim back-alley market" loading="lazy"></div><h3>Black Market</h3><p>Trade with people who don't give receipts.</p></article>
-    <article class="door"><div class="arch"><img src="/assets/v2/town-guild-520.webp" alt="A guild hall with banners and a long table" loading="lazy"></div><h3>Guild Hall</h3><p>Add allies, send scrolls, challenge friends to duels.</p></article>
+    <article class="door"><div class="portal" style="aspect-ratio:620/1156"><span style="left:15.78%;top:12.34%;width:68.81%;height:79.92%;border-radius:50% 50% 0 0/23.1% 23.1% 0 0"><img src="/assets/v2/town-forge-900.webp" srcset="/assets/v2/town-forge-520.webp 520w, /assets/v2/town-forge-900.webp 900w" sizes="(max-width:899px) 62vw, 19vw" alt="An anvil in a shaft of golden light" loading="lazy"></span><img class="case" src="/assets/v4/door/forge.webp" width="620" height="1156" alt="" loading="lazy"></div><h3>Forge</h3><p>Push your gear from Common to Legendary, up to +10.</p></article>
+    <article class="door"><div class="portal" style="aspect-ratio:620/1152"><span style="left:16.68%;top:13.51%;width:66.5%;height:77.79%;border-radius:50% 50% 0 0/23.0% 23.0% 0 0"><img src="/assets/v2/town-mine-900.webp" srcset="/assets/v2/town-mine-520.webp 520w, /assets/v2/town-mine-900.webp 900w" sizes="(max-width:899px) 62vw, 19vw" alt="A timbered mine shaft with rails and gold ore" loading="lazy"></span><img class="case" src="/assets/v4/door/mine.webp" width="620" height="1152" alt="" loading="lazy"></div><h3>Gold Mine</h3><p>Start a shift, go fight, come back for the gold.</p></article>
+    <article class="door"><div class="portal" style="aspect-ratio:620/1106"><span style="left:17.42%;top:10.05%;width:66.75%;height:86.51%;border-radius:50% 50% 0 0/21.6% 21.6% 0 0"><img src="/assets/v2/town-shop-900.webp" srcset="/assets/v2/town-shop-520.webp 520w, /assets/v2/town-shop-900.webp 900w" sizes="(max-width:899px) 62vw, 19vw" alt="A crowded shop of potions, blades and armour" loading="lazy"></span><img class="case" src="/assets/v4/door/shop.webp" width="620" height="1106" alt="" loading="lazy"></div><h3>Shop</h3><p>Weapons, armour and the potion you forgot last time.</p></article>
+    <article class="door"><div class="portal" style="aspect-ratio:620/1138"><span style="left:17.15%;top:12.32%;width:65.77%;height:78.61%;border-radius:50% 50% 0 0/22.8% 22.8% 0 0"><img src="/assets/v2/town-market-900.webp" srcset="/assets/v2/town-market-520.webp 520w, /assets/v2/town-market-900.webp 900w" sizes="(max-width:899px) 62vw, 19vw" alt="A dim back-alley market" loading="lazy"></span><img class="case" src="/assets/v4/door/market.webp" width="620" height="1138" alt="" loading="lazy"></div><h3>Black Market</h3><p>Trade with people who don't give receipts.</p></article>
+    <article class="door"><div class="portal" style="aspect-ratio:620/1056"><span style="left:20.56%;top:14.43%;width:58.8%;height:77.59%;border-radius:50% 50% 0 0/22.2% 22.2% 0 0"><img src="/assets/v2/town-guild-520.webp" alt="A guild hall with banners and a long table" loading="lazy"></span><img class="case" src="/assets/v4/door/guild.webp" width="620" height="1056" alt="" loading="lazy"></div><h3>Guild Hall</h3><p>Add allies, send scrolls, challenge friends to duels.</p></article>
   </div>
 </section>
 
@@ -528,19 +740,20 @@ if(c&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connec
 </section>
 
 <section class="gate">
-  <img class="bg" src="/assets/v2/gate-2064.webp" srcset="/assets/v2/gate-1100.webp 1100w, /assets/v2/gate-2064.webp 2064w" sizes="max(100vw, 179vh)" alt="A caped fighter walks toward a burning arena gate" loading="lazy">
-  <div>
-    <img class="ico" src="/assets/v3/icon-360.webp" width="360" height="360" alt="" loading="lazy">
+  <picture class="view"><source media="(max-width:899px)" srcset="/assets/v4/world/gate-tall.webp"><img src="/assets/v4/world/gate-2800.webp" srcset="/assets/v4/world/gate-1500.webp 1500w, /assets/v4/world/gate-2800.webp 2800w" sizes="100vw" width="2800" height="1800" alt="The city behind its wall at night: the arena, the temple and the tavern, an open gate with a bridge, and behind the mountains a giant skeleton under a skull-faced moon" loading="lazy"></picture>
+  <i class="fire a"></i><i class="fire b"></i><i class="fire c"></i><i class="murder"></i><i class="murder"></i><i class="murder"></i>
+  <div class="call">
+    <img class="ico" src="/assets/v4/icon/icon-360.webp" width="360" height="360" alt="" loading="lazy">
     <h2 class="inked">The gate is open</h2>
-    <p>Hexbound is free to play, with optional purchases. It needs an iPhone on iOS 17 or later and an internet connection.</p>
+    <p>Skargath is free to play, with optional purchases. It needs an iPhone on iOS 17 or later and an internet connection.</p>
     <a class="get big" href="https://apps.apple.com/app/id6760667613">Download on the App Store</a>
-    <small>Rated 18+.</small>
+    <small>Rated 18+. The App Store may still show the old name, Hexbound, until the next update.</small>
   </div>
 </section>
 </main>
 
 <footer>
-  <img src="/assets/v2/wordmark-420.webp" width="400" height="131" alt="Hexbound" loading="lazy">
+  <img src="/assets/v5/wordmark-420.webp" width="400" height="131" alt="Skargath" loading="lazy">
   <a href="/wiki">The Book</a><a href="/story">How it was made</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
   <p>© 2026 Osetrov Design LLC</p>
 </footer>
@@ -566,7 +779,7 @@ addEventListener('scroll',()=>{q||(q=requestAnimationFrame(onScroll))},{passive:
 const step=d=>reel.scrollBy({left:d*Math.max(1,Math.floor(reel.clientWidth*.7/li[0].offsetWidth))*(li[1].offsetLeft-li[0].offsetLeft),behavior:calm?'auto':'smooth'});
 $('#rp').onclick=()=>step(-1);$('#rn').onclick=()=>step(1);
 const ends=()=>{$('#rp').disabled=reel.scrollLeft<8;$('#rn').disabled=reel.scrollLeft>reel.scrollWidth-reel.clientWidth-8};reel.addEventListener('scroll',ends,{passive:true});addEventListener('resize',ends);ends();
-const set=i=>{at=(i+li.length)%li.length;const m=li[at].querySelector('img');zi.src=m.src.replace('-440','-840');zi.alt=m.alt;zp.textContent=li[at].querySelector('h3').textContent};
+const set=i=>{at=(i+li.length)%li.length;const m=li[at].querySelector('img');zi.src=m.getAttribute('src').replace('-460','-840');zi.alt=m.alt;zp.textContent=li[at].querySelector('h3').textContent};
 li.forEach((e,i)=>e.querySelector('button').onclick=()=>{set(i);z.showModal()});
 z.querySelector('.p').onclick=()=>set(at-1);z.querySelector('.n').onclick=()=>set(at+1);z.querySelector('.x').onclick=()=>z.close();
 z.addEventListener('click',e=>{if(e.target===z)z.close()});z.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')set(at-1);if(e.key==='ArrowRight')set(at+1)});
@@ -627,7 +840,7 @@ const swap=async(img,src,set,alt)=>{const id=job[img.id]=(job[img.id]||0)+1,n=ne
 const road=n=>[`${V}road-${n}-2000.webp`,`${V}road-${n}-1100.webp 1100w, ${V}road-${n}-2000.webp 2000w`];
 
 /* heroes */
-const C={warrior:['Warrior','Walks up and ends it.'],rogue:['Assassin','Crits, dodges, is already behind you.'],mage:['Mage','Why swing when you can burn?'],tank:['Guardian','Takes the hit, stays standing, hits back.']};
+const C={warrior:['Warrior','Walks up and ends it.'],rogue:['Assassin','Crits, dodges, is already behind you.'],mage:['Warlock','Why swing when you can burn?'],tank:['Guardian','Takes the hit, stays standing, hits back.']};
 const O={human:['Human','training-camp','Crusader','Nightblade','Archmage','Templar Saint'],orc:['Orc','volcanic-forge','War Queen','Widowmaker','Storm Seer','Warwall'],skeleton:['Skeleton','desecrated-catacombs','Bone King','Phantom Blade','Lich Queen','Dread Bulwark'],demon:['Demon','infernal-throne','Hellblade Queen','Shadow Fiend','Hellfire Empress','Abyss Warden'],dogfolk:['Dogfolk','fungal-grotto','Wolf Lord','Night Huntress','Spirit Fox','Iron Saint']};
 const opt=(box,name,k,src,label,on)=>box.insertAdjacentHTML('beforeend',`<label><input type="radio" name="${name}" value="${k}"${on?' checked':''}><span class="tok"><img src="${V}${src}" width="170" height="170" alt="" loading="lazy"></span><span>${label}</span></label>`);
 for(const k in C)opt($('#cls'),'cls',k,`class-${k}-170.webp`,C[k][0],k==='tank');
@@ -654,6 +867,34 @@ const R=$('#bosses');let sx=null;
 R.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
 R.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
 R.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)go(d<0?1:-1)},{passive:true});
+/* the films: one window for all of them */
+{const d=$('#film'),v=d.querySelector('video'),A=[v.getAttribute('src'),v.getAttribute('poster')];
+const open_=(f,p,n)=>{if(v.getAttribute('src')!==f){v.poster=p;v.src=f}d.setAttribute('aria-label',n);d.showModal();v.play().catch(()=>{})};
+$('#play').onclick=()=>open_(...A,'The Throw, the opening film');
+for(const b of['#trailer','#trailer2'])$(b).onclick=()=>open_('/assets/v5/film/trailer.mp4','/assets/v4/film/trailer.jpg','The trailer');
+document.querySelectorAll('[data-film]').forEach(b=>b.onclick=()=>open_(b.dataset.film,b.dataset.poster,b.nextElementSibling.textContent));
+d.querySelector('button').onclick=()=>d.close();
+d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>v.pause())}
+
+/* screens that move: only while you can see them */
+if(!calm&&!(navigator.connection||{}).saveData){const io=new IntersectionObserver(e=>e.forEach(x=>{const v=x.target.querySelector('video');if(x.isIntersecting)v.play().then(()=>v.classList.add('on')).catch(()=>{});else v.pause()}),{threshold:.35});
+document.querySelectorAll('.relic .scr video').forEach(v=>io.observe(v.parentNode))}
+if(!(navigator.connection||{}).saveData){const s=document.createElement('script');s.src='/assets/v4/remembering.js';document.body.append(s)}
+
+/* the land: the card tells about the place you are passing, or the one you point at */
+{const pins=[...document.querySelectorAll('.pin')],told=$('#told'),roam=$('#roam');let on=null,held=0,q=0;
+const tell=p=>{if(p===on)return;on&&on.classList.remove('on');on=p;p.classList.add('on');const i=told.querySelector('img');i.src=p.querySelector('img').src;told.querySelector('h3').textContent=p.querySelector('b').textContent;told.querySelector('p').textContent=p.dataset.t;told.classList.remove('swap');void told.offsetWidth;told.classList.add('swap')};
+const near=()=>{q=0;if(Date.now()<held)return;const r=$('#land').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;let b=1e9,w=pins[0];for(const p of pins){const c=p.getBoundingClientRect(),d=Math.hypot((c.top+c.height/2-innerHeight*.42)*1.6,(c.left+c.width/2-innerWidth/2)*(innerWidth<900?1:.25));if(d<b){b=d;w=p}}tell(w)};
+const ask=()=>{q||(q=requestAnimationFrame(near))};addEventListener('scroll',ask,{passive:true});roam.addEventListener('scroll',ask,{passive:true});near();
+if(innerWidth<900)roam.scrollLeft=(roam.scrollWidth-roam.clientWidth)*.5;
+pins.forEach(p=>{const h=()=>{held=Date.now()+2500;tell(p)};p.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&h());p.addEventListener('focus',h);
+p.onclick=()=>{h();if(!p.dataset.r){$('#dragon').scrollIntoView();return}}})}
+
+/* the dragon wakes when you have come all the way in */
+new IntersectionObserver(e=>e.forEach(x=>x.target.parentNode.classList.toggle('up',x.intersectionRatio>.6)),{threshold:[0,.6,.61]}).observe($('.wyrmlair .pic'));
+
+/* townsfolk */
+{const F=[["arena", "Kazzar, the Arena Master", "Fought for thirty years himself. Now he reads the list.", "Lost? Do not grieve. He does not care whose it is.", "kazzar-the-arena-master"], ["city-digger", "Mort, the Gravedigger", "Forty years of digging. He buries deeper than is usual.", "This city has been dying for forty years. Mine is the one trade looking up.", "mort-the-gravedigger"], ["city-knight", "Sir Osric the Legless", "Refused to walk onto the sand for a year. It walked out by itself.", "I did not fight for a year. So it fought for me. At night. With me.", "sir-osric-the-legless"], ["merchant", "Snirk, the Merchant", "A goblin. Everything he has already belonged to somebody.", "", "snirk-the-merchant"], ["city-doctor", "Doctor Vran", "Drives the corpse cart. Counts fingers.", "", "doctor-vran"], ["smith", "Hargrim, the Smith", "Rude, mocking, the best craftsman in the city.", "", "hargrim-the-smith"], ["city-butcher", "The Butcher", "Fresh today. He did not ask what it was yesterday.", "", "the-butcher"], ["sage", "Old Umber", "The sage. Read what Gyrrax added up, and regrets it.", "", "old-umber"], ["city-thief", "The Thief", "In the bag: buttons, teeth and your glove.", "", "the-thief"], ["city-rat", "The Rat", "Answers ‘squeak’ to every question. Almost every question.", "", "the-rat"]],b=[...$('#cast').children];b.forEach((e,i)=>e.onclick=()=>{b.forEach(x=>x.setAttribute('aria-pressed',x===e));const[f,n,l,s,p]=F[i];swap($('#hostpic'),`/assets/v4/folk/${f}.webp`,null,n);$('#hostname').textContent=n;$('#hostline').textContent=l;$('#hostsay').textContent=s;$('#hostsay').hidden=!s;$('#hostpage').href='/wiki#'+p})}
 })();
 </script>
 </body>
