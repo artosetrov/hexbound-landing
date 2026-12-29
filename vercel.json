@@ -65,9 +65,35 @@
       ],
       "destination": "https://www.skargath.com/evolution",
       "permanent": false
+    },
+    {
+      "source": "/hero",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.hexboundapp.com"
+        }
+      ],
+      "destination": "https://www.skargath.com/hero",
+      "permanent": false
+    },
+    {
+      "source": "/hero",
+      "has": [
+        {
+          "type": "host",
+          "value": "hexboundapp.com"
+        }
+      ],
+      "destination": "https://www.skargath.com/hero",
+      "permanent": false
     }
   ],
   "rewrites": [
+    {
+      "source": "/hero",
+      "destination": "/hero.html"
+    },
     {
       "source": "/privacy",
       "destination": "/privacy.html"
@@ -104,6 +130,49 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/hero",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' https://gqnyozmqbhgzprsftdzp.supabase.co https://api.hexboundapp.com; connect-src 'self' https://api.hexboundapp.com https://gqnyozmqbhgzprsftdzp.supabase.co; form-action 'self' https://admin.hexboundapp.com; base-uri 'none'; frame-ancestors 'none'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/hero.html",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' https://gqnyozmqbhgzprsftdzp.supabase.co https://api.hexboundapp.com; connect-src 'self' https://api.hexboundapp.com https://gqnyozmqbhgzprsftdzp.supabase.co; form-action 'self' https://admin.hexboundapp.com; base-uri 'none'; frame-ancestors 'none'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/assets/hero/(hero.js|demo.json)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     }
